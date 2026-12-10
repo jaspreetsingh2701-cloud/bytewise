@@ -1,6 +1,6 @@
 ---
 title: ADR 0003 — Next.js application framework
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -9,7 +9,7 @@ related_adrs: []
 
 # ADR 0003: Next.js application framework
 
-- **Status:** Proposed — pending review
+- **Status:** Approved
 - **Date:** 2026-12-10
 
 ## Context
@@ -22,7 +22,7 @@ Bytewise is a content-heavy learning platform with public, indexable learning ma
 2. **React with Vite:** lean client application and flexible backend integration, but server rendering, routing conventions and content delivery need additional choices.
 3. **Remix / React Router framework mode:** server-oriented routing and data loading with a different ecosystem and set of conventions.
 
-## Proposed decision
+## Decision
 
 Use **Next.js with React and TypeScript** for the Bytewise web application.
 
