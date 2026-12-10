@@ -1,7 +1,28 @@
 import { expect, test } from '@playwright/test';
 
-test('application shell is reachable', async ({ page }) => {
+test('a public visitor can reach the Java question experience', async ({ page }) => {
   await page.goto('/');
 
   await expect(page.getByRole('heading', { name: 'Bytewise' })).toBeVisible();
+  await page.getByRole('link', { name: 'Start learning Java' }).click();
+
+  await expect(page).toHaveURL('/java');
+  await page.getByRole('link', { name: 'Explore questions' }).click();
+
+  await expect(page).toHaveURL('/java/fundamentals');
+  await page.getByRole('link', { name: /Is Java pass-by-value or pass-by-reference/ }).last().click();
+
+  await expect(page).toHaveURL(/\/java\/fundamentals\/is-java-pass-by-value-or-pass-by-reference$/);
+  await expect(page.getByRole('heading', { name: 'Is Java pass-by-value or pass-by-reference?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Testing and validation' })).toBeVisible();
+});
+
+test('the question collection navigation is keyboard reachable on a narrow viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/java/fundamentals/is-java-pass-by-value-or-pass-by-reference');
+
+  const collection = page.getByText('Questions in this collection');
+  await expect(collection).toBeVisible();
+  await collection.focus();
+  await expect(collection).toBeFocused();
 });
