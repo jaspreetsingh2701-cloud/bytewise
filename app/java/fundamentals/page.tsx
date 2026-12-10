@@ -3,7 +3,7 @@ import { QuestionNavigation } from '../../../components/question-navigation';
 import {
   getJavaCollection,
   getPublishedQuestionsForCollection,
-} from '@/modules/content/java-catalogue';
+} from '../../../src/modules/content/java-catalogue';
 
 export const metadata = {
   title: 'Java Fundamentals Questions | Bytewise',
