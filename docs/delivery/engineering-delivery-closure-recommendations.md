@@ -1,6 +1,6 @@
 ---
 title: Bytewise engineering and delivery closure recommendations
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -15,7 +15,7 @@ This document consolidates Gate C recommendations for engineering standards, aut
 
 It builds on the approved product baseline and the Gate B architecture decisions. It does not install tools, create workflows or authorize application implementation.
 
-**Lifecycle: Proposed.** Recommendations require explicit approval. The exact package versions and GitHub repository settings must be validated at implementation time against supported releases and the repository plan.
+**Lifecycle: Approved.** Gate C recommendations have been approved; implementation-time compatibility and plan checks remain required. The exact package versions and GitHub repository settings must be validated at implementation time against supported releases and the repository plan.
 
 ## 2. Runtime and package management
 
