@@ -1,6 +1,6 @@
 ---
 title: Bytewise testing strategy and quality assurance
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -13,7 +13,7 @@ related_adrs: [0003, 0005, 0007, 0008, 0009, 0010, 0011]
 
 This document defines the testing model, test layers, quality expectations and proposed toolchain for Bytewise. It is the authoritative testing strategy for the Java-first learning platform.
 
-**Lifecycle: Proposed.** Tool choices and quality gates require review and approval before implementation.
+**Lifecycle: Approved.** Apply this testing model during implementation. Exact package versions remain subject to compatibility verification.
 
 This document does not authorize application code, test scaffolding, package installation, database creation, CI configuration or infrastructure work. Tool recommendations are proposals, not installed dependencies.
 
