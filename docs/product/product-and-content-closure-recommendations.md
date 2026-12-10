@@ -26,7 +26,7 @@ The existing PRD, UX specification, content standards, taxonomy and curriculum r
 5. The first release includes curated roadmaps/study plans where the corresponding content is authored and published. It does not include custom plan creation, adaptive scheduling, streaks, points, badges, leaderboards or AI/personalized search.
 6. Paynex remains a separate educational capstone. It does not process real funds or payment credentials.
 
-## 3. UX open-question recommendations
+## 3. Approved UX decisions and recommendations
 
 | Open question | Recommended decision | Rationale |
 |---|---|---|
@@ -43,7 +43,7 @@ The existing PRD, UX specification, content standards, taxonomy and curriculum r
 
 ## 4. Minimum metadata by content type
 
-These are proposed validation requirements for the first release.
+These are the approved minimum validation requirements for the first release.
 
 ### Question
 
