@@ -38,7 +38,7 @@ Approval means the direction is accepted; it does not mean any feature, tool, in
 - Architecture/API: modular monolith; Server Components call server-only application services; Route Handlers provide the browser HTTP boundary; Server Actions are selective adapters over shared use cases.
 - Persistence: PostgreSQL with Supabase PostgreSQL preferred initially subject to operational validation; Drizzle ORM; reviewed SQL migrations.
 - Engineering: strict TypeScript, ESLint, Prettier, Husky/lint-staged, Conventional Commits and PR-only changes.
-- Testing: Vitest, React Testing Library, Playwright, axe-core and disposable real PostgreSQL integration tests.
+- Testing: Vitest, React Testing Library, Playwright, axe-core and disposable real PostgreSQL integration tests. Accessibility release target: WCAG 2.2 Level AA across public, authentication, learner and admin experiences, with documented manual assistive-technology evaluation.
 - Delivery: Docker multi-stage image, Compose for app dependencies, Supabase CLI local stack, GitHub Actions, protected main, security/dependency/container scanning, SemVer and owner-approved releases.
 
 ## 4. Remaining decisions and validation
@@ -77,6 +77,7 @@ Use the existing exemplar, **“Is Java pass-by-value or pass-by-reference?”**
 - A direct URL, refresh or shared URL opens the same question and collection context.
 - The collection is an ordered side list on desktop and an accessible collapsible drawer/sheet on small screens.
 - The selected question is clearly identified; navigation is keyboard-operable and focus moves to the selected question heading.
+- The entire vertical slice is evaluated against applicable WCAG 2.2 Level A and AA criteria, including keyboard-only use, screen-reader semantics, focus behavior, contrast, text resize/reflow and responsive states; automated axe results are supplemented by manual testing.
 - The page renders only published content and never exposes drafts.
 - Typed blocks render safely; arbitrary HTML, scripts, JSX and event handlers are not accepted as content.
 - Optional editorial sections are omitted when absent; no empty headings appear.
@@ -101,7 +102,7 @@ Use the existing exemplar, **“Is Java pass-by-value or pass-by-reference?”**
 | Milestone | Scope | Exit evidence |
 |---|---|---|
 | M0 — Engineering foundation | Confirm supported Node 24 LTS patch and compatible Next.js release; initialize package scripts and lockfile; configure TypeScript strictness, ESLint, Prettier, Husky/lint-staged, Vitest, RTL, Playwright, Docker, Compose/Supabase local workflow and GitHub Actions PR checks | Reproducible local setup; clean install, lint, format, typecheck, tests and production build pass in CI; PR-only main protection configured where plan permits |
-| M1 — Public question slice | Java landing, one category, ordered side navigation, one rich question page, mock repository, responsive/accessibility states | VS-01 to VS-05 acceptance criteria pass; public route works without auth |
+| M1 — Public question slice | Java landing, one category, ordered side navigation, one rich question page, mock repository, responsive/accessibility states | VS-01 to VS-05 acceptance criteria pass; public route works without auth; applicable WCAG 2.2 A/AA criteria evaluated and passed |
 | M2 — Persistent content catalogue | Drizzle PostgreSQL adapter and reviewed migrations for technology, optional subject, category, topic, content identity/revision/publication and ordered associations; deterministic seed content; real PostgreSQL integration tests | Fresh database migration and seed pass; published question/category reads match mock contract; ordering, uniqueness and publication constraints tested |
 | M3 — Identity and administrator access | Supabase Auth integration, server-side session validation, Bytewise user/role mapping and initial Administrator authorization | OAuth/email methods configured as approved; unauthenticated and non-admin requests denied at server boundary; no privileged secrets in client bundles |
 | M4 — Admin authoring and publishing | Admin content list/editor, topic/category management, draft preview, immutable revision publication, unpublish/archive and audit trail | Admin can create/edit/preview/publish; public reads see only current published revision; non-admin cannot mutate content |
@@ -186,6 +187,7 @@ These are boundary responsibilities, not a demand to create every folder or abst
 - [ ] First-slice traceability and acceptance criteria reviewed.
 - [ ] Initial implementation milestone and dependency sequence approved.
 - [ ] Initial schema/migration scope approved.
+- [ ] WCAG 2.2 Level AA accessibility test matrix and release evidence process included in implementation and CI planning.
 - [ ] Hosting and environment assumptions recorded or explicitly deferred.
 - [ ] Owner explicitly authorizes implementation.
 
