@@ -1,6 +1,6 @@
 ---
 title: Bytewise MVP UX and functional specification
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -20,7 +20,7 @@ It complements:
 - [Learner and admin product decisions](../product/learner-and-admin-product-decision-proposals.md) for approved access, learner-state, activity, search, admin and MVP behavior.
 - [Content Contract Decisions](content-contract-decision-proposals.md) for the approved content rules.
 
-This is a proposed functional specification, not a visual design, component specification, API contract, database schema or implementation authorization. It does not select frameworks, libraries, authentication providers or infrastructure.
+This is the approved functional specification, not a visual design, component specification, API contract, database schema or implementation authorization. It does not select frameworks, libraries, authentication providers or infrastructure.
 
 ## 2. MVP experience map
 
@@ -77,7 +77,7 @@ Public visitors can read published content without signing in. Personal progress
 
 - Light and dark themes are available to public visitors and signed-in learners.
 - Theme selection is a preference, not a learner activity event.
-- The exact persistence mechanism is an architecture decision. Expected behavior: retain the chosen theme on the same browser; signed-in preference may synchronize across devices.
+- Retain the chosen theme on the same browser. Signed-in preference may synchronize across devices; the persistence mechanism is an architecture decision.
 - Respect system preference when the user has not explicitly chosen a theme.
 
 ### 3.4 Shared states and accessibility
@@ -405,23 +405,14 @@ The MVP is functionally ready for implementation planning when:
 - [ ] Every MVP feature has acceptance criteria and known dependencies.
 - [ ] Product owner approves the final screen/interaction specification.
 
-## 11. Open UX decisions to resolve during review
+## 11. Approved UX decisions
 
-1. Exact navigation labels and grouping.
-2. Whether the question side list needs collection-local search in the MVP.
-3. Whether long question pages need a generated in-page table of contents.
-4. Exact mobile drawer/sheet interaction and focus behavior.
-5. Exact dashboard heatmap range and recent-activity retention window.
-6. Exact completion aggregation for a path when lessons contain multiple exercises.
-7. Whether following a curated study plan is MVP or a later increment.
-8. Required metadata fields and validation strictness for each content type.
-9. The formal accessibility conformance target and browser/device support matrix.
-10. Public URL behavior for archived content (unavailable page versus redirect policy).
+The previously open UX questions are resolved by [Product and content closure recommendations](../product/product-and-content-closure-recommendations.md). The approved choices cover navigation grouping, no collection-local search in the first release, generated in-page table of contents for long pages, accessible mobile question drawer behavior, activity range and retention, required-unit progress aggregation, curated study-plan inclusion, per-content metadata, WCAG 2.2 AA/browser support, and archived URL behavior.
 
-These should be resolved before the UX specification is marked Approved. Technical mechanisms remain for the architecture phase.
+Any future change to these behaviors must update this specification through a reviewed documentation PR.
 
 ## 12. Approval boundary
 
-Approval of this document will approve the MVP screen behavior and acceptance criteria. It will not approve architecture, framework/library choices, API or database design, authentication provider, engineering standards, DevOps, deployment or application implementation.
+This document is Approved for MVP screen behavior and acceptance criteria. It will not approve architecture, framework/library choices, API or database design, authentication provider, engineering standards, DevOps, deployment or application implementation.
 
 No application code or scaffolding should begin until all product, architecture, technology and engineering/DevOps approval gates are complete.
