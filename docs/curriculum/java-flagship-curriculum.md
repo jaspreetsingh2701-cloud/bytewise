@@ -759,8 +759,8 @@ Approval of this curriculum does not approve application implementation. Content
 
 - [Product requirements](../PRODUCT_REQUIREMENTS.md)
 - [Learning content standards](../CONTENT_STANDARDS.md)
-- [Content taxonomy and relationships](content-taxonomy-and-relationships.md)
-- [Content data contract](content-data-contract.md)
-- [Information architecture and user journeys](information-architecture-and-user-journeys.md)
+- [Content taxonomy and relationships](../design/content-taxonomy-and-relationships.md)
+- [Content data contract](../design/content-data-contract.md)
+- [Information architecture and user journeys](../design/information-architecture-and-user-journeys.md)
 - Paynex [product requirements](https://github.com/jaspreetsingh2701-cloud/paynex/blob/main/docs/PRODUCT_REQUIREMENTS.md)
 - Paynex [domain model](https://github.com/jaspreetsingh2701-cloud/paynex/blob/main/docs/DOMAIN_MODEL.md)
