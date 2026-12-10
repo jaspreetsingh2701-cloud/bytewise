@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { QuestionContent } from '@/components/question-content';
-import { QuestionNavigation } from '@/components/question-navigation';
+import { QuestionContent } from '../../../../components/question-content';
+import { QuestionNavigation } from '../../../../components/question-navigation';
 import {
   getJavaCollection,
   getPublishedJavaQuestion,
   getPublishedQuestionsForCollection,
   javaQuestion,
-} from '@/src/modules/content/java-catalogue';
+} from '@/modules/content/java-catalogue';
 
 type QuestionPageProps = {
   params: Promise<{ slug: string }>;
