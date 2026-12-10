@@ -8,9 +8,9 @@ describe('Java question page', () => {
     render(await JavaQuestionPage({ params: Promise.resolve({ slug: javaQuestion.slug }) }));
 
     expect(screen.getByRole('heading', { name: javaQuestion.title })).toBeInTheDocument();
-    expect(
-      screen.getAllByRole('navigation', { name: 'Java Fundamentals questions' }),
-    ).toHaveLength(2);
+    expect(screen.getAllByRole('navigation', { name: 'Java Fundamentals questions' })).toHaveLength(
+      2,
+    );
     expect(screen.getByRole('heading', { name: 'Testing and validation' })).toBeInTheDocument();
   });
 });
