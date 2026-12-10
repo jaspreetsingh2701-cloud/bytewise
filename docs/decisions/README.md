@@ -20,3 +20,4 @@ This directory contains numbered Architecture Decision Records (ADRs) and materi
 | [0003 — Next.js application framework](0003-nextjs-application-framework.md) | Proposed web application framework | Proposed |
 | [0004 — Tailwind CSS styling approach](0004-tailwind-css.md) | Proposed styling and design-token integration approach | Proposed |
 | [0005 — TanStack Query for server state](0005-tanstack-query-server-state.md) | Proposed client-side server-state and cache strategy | Proposed |
+| [0006 — Modular application boundary](0006-modular-application-boundary.md) | Proposed modular application boundary instead of premature microservices | Proposed |
