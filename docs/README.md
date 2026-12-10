@@ -31,12 +31,14 @@
 | [Java content exemplars](curriculum/java-content-exemplars.md) | Representative deep-dive question, practical lesson, exercise and editorial review checklist | Proposed |
 | [ADR 0001 — Product boundaries](decisions/0001-product-boundaries.md) | Separation of Bytewise and Paynex responsibilities | Accepted |
 | [ADR 0002 — MVP scope](decisions/0002-mvp-scope.md) | Initial product-scope constraints | Accepted |
-| [ADR 0003 — Next.js application framework](decisions/0003-nextjs-application-framework.md) | Proposed web application framework | Proposed |
-| [ADR 0004 — Tailwind CSS styling approach](decisions/0004-tailwind-css.md) | Proposed styling and design-token integration approach | Proposed |
-| [ADR 0005 — TanStack Query for server state](decisions/0005-tanstack-query-server-state.md) | Proposed client-side server-state and cache strategy | Proposed |
+| [ADR 0003 — Next.js application framework](decisions/0003-nextjs-application-framework.md) | Approved Next.js, React and TypeScript foundation | Approved |
+| [ADR 0004 — Tailwind CSS styling approach](decisions/0004-tailwind-css.md) | Approved Tailwind CSS and semantic design-token approach | Approved |
+| [ADR 0005 — TanStack Query for server state](decisions/0005-tanstack-query-server-state.md) | Approved client-managed server-state and cache strategy | Approved |
 | [ADR 0006 — Modular application boundary](decisions/0006-modular-application-boundary.md) | Proposed modular application boundary instead of premature microservices | Proposed |
 | [ADR 0007 — Supabase Auth](decisions/0007-supabase-auth.md) | Supabase Auth selected for social and email/password authentication; Bytewise retains authorization ownership | Approved |
-| [Core web technology stack proposal](technology/core-web-stack-proposal.md) | Consolidated proposal for the web framework, styling, rendering, client server state and authentication boundaries | Proposed |
+| [ADR 0008 — UI component library strategy](decisions/0008-component-library.md) | Proposed shadcn/ui component source backed by Base UI primitives | Proposed |
+| [Component library evaluation](technology/component-library-evaluation.md) | Options, trade-offs, recommended ownership model and future validation criteria | Proposed |
+| [Core web technology stack](technology/core-web-stack-proposal.md) | Approved framework, styling, rendering, client server state and authentication boundaries; remaining integrations deferred | Approved |
 
 ## Planned documentation map
 
