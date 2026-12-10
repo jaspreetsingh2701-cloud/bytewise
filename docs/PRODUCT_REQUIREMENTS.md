@@ -111,11 +111,7 @@ Progress must be tied to a signed-in learner. Anonymous visitors can read conten
 
 ### 7.1 Information hierarchy
 
-The content discovery model should support a hierarchy such as:
-
-Technology → Subject → Category / Topic → Question
-
-The final taxonomy and relationships will be confirmed in the information-architecture and content-model design. Avoid duplicating categories and topics if they represent the same concept; define each term clearly before implementation.
+The approved content discovery model uses Technology as the course root. Subject is an optional broad grouping; Topic is the canonical reusable concept; Category is a curated, ordered collection; and Question is a learning resource with one primary Topic and optional secondary Topics. Categories reference questions without duplicating their content. Category and Topic are distinct concepts, not successive mandatory hierarchy levels.
 
 ### 7.2 Category and question listing
 
