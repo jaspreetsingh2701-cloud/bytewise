@@ -1,6 +1,15 @@
+---
+title: ADR 0002 — Focused Bytewise MVP scope
+status: Approved
+version: 1.0
+last_updated: 2026-12-10
+source_of_truth: true
+related_adrs: []
+---
+
 # ADR 0002: Focused Bytewise MVP scope
 
-- **Status:** Accepted as initial scope
+- **Status:** Approved
 - **Date:** 2026-12-10
 
 ## Context
