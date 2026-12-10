@@ -42,6 +42,7 @@
 | [Physical data model proposal](data/physical-data-model-proposal.md) | Proposed relational mapping for content, revisions, taxonomy, curriculum, learner state and audit | Proposed |
 | [API and transport evaluation](technology/api-boundary-evaluation.md) | Server Components, Route Handlers, Server Actions, DTOs, security and cache boundaries | Proposed |
 | [Core web technology stack](technology/core-web-stack-proposal.md) | Approved framework, styling, rendering, client server state and authentication boundaries; remaining integrations deferred | Approved |
+| [Engineering standards and best practices](engineering/engineering-standards-and-best-practices.md) | Authoritative engineering principles, TypeScript/React/Next.js boundaries, security, accessibility, performance, review and AI-assisted development expectations | Proposed |
 | [ADR 0011 — API and transport boundary](decisions/0011-api-transport.md) | Proposed hybrid server-first transport using server application services, Route Handlers and selective Server Actions | Proposed |
 
 ## Planned documentation map
