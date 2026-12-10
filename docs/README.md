@@ -17,13 +17,14 @@
 | Document | Purpose | Lifecycle |
 |---|---|---|
 | [Product requirements](PRODUCT_REQUIREMENTS.md) | Product vision, target learners, scope, MVP and reference-product analysis | Proposed |
-| [Learner and admin product decision proposals](product/learner-and-admin-product-decision-proposals.md) | Approved anonymous access, learner progress, activity, plans, search, admin roles and MVP boundaries | Approved |
+| [Learner and admin product decisions](product/learner-and-admin-product-decision-proposals.md) | Approved anonymous access, learner progress, activity, plans, search, admin roles and MVP boundaries | Approved |
 | [Content standards](CONTENT_STANDARDS.md) | Lesson structure, exercises, interview content and quality expectations | Proposed |
 | [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) | Navigation, screen inventory, role access and key learner/admin journeys | Proposed |
 | [Content data contract](design/content-data-contract.md) | Logical content entities, rich blocks, relationships, learner-state boundaries, validation and mock-first migration strategy | Proposed |
 | [Content contract decisions](design/content-contract-decision-proposals.md) | Approved authoring format, templates, curriculum hierarchy, difficulty, estimates, relationships, revision and deletion rules | Approved |
 | [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Proposed taxonomy, entity definitions and logical relationship cardinalities | Proposed |
-| [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Low-fidelity layouts and interaction requirements for core learner/admin screens | Proposed |\n| [MVP UX and functional specification](design/mvp-ux-functional-specification.md) | Screen-level behavior, acceptance criteria and cross-screen rules for the Java-first MVP | Proposed |
+| [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Low-fidelity layouts and interaction requirements for core learner/admin screens | Proposed |
+| [MVP UX and functional specification](design/mvp-ux-functional-specification.md) | Screen-level behavior, acceptance criteria and cross-screen rules for the Java-first MVP | Proposed |
 | [Design system](design/design-system.md) | Design-token architecture, typography, themes, layout, component and accessibility rules | Proposed |
 | [Java flagship curriculum](curriculum/java-flagship-curriculum.md) | Proposed beginner-to-production Java roadmap, question map, practical path and Paynex milestones | Proposed |
 | [Java content exemplars](curriculum/java-content-exemplars.md) | Representative deep-dive question, practical lesson, exercise and editorial review checklist | Proposed |
