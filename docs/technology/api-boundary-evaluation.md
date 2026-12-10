@@ -62,7 +62,7 @@ Trade-offs: framework-specific transport, less suitable as the only boundary for
 
 A separately deployed backend (for example, NestJS) offers independent deployment and ownership, but adds runtime, networking, authentication, deployment and observability complexity. No current MVP requirement justifies it.
 
-## 4. Proposed transport model
+## 4. Approved transport model
 
 Adopt a hybrid, server-first model:
 
