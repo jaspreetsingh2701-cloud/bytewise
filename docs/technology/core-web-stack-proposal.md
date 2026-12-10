@@ -17,7 +17,7 @@ The core technology choices below are approved through ADRs 0003–0005. This ap
 
 ## 2. Approved core stack
 
-| Concern | Proposed direction | Decision status | Notes |
+| Concern | Approved direction | Decision status | Notes |
 |---|---|---|---|
 | Web application | Next.js with React and TypeScript | Approved — ADR 0003 | App Router and server-first rendering are the working direction; validate supported versions and runtime before implementation. |
 | Styling | Tailwind CSS with semantic design tokens | Approved — ADR 0004 | Tailwind is the styling mechanism; the design system remains the source of truth for visual rules. |
@@ -25,10 +25,10 @@ The core technology choices below are approved through ADRs 0003–0005. This ap
 | Interactive client server state | TanStack Query | Approved — ADR 0005 | Use for learner/admin interactions, mutations, client search and pagination where client cache behavior is valuable. |
 | Authentication | Supabase Auth | Selected — ADR 0007 | Google/GitHub OAuth and email/password support; Bytewise owns application roles and server-side authorization. |
 | Local UI state | React state and Context where appropriate | Working principle | Keep ephemeral state local; introduce a dedicated state library only when a concrete cross-component use case justifies it. |
-| Component primitives | Not selected | Open | Evaluate accessible primitives and composition/maintenance trade-offs before choosing Radix-based components, shadcn/ui or custom components. |
+| Component primitives | shadcn/ui component source backed by Base UI primitives | Approved — ADR 0008 | Bytewise owns tokens and domain components; exact component inventory and variants are implementation-time details. |
 | Application database | PostgreSQL approved; Supabase PostgreSQL preferred initial provider subject to operational validation | Approved — ADR 0009 | Supabase Auth did not automatically select Supabase PostgreSQL; this is a separate decision. Neon remains the fallback provider. |
 | Data access / ORM | Drizzle ORM | Approved — ADR 0010 | Keep Drizzle inside persistence adapters; map database records to domain contracts through repository ports. |
-| API / transport boundary | Hybrid server-first model proposed | Proposed — ADR 0011 | Server Components call application services directly; Route Handlers are the primary browser HTTP boundary; Server Actions are selective. |
+| API / transport boundary | Hybrid server-first model | Approved — ADR 0011 | Server Components call application services directly; Route Handlers are the primary browser HTTP boundary; Server Actions are selective. |
 
 ## 3. Rendering and data-flow principles
 
@@ -67,7 +67,7 @@ Examples include an open mobile question drawer, selected tab, temporary form in
 - Define responsive behavior at phone, tablet and desktop widths.
 - Use shared accessible components for navigation, forms, dialogs, menus and feedback states.
 - Keep content typography, code blocks, tables and diagrams readable on narrow screens.
-- The final component primitive library remains open pending a focused accessibility and maintenance evaluation.
+- The component primitive strategy is approved; exact component inventory, variants and interaction details are finalized during implementation.
 
 ## 5. Supabase Auth integration boundary
 
@@ -80,7 +80,7 @@ Supabase Auth is the selected authentication provider under ADR 0007.
 - Keep privileged credentials server-side.
 - If Supabase PostgreSQL is later selected for application persistence, row-level security should add a database-level ownership boundary and be tested independently.
 
-## 6. Why this combination is proposed
+## 6. Why this combination
 
 The combination aligns with the product's two main experience types:
 
@@ -128,10 +128,10 @@ These are not implied by the proposed core stack.
 - [x] Supabase Auth remains the selected authentication provider (ADR 0007).
 - [x] PostgreSQL and Supabase PostgreSQL preferred-provider direction approved, subject to operational validation (ADR 0009).
 - [x] Drizzle ORM and reviewed migration workflow approved (ADR 0010).
-- [ ] API/transport proposal pending review (ADR 0011); deployment model remains open.
+- [x] API/transport model approved (ADR 0011); deployment model remains open.
 
 ## 10. Scope boundary
 
-This proposal does not approve the proposed database/provider or ORM choices in ADRs 0009–0010; it also does not select a hosting provider, editor, search engine or testing toolchain. It does not create application code, package manifests, scaffolding, Supabase projects, schemas, migrations, containers or deployment workflows.
+The database/provider and ORM directions are approved in ADRs 0009–0010, subject to operational validation. This document does not select a hosting provider, editor or search engine. It does not create application code, package manifests, scaffolding, Supabase projects, schemas, migrations, containers or deployment workflows.
 
-No implementation is authorized until the remaining technology decisions and Engineering & DevOps foundation are reviewed and approved.
+M0 engineering-foundation implementation is authorized. Product-feature milestones remain separately gated; hosting and production deployment are not authorized by M0.
