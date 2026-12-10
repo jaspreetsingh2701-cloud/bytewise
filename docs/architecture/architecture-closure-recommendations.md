@@ -1,6 +1,6 @@
 ---
 title: Bytewise architecture closure recommendations
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -13,7 +13,7 @@ related_adrs: [0006, 0008, 0009, 0010, 0011]
 
 This document consolidates the remaining architecture decisions needed to close Gate B. It builds on approved decisions for Next.js/React/TypeScript, Tailwind, TanStack Query, Supabase Auth, PostgreSQL and Drizzle ORM.
 
-**Lifecycle: Proposed.** Recommendations require explicit product-owner approval. This document does not authorize application code, package installation, database creation, credentials, migrations, routes or infrastructure.
+**Lifecycle: Approved.** Gate B architecture and data recommendations were approved and reconciled in PR #32. This document does not authorize application code, package installation, database creation, credentials, migrations, routes or infrastructure.
 
 ## 2. Recommended architecture decisions
 
@@ -111,15 +111,15 @@ Before creating a provider project or database, perform an operational validatio
 
 ## 4. Gate B exit criteria
 
-- [ ] ADR 0006 approved for modular-monolith boundaries and dependency rules.
-- [ ] ADR 0008 approved for shadcn/ui + Base UI ownership strategy.
-- [ ] ADR 0011 approved for the hybrid server-first transport model.
-- [ ] Physical data model approved with the approved no-Module curriculum hierarchy.
-- [ ] Application architecture proposal reconciled with all approved ADRs.
-- [ ] Provider operational validation criteria and deferred implementation details are recorded.
-- [ ] No unresolved architecture contradiction remains between product, logical content, data and API documents.
+- [x] ADR 0006 approved for modular-monolith boundaries and dependency rules.
+- [x] ADR 0008 approved for shadcn/ui + Base UI ownership strategy.
+- [x] ADR 0011 approved for the hybrid server-first transport model.
+- [x] Physical data model approved with the approved no-Module curriculum hierarchy.
+- [x] Application architecture proposal reconciled with all approved ADRs.
+- [x] Provider operational validation criteria and deferred implementation details are recorded.
+- [x] No unresolved architecture contradiction remains between product, logical content, data and API documents.
 
-Gate B approval does not approve engineering standards, test tool versions, CI/CD implementation, Dockerfiles, workflows, cloud deployment or application code. Those belong to Gate C and Gate D.
+Gate B approval is limited to architecture and data decisions. Engineering and delivery standards were separately approved under Gate C; implementation and operational configuration remain milestone-scoped.
 
 ## 5. Related authoritative documents
 
