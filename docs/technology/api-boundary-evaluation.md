@@ -1,6 +1,6 @@
 ---
 title: Bytewise API and transport boundary evaluation
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -169,4 +169,4 @@ Before implementation, finalize the MVP route inventory and DTOs, validation lib
 
 ## 12. Scope boundary
 
-This document does not create routes, Server Actions, DTO code, OpenAPI files, a separate backend, middleware, packages or application code. ADR 0011 remains Proposed until explicitly approved.
+This document does not create routes, Server Actions, DTO code, OpenAPI files, a separate backend, middleware, packages or application code. ADR 0011 is Approved; route inventory, DTOs and transport-specific security details remain implementation-time work.
