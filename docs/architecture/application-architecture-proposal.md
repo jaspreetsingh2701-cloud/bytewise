@@ -142,7 +142,7 @@ Supabase Auth is responsible for authentication and managed identity/session cap
 
 The Supabase Auth integration must be accessed through the appropriate server-side trust boundary. Protected operations must validate the session and enforce permissions server-side. Secrets and privileged service credentials must never be exposed to the browser. If Supabase database services are adopted later, row-level security policies should provide an additional data-access boundary rather than replacing application authorization checks.
 
-The selection of Supabase Auth does not, by itself, finalize the Bytewise application database, schema, ORM/data-access approach, hosting topology or deployment model. Those remain separate decisions.
+The selection of Supabase Auth does not, by itself, finalize the Bytewise application database, schema, ORM/data-access approach, hosting topology or deployment model. Separate proposals now recommend PostgreSQL with Supabase PostgreSQL as the initial managed provider (ADR 0009) and Drizzle ORM (ADR 0010); these remain Proposed until explicitly approved.
 
 ### 5.4 Administration and publishing
 
@@ -314,7 +314,7 @@ Docker is a confirmed engineering requirement. Local development/test container 
 | Application framework and rendering | Proposed Next.js/React/TypeScript ADR exists | Evaluate requirements, support, licensing, operational trade-offs and approve/reject ADR |
 | UI styling and primitives | Tailwind approach proposed; design system is conceptual | Evaluate component primitives, accessibility, theming and maintenance |
 | Server-state/cache strategy | TanStack Query proposed for client server-state; not a replacement for server rendering or local state | Define ownership, invalidation and actual client-side use cases |
-| Database and data access | Not selected | Evaluate relational/document options, transactions, indexing, migrations and operational cost |
+| Database and data access | PostgreSQL + Supabase PostgreSQL provider proposed (ADR 0009); Drizzle ORM proposed (ADR 0010) | Review proposals; validate region, cost, pooling, backup/recovery and approve/reject the ADRs before physical schema design |
 | Authentication and sessions | Supabase Auth selected; Google/GitHub OAuth and email/password are the intended methods | Define integration, account linking, session lifecycle, server-side role enforcement and security configuration |
 | API/transport | Not selected | Decide server actions, route handlers/API boundaries or other transport based on client/server needs |
 | Search | Logical search contract only | Evaluate catalogue size, relevance, filters, typo tolerance and cost |
@@ -345,7 +345,7 @@ Before this proposal is marked Approved, review and confirm:
 This proposal does not:
 - Create or approve a database schema.
 - Define endpoint paths, HTTP methods or request/response DTOs.
-- Select a frontend/backend framework, database, ORM or authentication provider.
+- Select a frontend/backend framework or authentication provider. Database and ORM directions are proposed in ADRs 0009 and 0010 but are not approved by this architecture document.
 - Specify production infrastructure, cloud vendor or orchestrator.
 - Authorize microservices, message brokers or event-driven infrastructure.
 - Define the final monorepo/package layout.
