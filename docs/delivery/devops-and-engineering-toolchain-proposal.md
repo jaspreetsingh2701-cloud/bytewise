@@ -13,7 +13,7 @@ related_adrs: [0003, 0004, 0005, 0007, 0009, 0010, 0011]
 
 This document proposes repository tooling, local development, CI quality gates, container strategy, security automation, versioning and release workflow for Bytewise.
 
-**Lifecycle: Approved.** This is the approved delivery/tooling source of truth. M0 implementation is in progress on `feat/m0-engineering-foundation`; the repository files are the implementation record. Exact dependency resolution, lockfile generation, local execution and CI verification remain outstanding until M0 checks pass.
+**Lifecycle: Approved.** This is the approved delivery/tooling source of truth. M0 foundation was merged in PR #37 (`6731a56ee826863246613c1d9f27f32e6b5eef4f`). On that merge commit, CI quality gates, browser smoke tests, container build/Compose validation, CodeQL analysis, filesystem/dependency scanning and secret scanning all completed successfully. Local Supabase-stack validation and repository settings verification remain tracked follow-ups.
 
 M0 authorization is limited to engineering-foundation assets. It does not authorize M1 product features, hosted database provisioning, production secrets, hosting selection or deployment.
 
@@ -208,10 +208,10 @@ GitHub settings must be configured in repository settings; documentation alone d
 
 ### 9.1 Dependencies
 
-- Enable Dependabot version updates with a manageable cadence and grouped low-risk updates.
-- Enable security alerts and automated security update PRs where available.
-- Review major upgrades separately.
-- Do not auto-merge dependency updates without successful checks and policy approval.
+- Routine Dependabot version-update PRs are intentionally disabled. Bytewise does not want scheduled or automatic dependency-version upgrade PRs.
+- Keep GitHub vulnerability alerts and Dependabot security updates enabled separately, where available; these are security remediation signals/PRs, not routine version updates.
+- Upgrade dependencies only through an explicitly planned, human-reviewed change with compatibility checks and CI evidence.
+- Do not auto-merge dependency updates.
 - Remove unused and abandoned dependencies.
 - Review package provenance, maintainer activity and license before adding high-impact dependencies.
 
@@ -392,7 +392,7 @@ The initial manifest pins the following versions. These are implementation pins,
 | Prettier | 3.10.2 |
 | jsdom | 31.0.1 |
 
-**Current M0 verification state:** repository configuration and scaffold files are committed to the feature branch; npm lockfile generation and all runtime/CI/container checks are still pending. Do not mark M0 complete or merge the foundation until those checks have evidence.
+**Current M0 verification state:** the foundation is merged in PR #37. The merge commit's CI quality gates, browser smoke tests, container build/Compose validation, CodeQL, filesystem/dependency scanning and secret scanning all passed. The lockfile is committed. Local Supabase-stack validation and actual GitHub repository ruleset/security-setting verification remain outstanding; no hosted project or production deployment is part of M0.
 
 ## 17. Approved delivery-direction checklist
 
