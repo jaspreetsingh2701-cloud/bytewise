@@ -130,10 +130,10 @@ Before publication, every question, lesson and exercise must pass the relevant e
 Gate A can be marked complete when the owner approves:
 
 - [x] The product boundary and first-release exclusions in Section 2.
-- [ ] The UX recommendations in Section 3, including any explicitly changed choices.
-- [ ] The minimum metadata and validation rules in Section 4.
-- [ ] The phased Java curriculum release strategy in Section 5.
-- [ ] The editorial quality and review rules in Section 6.
-- [ ] The corresponding source-of-truth documents are updated to reflect the approved decisions.
+- [x] The UX recommendations in Section 3, including any explicitly changed choices.
+- [x] The minimum metadata and validation rules in Section 4.
+- [x] The phased Java curriculum release strategy in Section 5.
+- [x] The editorial quality and review rules in Section 6.
+- [x] The corresponding source-of-truth documents are updated to reflect the approved decisions.
 
-Approval of Gate A does not approve architecture, component-library, API, database, engineering-toolchain or DevOps proposals. It does not authorize application code or scaffolding.
+Gate A approval covers product and content decisions. Architecture/data and engineering/delivery were separately approved under Gates B and C. M0 engineering-foundation implementation is now authorized; product-feature implementation remains separately gated.
