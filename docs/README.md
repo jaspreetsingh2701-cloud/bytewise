@@ -44,12 +44,13 @@ Documents will be added as the relevant decisions are explored and approved. We 
 
 1. [Product requirements](PRODUCT_REQUIREMENTS.md) and [content standards](CONTENT_STANDARDS.md).
 2. Product decisions in [decisions](decisions/README.md).
-3. [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) and [content data contract](design/content-data-contract.md).
-4. Wireframes and detailed content model after the product/design baseline is reviewed.
-5. Architecture and technology decisions.
-6. Data model and API contracts.
-7. Acceptance criteria, testing and delivery planning.
-8. Operations and deployment planning.
+3. [Information architecture and user journeys](design/information-architecture-and-user-journeys.md), [content data contract](design/content-data-contract.md) and [content taxonomy and relationships](design/content-taxonomy-and-relationships.md).
+4. [Learner and admin wireframes](design/learner-and-admin-wireframes.md).
+5. Java curriculum and representative content design.
+6. Architecture and technology decisions.
+7. Data model and API contracts.
+8. Acceptance criteria, testing and delivery planning.
+9. Operations and deployment planning.
 
 ## Document lifecycle
 
