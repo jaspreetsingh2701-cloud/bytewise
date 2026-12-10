@@ -43,6 +43,7 @@
 | [API and transport evaluation](technology/api-boundary-evaluation.md) | Server Components, Route Handlers, Server Actions, DTOs, security and cache boundaries | Proposed |
 | [Core web technology stack](technology/core-web-stack-proposal.md) | Approved framework, styling, rendering, client server state and authentication boundaries; remaining integrations deferred | Approved |
 | [Engineering standards and best practices](engineering/engineering-standards-and-best-practices.md) | Authoritative engineering principles, TypeScript/React/Next.js boundaries, security, accessibility, performance, review and AI-assisted development expectations | Proposed |
+| [Testing strategy and quality assurance](quality/testing-strategy.md) | Test layers, proposed TypeScript/React/browser/database tools, Bytewise invariants, accessibility/security testing and CI quality gates | Proposed |
 | [ADR 0011 — API and transport boundary](decisions/0011-api-transport.md) | Proposed hybrid server-first transport using server application services, Route Handlers and selective Server Actions | Proposed |
 
 ## Planned documentation map
@@ -71,8 +72,8 @@ Documents will be added as the relevant decisions are explored and approved. We 
 5. [Java flagship curriculum](curriculum/java-flagship-curriculum.md) and representative content design.
 6. Architecture and technology decisions, including the database/ORM evaluation.
 7. [Physical data model proposal](data/physical-data-model-proposal.md) and API/transport decisions.
-8. Engineering standards, acceptance criteria, testing and delivery planning.
-9. Operations and deployment planning.
+8. [Engineering standards](engineering/engineering-standards-and-best-practices.md) and [testing strategy](quality/testing-strategy.md).
+9. Delivery tooling, CI/CD, release and operations planning.
 
 ## Document lifecycle
 
