@@ -1,6 +1,6 @@
 ## Summary
 
-- 
+-
 
 ## Scope and traceability
 
@@ -28,4 +28,4 @@ Commands run and results:
 
 ## Follow-ups
 
-- 
+-

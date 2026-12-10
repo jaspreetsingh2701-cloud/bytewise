@@ -16,3 +16,6 @@ test-results/
 supabase/.temp/
 .DS_Store
 Thumbs.db
+
+# Supabase local state
+supabase/.branches/
