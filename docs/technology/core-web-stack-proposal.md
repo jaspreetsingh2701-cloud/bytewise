@@ -116,7 +116,7 @@ The following must be addressed in subsequent technology/data/API/security work:
 - Testing framework choices, linting, formatting, type-checking and CI quality gates.
 - Hosting, observability, secrets, backups, recovery and production deployment.
 
-These are not implied by the proposed core stack.
+These are not implied by the approved core stack.
 
 ## 9. Approval record
 
