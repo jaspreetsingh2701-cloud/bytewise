@@ -8,7 +8,7 @@ import {
   getPublishedJavaQuestion,
   getPublishedQuestionsForCollection,
   javaQuestion,
-} from '@/modules/content/java-catalogue';
+} from '../../../../src/modules/content/java-catalogue';
 
 type QuestionPageProps = {
   params: Promise<{ slug: string }>;
