@@ -146,6 +146,7 @@ Use explicit relationship types rather than relying only on unstructured arrays 
 | Category ↔ content item | many-to-many | Category entries include explicit order |
 | Technology → Learning Path | 1 to 0..many | Multiple paths may exist later |
 | Learning Path → Stage | 1 to 1..many | Ordered |
+| Stage → Lesson | 1 to 1..many | Ordered |
 | Lesson → Exercise | 1 to 0..many | Exercises may be optional |
 | Lesson ↔ Topic | many-to-many | A lesson can teach several concepts |
 | Question ↔ Question | many-to-many | Typed links such as follow-up or related |
