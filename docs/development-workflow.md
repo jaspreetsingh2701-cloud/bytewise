@@ -1,6 +1,6 @@
 # Development workflow
 
-**Status:** Proposed baseline  
+**Status:** Approved baseline  
 **Applies to:** Bytewise repository
 
 ## Branch and pull-request policy
@@ -48,12 +48,12 @@ A PR should include:
 
 ## Approval gates
 
-- Product requirements and MVP scope must be approved before application implementation.
-- Architecture, technology choices, data model and API contracts must be reviewed before building dependent features.
-- Engineering standards, test strategy and quality gates must be agreed before the implementation foundation is established.
+- Product requirements and MVP scope must be approved before M1 product-feature implementation. M0 engineering-foundation work requires its own explicit owner authorization.
+- Architecture, technology choices, data model and API transport decisions must be approved before building dependent features; implementation-time DTOs and schemas follow the relevant milestone gates.
+- Engineering standards, test strategy and quality gates must be approved before M0; M0 establishes and verifies the foundation.
 - A PR must satisfy the quality checks agreed for its change type.
 - AI-generated changes must be reviewed, tested and verified like any other contribution.
 
 ## Main branch
 
-Treat `main` as the reviewed integration branch. Branch protection and required status checks should be configured in GitHub before implementation begins, subject to repository settings and available plan features. This document records our working policy; it does not itself enforce GitHub permissions.
+Treat `main` as the reviewed integration branch. Branch protection and required status checks should be configured as part of M0 where repository settings and plan features permit. This document records our working policy; it does not itself enforce GitHub permissions.
