@@ -11,17 +11,17 @@
 
 ## Content taxonomy
 
-The content model must support multiple technologies. Use the following terms consistently until the formal content model is approved:
+Use the proposed definitions and relationships in [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) as the detailed reference. The current proposal distinguishes:
 
-- **Technology:** a broad technology area, such as Java, Python, React or Angular.
-- **Subject:** a major discipline or subject grouping within a technology, if needed.
-- **Category:** a curated browse/search grouping.
-- **Topic:** a specific concept or area of study.
-- **Question:** a question-led learning resource associated with the relevant technology, subject, category and topic.
-- **Learning path:** an ordered curriculum made of stages/modules and lessons.
-- **Exercise / assignment:** practical work associated with a lesson or topic.
+- **Technology:** top-level technology/course domain (Java, Python, React, Angular).
+- **Subject:** optional broad discipline within a technology; not a mandatory hierarchy level.
+- **Topic:** canonical, reusable concept being taught (for example, HashMap or dependency injection).
+- **Category:** curated, ordered browse collection; it may contain content from multiple topics, and a content item may appear in multiple categories.
+- **Question:** question-led learning resource with one primary topic and optional secondary topic associations.
+- **Learning path:** ordered practical curriculum organized into stages/modules/lessons as justified by the course.
+- **Exercise / assignment:** practical work associated with a lesson or module.
 
-Do not assume Category and Topic are interchangeable. The information architecture must define their relationship and avoid duplicate or confusing taxonomy.
+Category and Topic are deliberately different: Topic describes the concept; Category describes an editorially curated learning collection. These definitions remain Proposed until the taxonomy document is approved.
 
 ## Question metadata
 
@@ -43,7 +43,7 @@ Each question should have, as applicable:
 - References and last-reviewed date.
 - Technology/framework/runtime version context where relevant.
 
-Required fields, controlled vocabularies and relationship cardinality must be defined in the content-model design.
+Required fields, controlled vocabularies and relationship cardinality are described as proposals in the content taxonomy document and must be approved before implementation.
 
 ## Question page structure
 

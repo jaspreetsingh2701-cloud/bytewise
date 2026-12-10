@@ -19,7 +19,7 @@
 | [Product requirements](PRODUCT_REQUIREMENTS.md) | Product vision, target learners, scope, MVP and reference-product analysis | Proposed |
 | [Content standards](CONTENT_STANDARDS.md) | Lesson structure, exercises, interview content and quality expectations | Proposed |
 | [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) | Navigation, screen inventory, role access and key learner/admin journeys | Proposed |
-| [Content data contract](design/content-data-contract.md) | Mock-first content contracts and future database migration expectations | Proposed |
+| [Content data contract](design/content-data-contract.md) | Mock-first content contracts and future database migration expectations | Proposed |\n| [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Proposed taxonomy, entity definitions and logical relationship cardinalities | Proposed |
 | [ADR 0001 — Product boundaries](decisions/0001-product-boundaries.md) | Separation of Bytewise and Paynex responsibilities | Accepted |
 | [ADR 0002 — MVP scope](decisions/0002-mvp-scope.md) | Initial product-scope constraints | Accepted |
 

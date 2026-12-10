@@ -49,28 +49,19 @@ The exact navigation labels, grouping and placement remain subject to wireframe 
 
 ### 3.2 Content discovery hierarchy
 
-The product currently uses the following conceptual terms:
+The proposed logical definitions and cardinalities are maintained in [Content taxonomy and relationships](content-taxonomy-and-relationships.md).
 
-- Technology: Java, Python, React, Angular, etc.
-- Subject: a broad discipline within a technology, if needed.
-- Category: a curated browse grouping.
-- Topic: a specific concept or area of study.
-- Question: a question-led learning resource.
-- Learning path: an ordered curriculum.
-- Stage/module/lesson: nested units within a learning path.
-- Exercise/assignment: practical work connected to a lesson or topic.
+The proposed browse experience is:
 
-A likely browse path is:
+Technology → optional Subject filter/grouping → Category (curated collection) → ordered Questions
 
-Technology → Subject (optional) → Category or Topic → Question
+Topics are reusable concepts rather than necessarily a visible navigation level. A Topic may be browsed directly when that improves discovery, but it is not interchangeable with a Category. Each question has one primary Topic and may have secondary topic associations. A question may appear in multiple Categories without duplicating its content.
 
-This is not yet a finalized relational hierarchy. Category and Topic must not be treated as synonyms by default. The content-model design must decide whether categories are navigation groupings, topics are conceptual entities, and how questions can belong to one or more of each.
+Practical learning has a separate ordered path:
 
-Practical learning has a separate path:
+Technology → Learning path → Stage → Module → Lesson → Exercise/assignment
 
-Technology → Learning path → Stage/module → Lesson → Exercise/assignment
-
-Question-based and practical content should cross-link where the relationship is educationally useful.
+Stage and Module may be simplified if the approved Java curriculum does not need both. Questions and practical learning items should cross-link using meaningful relationship types.
 
 ## 4. Screen inventory
 
