@@ -7,9 +7,8 @@ describe('Java Fundamentals collection', () => {
     render(<JavaFundamentalsPage />);
 
     expect(screen.getByRole('heading', { name: 'Java Fundamentals' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Is Java pass-by-value or pass-by-reference/ })).toHaveAttribute(
-      'href',
-      '/java/fundamentals/is-java-pass-by-value-or-pass-by-reference',
-    );
+    expect(
+      screen.getByRole('link', { name: /Is Java pass-by-value or pass-by-reference/ }),
+    ).toHaveAttribute('href', '/java/fundamentals/is-java-pass-by-value-or-pass-by-reference');
   });
 });
