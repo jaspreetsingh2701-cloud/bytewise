@@ -1,6 +1,6 @@
 ---
 title: Bytewise physical data model proposal
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
