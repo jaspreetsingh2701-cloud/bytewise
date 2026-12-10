@@ -15,7 +15,7 @@ This document turns the approved product direction and proposed information arch
 
 These are structural wireframes, not visual designs. They define information hierarchy, key controls, responsive behavior and screen states. They do not select a frontend framework, component library, CSS system or implementation architecture.
 
-The taxonomy in [Content taxonomy and relationships](content-taxonomy-and-relationships.md) remains Proposed. Where a screen depends on an unresolved decision, that dependency is called out.
+Content taxonomy and curriculum hierarchy decisions are recorded in their respective source-of-truth documents. Where a screen depends on an unresolved decision, that dependency is called out.
 
 ## 2. Shared application shell
 
@@ -217,7 +217,7 @@ Optional sections should be omitted when not relevant; do not render empty headi
 ### Requirements
 
 - Show the full path structure and prerequisites before asking a learner to start.
-- Clearly distinguish stages, modules, lessons and exercises in labels and hierarchy.
+- Clearly distinguish stages, lessons and exercises in labels and hierarchy.
 - Show progress only for signed-in learners with a defined completion rule.
 - Allow public visitors to inspect the curriculum.
 - Each lesson links to relevant question-based explanations.
@@ -229,7 +229,7 @@ Optional sections should be omitted when not relevant; do not render empty headi
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ Java Practical Path / Stage 1 / Module 2                                     │
 ├───────────────────────┬──────────────────────────────────────────────────────┤
-│ MODULE OUTLINE        │ Lesson: Working with Java collections                │
+│ STAGE / LESSON OUTLINE │ Lesson: Working with Java collections                │
 │                       │ Objectives                                           │
 │ ✓ Previous lesson     │ Prerequisites                                        │
 │ ▶ Current lesson      │                                                      │
@@ -369,7 +369,7 @@ These are design requirements, not a selected design system:
 2. Whether the question list has collection-local search/filter in the first release.
 3. Whether question content includes an in-page table of contents by default or only for long pages.
 4. Exact mobile drawer behavior and whether it is modal or non-modal.
-5. Stage and Module levels in the practical curriculum.
+5. Separate Module level in the practical curriculum.
 6. Whether learner completion is explicit for all content types.
 7. Which dashboard metrics and activity events are included in MVP.
 8. Admin roles and whether review/publish require separate permissions.
@@ -380,4 +380,4 @@ These are design requirements, not a selected design system:
 
 Review the screen hierarchy and interactions against the product requirements, information architecture and content taxonomy. Once approved, the next design deliverables are the Java curriculum map and representative content examples.
 
-These wireframes do not authorize application implementation or select a frontend technology, component library or visual design system.
+These wireframes do not authorize application implementation or select a frontend technology, component library or visual design system. Screen-level acceptance criteria are consolidated in [MVP UX and functional specification](mvp-ux-functional-specification.md).
