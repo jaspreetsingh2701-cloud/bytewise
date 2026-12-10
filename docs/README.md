@@ -16,16 +16,16 @@
 
 | Document | Purpose | Lifecycle |
 |---|---|---|
-| [Product requirements](PRODUCT_REQUIREMENTS.md) | Product vision, target learners, scope, MVP and reference-product analysis | Proposed |
-| [Product and content closure recommendations](product/product-and-content-closure-recommendations.md) | Proposed Gate A resolutions for launch scope, UX open questions, metadata, Java content rollout and editorial quality | Proposed |
+| [Product requirements](PRODUCT_REQUIREMENTS.md) | Approved product vision, target learners, Java-first scope and MVP boundaries | Approved |
+| [Product and content closure recommendations](product/product-and-content-closure-recommendations.md) | Approved Gate A decisions for launch scope, UX, metadata, Java content rollout and editorial quality | Approved |
 | [Learner and admin product decisions](product/learner-and-admin-product-decision-proposals.md) | Approved anonymous access, learner progress, activity, plans, search, admin roles and MVP boundaries | Approved |
-| [Content standards](CONTENT_STANDARDS.md) | Lesson structure, exercises, interview content and quality expectations | Proposed |
+| [Content standards](CONTENT_STANDARDS.md) | Approved lesson, exercise, question, interview content and editorial quality expectations | Approved |
 | [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) | Navigation, screen inventory, role access and key learner/admin journeys | Proposed |
 | [Content data contract](design/content-data-contract.md) | Logical content entities, rich blocks, relationships, learner-state boundaries, validation and mock-first migration strategy | Proposed |
 | [Content contract decisions](design/content-contract-decision-proposals.md) | Approved authoring format, templates, curriculum hierarchy, difficulty, estimates, relationships, revision and deletion rules | Approved |
-| [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Proposed taxonomy, entity definitions and logical relationship cardinalities | Proposed |
+| [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Approved taxonomy, entity definitions and logical relationship cardinalities | Approved |
 | [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Low-fidelity layouts and interaction requirements for core learner/admin screens | Proposed |
-| [MVP UX and functional specification](design/mvp-ux-functional-specification.md) | Screen-level behavior, acceptance criteria and cross-screen rules for the Java-first MVP | Proposed |
+| [MVP UX and functional specification](design/mvp-ux-functional-specification.md) | Approved screen-level behavior, acceptance criteria and cross-screen rules for the Java-first MVP | Approved |
 | [Application architecture proposal](architecture/application-architecture-proposal.md) | Logical modules, responsibilities, trust boundaries, request flows, data ownership and cross-cutting concerns; Supabase Auth integration boundary | Proposed |
 | [Design system](design/design-system.md) | Design-token architecture, typography, themes, layout, component and accessibility rules | Proposed |
 | [Java flagship curriculum](curriculum/java-flagship-curriculum.md) | Proposed beginner-to-production Java roadmap, question map, practical path and Paynex milestones | Proposed |
