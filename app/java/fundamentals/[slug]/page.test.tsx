@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import JavaQuestionPage from './page';
-import { javaQuestion } from '@/src/modules/content/java-catalogue';
+import { javaQuestion } from '@/modules/content/java-catalogue';
 
 describe('Java question page', () => {
   it('renders the published question as a public learning resource', async () => {
