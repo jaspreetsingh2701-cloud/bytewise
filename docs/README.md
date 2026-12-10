@@ -31,8 +31,8 @@
 | [Design system](design/design-system.md) | Authoritative visual-system specification; approved accessibility/component constraints with visual tokens and presentation choices still open | Proposed |
 | [Java flagship curriculum](curriculum/java-flagship-curriculum.md) | Proposed beginner-to-production Java roadmap, question map, practical path and Paynex milestones | Proposed |
 | [Java content exemplars](curriculum/java-content-exemplars.md) | Representative deep-dive question, practical lesson, exercise and editorial review checklist | Proposed |
-| [ADR 0001 — Product boundaries](decisions/0001-product-boundaries.md) | Separation of Bytewise and Paynex responsibilities | Accepted |
-| [ADR 0002 — MVP scope](decisions/0002-mvp-scope.md) | Initial product-scope constraints | Accepted |
+| [ADR 0001 — Product boundaries](decisions/0001-product-boundaries.md) | Separation of Bytewise and Paynex responsibilities | Approved |
+| [ADR 0002 — MVP scope](decisions/0002-mvp-scope.md) | Initial product-scope constraints | Approved |
 | [ADR 0003 — Next.js application framework](decisions/0003-nextjs-application-framework.md) | Approved Next.js, React and TypeScript foundation | Approved |
 | [ADR 0004 — Tailwind CSS styling approach](decisions/0004-tailwind-css.md) | Approved Tailwind CSS and semantic design-token approach | Approved |
 | [ADR 0005 — TanStack Query for server state](decisions/0005-tanstack-query-server-state.md) | Approved client-managed server-state and cache strategy | Approved |
