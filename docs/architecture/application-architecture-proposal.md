@@ -13,7 +13,7 @@ related_adrs: []
 
 This document defines the approved logical application architecture for the Java-first Bytewise MVP. It translates the approved product behavior, content contract and MVP UX specification into system responsibilities, boundaries, trust zones and data flows.
 
-It is the approved logical architecture baseline, not a final deployment topology. Framework, styling, client server-state, authentication, database and ORM decisions are recorded in approved ADRs. API transport is proposed separately in ADR 0011; hosting, search, asset delivery, caching vendors and cloud deployment remain open.
+It is the approved logical architecture baseline, not a final deployment topology. Framework, styling, client server-state, authentication, database, ORM and API transport decisions are recorded in approved ADRs. Hosting, search, asset delivery, caching vendors and cloud deployment remain open.
 
 No application code, scaffolding or infrastructure is authorized by this document.
 
@@ -30,7 +30,7 @@ No application code, scaffolding or infrastructure is authorized by this documen
 
 ## 3. Proposed high-level architecture
 
-**Recommendation for review:** Start with a modular application (a modular monolith at the application/service boundary) rather than independently deployed microservices. Keep clear domain modules and repository interfaces so a module can be extracted later only if scale, team ownership or operational needs justify it.
+**Approved decision:** Start with a modular application (a modular monolith at the application/service boundary) rather than independently deployed microservices. Keep clear domain modules and repository interfaces so a module can be extracted later only if scale, team ownership or operational needs justify it.
 
 This recommendation does not mean one giant code module or one shared data model. Domain boundaries and dependency rules remain explicit.
 
@@ -316,7 +316,7 @@ Docker is a confirmed engineering requirement. Local development/test container 
 | Server-state/cache strategy | TanStack Query proposed for client server-state; not a replacement for server rendering or local state | Define ownership, invalidation and actual client-side use cases |
 | Database and data access | PostgreSQL approved; Supabase PostgreSQL preferred initial provider subject to operational validation (ADR 0009); Drizzle ORM approved (ADR 0010) | Validate region, cost, pooling, backup/recovery and finalize physical schema before implementation |
 | Authentication and sessions | Supabase Auth selected; Google/GitHub OAuth and email/password are the intended methods | Define integration, account linking, session lifecycle, server-side role enforcement and security configuration |
-| API/transport | Hybrid server-first model proposed in ADR 0011 | Review direct server use cases, Route Handlers and selective Server Actions; finalize route inventory and DTOs before implementation |
+| API/transport | Hybrid server-first model approved in ADR 0011 | Finalize the first route/use-case inventory and DTOs before implementation |
 | Search | Logical search contract only | Evaluate catalogue size, relevance, filters, typo tolerance and cost |
 | Assets and diagrams | Logical asset boundary only | Select storage, image processing, access and delivery |
 | Caching and CDN | Requirements recorded, vendors not selected | Define cache matrix, invalidation and privacy boundaries |
