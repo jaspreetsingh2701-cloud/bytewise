@@ -44,6 +44,7 @@
 | [Core web technology stack](technology/core-web-stack-proposal.md) | Approved framework, styling, rendering, client server state and authentication boundaries; remaining integrations deferred | Approved |
 | [Engineering standards and best practices](engineering/engineering-standards-and-best-practices.md) | Authoritative engineering principles, TypeScript/React/Next.js boundaries, security, accessibility, performance, review and AI-assisted development expectations | Proposed |
 | [Testing strategy and quality assurance](quality/testing-strategy.md) | Test layers, proposed TypeScript/React/browser/database tools, Bytewise invariants, accessibility/security testing and CI quality gates | Proposed |
+| [DevOps and engineering toolchain proposal](delivery/devops-and-engineering-toolchain-proposal.md) | Proposed Node/package policy, lint/format/hooks, Docker/Compose, GitHub Actions, security scanning, environments, versioning and release workflow | Proposed |
 | [ADR 0011 — API and transport boundary](decisions/0011-api-transport.md) | Proposed hybrid server-first transport using server application services, Route Handlers and selective Server Actions | Proposed |
 
 ## Planned documentation map
@@ -73,7 +74,7 @@ Documents will be added as the relevant decisions are explored and approved. We 
 6. Architecture and technology decisions, including the database/ORM evaluation.
 7. [Physical data model proposal](data/physical-data-model-proposal.md) and API/transport decisions.
 8. [Engineering standards](engineering/engineering-standards-and-best-practices.md) and [testing strategy](quality/testing-strategy.md).
-9. Delivery tooling, CI/CD, release and operations planning.
+9. [DevOps and engineering toolchain proposal](delivery/devops-and-engineering-toolchain-proposal.md), followed by hosting and operational readiness.
 
 ## Document lifecycle
 
