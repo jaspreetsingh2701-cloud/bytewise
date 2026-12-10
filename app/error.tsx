@@ -11,7 +11,9 @@ export default function Error({
       <p className="text-sm font-semibold uppercase tracking-widest text-rose-700 dark:text-rose-400">
         Something went wrong
       </p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight">We could not load this learning page</h1>
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+        We could not load this learning page
+      </h1>
       <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">
         Your place in the learning experience is safe. Try loading the page again.
       </p>
