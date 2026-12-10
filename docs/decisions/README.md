@@ -25,3 +25,4 @@ This directory contains numbered Architecture Decision Records (ADRs) and materi
 | [0008 — UI component library strategy](0008-component-library.md) | Proposed shadcn/ui components backed by Base UI primitives | Proposed |
 | [0009 — PostgreSQL database and managed provider](0009-postgresql-database.md) | PostgreSQL primary database; Supabase PostgreSQL preferred initial provider subject to validation | Proposed |
 | [0010 — TypeScript data access and ORM](0010-drizzle-orm.md) | Drizzle ORM with reviewed, version-controlled SQL migrations | Proposed |
+| [0011 — API and transport boundary](0011-api-transport.md) | Hybrid server-first model using direct server services, Route Handlers and selective Server Actions | Proposed |
