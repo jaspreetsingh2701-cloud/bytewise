@@ -20,7 +20,7 @@
 | [Content standards](CONTENT_STANDARDS.md) | Lesson structure, exercises, interview content and quality expectations | Proposed |
 | [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) | Navigation, screen inventory, role access and key learner/admin journeys | Proposed |
 | [Content data contract](design/content-data-contract.md) | Logical content entities, rich blocks, relationships, learner-state boundaries, validation and mock-first migration strategy | Proposed |
-| [Content contract decision proposals](design/content-contract-decision-proposals.md) | Proposed authoring format, templates, curriculum hierarchy, difficulty, estimates, relationships, revision and deletion rules | Proposed |
+| [Content contract decisions](design/content-contract-decision-proposals.md) | Proposed authoring format, templates, curriculum hierarchy, difficulty, estimates, relationships, revision and deletion rules | Proposed |
 | [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Proposed taxonomy, entity definitions and logical relationship cardinalities | Proposed |
 | [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Low-fidelity layouts and interaction requirements for core learner/admin screens | Proposed |
 | [Design system](design/design-system.md) | Design-token architecture, typography, themes, layout, component and accessibility rules | Proposed |
@@ -53,7 +53,7 @@ Documents will be added as the relevant decisions are explored and approved. We 
 
 1. [Product requirements](PRODUCT_REQUIREMENTS.md) and [content standards](CONTENT_STANDARDS.md).
 2. Product decisions in [decisions](decisions/README.md).
-3. [Information architecture and user journeys](design/information-architecture-and-user-journeys.md), [content data contract](design/content-data-contract.md), [content taxonomy and relationships](design/content-taxonomy-and-relationships.md) and [content contract decision proposals](design/content-contract-decision-proposals.md).
+3. [Information architecture and user journeys](design/information-architecture-and-user-journeys.md), [content data contract](design/content-data-contract.md), [content taxonomy and relationships](design/content-taxonomy-and-relationships.md) and [content contract decisions](design/content-contract-decision-proposals.md).
 4. [Learner and admin wireframes](design/learner-and-admin-wireframes.md) and [design system](design/design-system.md).
 5. [Java flagship curriculum](curriculum/java-flagship-curriculum.md) and representative content design.
 6. Architecture and technology decisions.
