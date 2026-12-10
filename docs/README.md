@@ -23,7 +23,7 @@
 | [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Proposed taxonomy, entity definitions and logical relationship cardinalities | Proposed |
 | [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Low-fidelity layouts and interaction requirements for core learner/admin screens | Proposed |
 | [Design system](design/design-system.md) | Design-token architecture, typography, themes, layout, component and accessibility rules | Proposed |
-| [Java flagship curriculum](curriculum/java-flagship-curriculum.md) | Proposed beginner-to-production Java roadmap, question map, practical path and Paynex milestones | Proposed |
+| [Java flagship curriculum](curriculum/java-flagship-curriculum.md) | Proposed beginner-to-production Java roadmap, question map, practical path and Paynex milestones | Proposed |\n| [Java content exemplars](curriculum/java-content-exemplars.md) | Representative deep-dive question, practical lesson, exercise and editorial review checklist | Proposed |
 | [ADR 0001 — Product boundaries](decisions/0001-product-boundaries.md) | Separation of Bytewise and Paynex responsibilities | Accepted |
 | [ADR 0002 — MVP scope](decisions/0002-mvp-scope.md) | Initial product-scope constraints | Accepted |
 | [ADR 0003 — Next.js application framework](decisions/0003-nextjs-application-framework.md) | Proposed web application framework | Proposed |
