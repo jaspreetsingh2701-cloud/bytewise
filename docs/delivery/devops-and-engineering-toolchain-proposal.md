@@ -217,7 +217,7 @@ GitHub settings must be configured in repository settings; documentation alone d
 
 ### 9.2 Code and secret scanning
 
-- Enable CodeQL for supported languages and repository settings.
+- Use CodeQL for static analysis of supported first-party source languages. The current JavaScript/TypeScript workflow, triggers, alert triage and limitations are documented in [Source-code security scanning](../engineering/security/code-scanning.md).
 - Enable GitHub secret scanning/push protection where available.
 - Use Gitleaks or equivalent CI scanning if native coverage is unavailable or insufficient.
 - Scan tracked repository content and PR changes.
