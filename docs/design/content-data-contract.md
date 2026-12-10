@@ -13,7 +13,7 @@ related_adrs: []
 
 Define a storage-independent logical contract for Bytewise learning content. The contract should support the Java question-led and practical-learning experiences first, then additional technologies such as Python, React and Angular without requiring technology-specific UI structures.
 
-This document brings together the existing taxonomy, content standards and Java content exemplars. It describes the shape and behavior content must support; it is not a database schema, API specification, serialization decision or implementation authorization.
+This document brings together the existing taxonomy, content standards and Java content exemplars. It describes the shape and behavior content must support; it is not a physical database schema, endpoint DTO specification or implementation authorization.
 
 The logical entities, relationships and authoring rules below are approved; implementation-specific validation and persistence details remain subject to engineering review.
 
