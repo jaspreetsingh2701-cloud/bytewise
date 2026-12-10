@@ -23,3 +23,5 @@ This directory contains numbered Architecture Decision Records (ADRs) and materi
 | [0006 — Modular application boundary](0006-modular-application-boundary.md) | Proposed modular application boundary instead of premature microservices | Proposed |
 | [0007 — Supabase Auth](0007-supabase-auth.md) | Supabase Auth selected for Bytewise identity; application roles remain Bytewise-owned | Approved |
 | [0008 — UI component library strategy](0008-component-library.md) | Proposed shadcn/ui components backed by Base UI primitives | Proposed |
+| [0009 — PostgreSQL database and managed provider](0009-postgresql-database.md) | PostgreSQL primary database; Supabase PostgreSQL preferred initial provider subject to validation | Proposed |
+| [0010 — TypeScript data access and ORM](0010-drizzle-orm.md) | Drizzle ORM with reviewed, version-controlled SQL migrations | Proposed |
