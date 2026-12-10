@@ -26,6 +26,7 @@
 | [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Approved taxonomy, entity definitions and logical relationship cardinalities | Approved |
 | [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Low-fidelity layouts and interaction requirements for core learner/admin screens | Proposed |
 | [MVP UX and functional specification](design/mvp-ux-functional-specification.md) | Approved screen-level behavior, acceptance criteria and cross-screen rules for the Java-first MVP | Approved |
+| [Architecture closure recommendations](architecture/architecture-closure-recommendations.md) | Proposed Gate B decisions for modular boundaries, UI primitives, API transport and physical data model | Proposed |
 | [Application architecture proposal](architecture/application-architecture-proposal.md) | Logical modules, responsibilities, trust boundaries, request flows, data ownership and cross-cutting concerns; Supabase Auth integration boundary | Proposed |
 | [Design system](design/design-system.md) | Design-token architecture, typography, themes, layout, component and accessibility rules | Proposed |
 | [Java flagship curriculum](curriculum/java-flagship-curriculum.md) | Proposed beginner-to-production Java roadmap, question map, practical path and Paynex milestones | Proposed |
