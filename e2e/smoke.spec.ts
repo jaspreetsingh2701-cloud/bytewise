@@ -15,10 +15,21 @@ test('a public visitor can reach the Java question experience', async ({ page })
   await expect(page).toHaveURL(
     /\/java\/fundamentals\/is-java-pass-by-value-or-pass-by-reference$/,
   );
-  await expect(
-    page.getByRole('heading', { name: 'Is Java pass-by-value or pass-by-reference?' }),
-  ).toBeVisible();
+  const questionHeading = page.getByRole('heading', {
+    name: 'Is Java pass-by-value or pass-by-reference?',
+  });
+  await expect(questionHeading).toBeVisible();
+  await expect(questionHeading).toBeFocused();
   await expect(page.getByRole('heading', { name: 'Testing and validation' })).toBeVisible();
+});
+
+test('unknown questions show a recovery state', async ({ page }) => {
+  await page.goto('/java/fundamentals/not-a-published-question');
+
+  await expect(
+    page.getByRole('heading', { name: 'This learning page is unavailable' }),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Browse Java Fundamentals' })).toBeVisible();
 });
 
 test('the question collection navigation is keyboard reachable on a narrow viewport', async ({
