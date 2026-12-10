@@ -1,19 +1,19 @@
 ---
-title: Bytewise learner and administration product decision proposals
-status: Proposed
+title: Bytewise learner and administration product decisions
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
 related_adrs: []
 ---
 
-# Bytewise learner and administration product decision proposals
+# Bytewise learner and administration product decisions
 
 ## 1. Purpose and status
 
-This document proposes product behavior for anonymous visitors, signed-in learners and administrators. It narrows the open questions in the Product Requirements and Information Architecture documents.
+This document records the approved product behavior for anonymous visitors, signed-in learners and administrators.
 
-These are recommendations for product-owner review, not approved requirements. They do not select an authentication provider, database, API, frontend implementation or deployment platform. No application code or scaffolding is authorized.
+The product owner explicitly approved the nine decisions recorded below. The decisions establish product behavior and initial scope; they do not select an authentication provider, database, API, frontend implementation or deployment platform. They do not select an authentication provider, database, API, frontend implementation or deployment platform. No application code or scaffolding is authorized.
 
 ## 2. Recommended product principles
 
@@ -27,7 +27,7 @@ These are recommendations for product-owner review, not approved requirements. T
 
 ## 3. Anonymous visitor behavior
 
-**Recommendation:** Anonymous visitors can browse and read all published public content, search, change the theme, and navigate roadmaps and learning paths.
+**Approved decision:** Anonymous visitors can browse and read all published public content, search, change the theme, and navigate roadmaps and learning paths.
 
 Do not promise cross-device or durable personal progress to anonymous visitors. Avoid silently creating a persistent learner identity.
 
@@ -37,9 +37,9 @@ Sign-in prompts should appear when a visitor explicitly attempts a personal acti
 
 ## 4. Signed-in learner state
 
-**Recommendation:** Store personal learning state separately from shared content and associate it with a stable learner identity and stable content identity.
+**Approved decision:** Store personal learning state separately from shared content and associate it with a stable learner identity and stable content identity.
 
-Candidate learner capabilities:
+Approved learner capabilities:
 
 - Bookmark and remove bookmarks for questions, lessons and resources.
 - Explicitly mark a question, lesson or exercise complete and optionally reopen it.
@@ -54,18 +54,18 @@ A completion record should retain the content identity and the revision complete
 
 ## 5. Daily activity, history and streak
 
-**Recommendation:** Treat the activity stream as a record of meaningful learning actions, not a feed of every page view.
+**Approved decision:** Treat the activity stream as a record of meaningful learning actions, not a feed of every page view.
 
-Candidate qualifying events:
+Qualifying activity events:
 
 - Marking a question, lesson or exercise complete.
 - Completing a meaningful exercise/checkpoint, if the product records that action.
 - Adding or removing a bookmark should not count as learning activity by default.
 - Opening or refreshing a page should not count as learning activity.
 
-The activity history may be presented as a calendar heatmap plus a chronological recent-activity list. These are complementary views, not separate sources of truth.
+The activity history is presented as a calendar heatmap plus a chronological recent-activity list. These are complementary views, not separate sources of truth.
 
-A streak should be deferred from the first MVP unless its rules can be explained simply. If introduced, define:
+Streak mechanics are deferred from the first MVP. If introduced later, define:
 - Which events qualify.
 - Which timezone determines a calendar day.
 - Whether a minimum number of actions or learning minutes is required.
@@ -76,13 +76,13 @@ Do not infer learning duration from tab-open time. Do not label a day active bas
 
 ## 6. Study plans and roadmaps
 
-**Recommendation:** Separate three concepts:
+**Approved decision:** Separate three concepts:
 
 - **Roadmap:** A curated view of concepts and their recommended progression. It is primarily for discovery and understanding dependencies.
 - **Learning path:** The structured practical curriculum with stages, lessons and exercises.
 - **Study plan:** A schedule or sequence that helps a learner decide what to study and when.
 
-For the first release, prefer curated roadmaps and curated study plans. Allow a signed-in learner to follow/enroll in a plan and track progress without editing the canonical plan.
+The first release uses curated roadmaps and curated study plans. Allow a signed-in learner to follow/enroll in a plan and track progress without editing the canonical plan.
 
 Defer fully customizable plans, automatic plan generation, calendar integrations and adaptive scheduling until the Java learning experience has been validated.
 
@@ -92,7 +92,7 @@ A learner's enrollment/progress must not mutate the shared roadmap or plan defin
 
 **Recommendation for the initial catalogue:** Search published questions, lessons, topics, categories and curated resources. Include technology and content-type context in results.
 
-Candidate filters:
+Initial filters:
 - Technology.
 - Content type.
 - Category or topic.
@@ -109,11 +109,11 @@ Advanced ranking, typo tolerance, personalization, autocomplete and semantic sea
 
 ## 8. Admin roles and publishing workflow
 
-**Recommendation for the initial operating model:** Start with one trusted Administrator role that can manage taxonomy and content, preview, publish, unpublish and archive. Keep permissions logically distinct in the authorization model so separate roles can be introduced later without redesigning every operation.
+**Approved decision for the initial operating model:** Start with one trusted Administrator role that can manage taxonomy and content, preview, publish, unpublish and archive. Keep permissions logically distinct in the authorization model so separate roles can be introduced later without redesigning every operation.
 
 Do not assume that every signed-in account is an administrator. Admin access must be granted explicitly and checked server-side for every protected operation, including APIs and draft preview.
 
-Suggested future role separation, if multiple contributors are introduced:
+Future role separation may be introduced if multiple contributors are added:
 
 | Capability | Author | Reviewer | Publisher | Administrator |
 |---|---:|---:|---:|---:|
@@ -128,7 +128,7 @@ Suggested future role separation, if multiple contributors are introduced:
 
 The table is a future role model, not a requirement to implement all roles in the MVP.
 
-Recommended content lifecycle:
+Approved content lifecycle:
 1. Author creates or edits a draft.
 2. Content is validated and previewed.
 3. For a single-admin MVP, the same administrator may publish after review.
@@ -145,7 +145,7 @@ A user-facing action should not imply that archiving removes historical learner 
 
 ## 10. Recommended MVP boundary
 
-The following is a proposed prioritization, not a final commitment.
+The following is the approved initial prioritization.
 
 ### Core MVP candidates
 
@@ -183,9 +183,9 @@ The following is a proposed prioritization, not a final commitment.
 - Define account export/deletion and retention requirements during security and data-lifecycle design.
 - Avoid collecting sensitive personal information that is not needed for a learning platform.
 
-## 12. Decisions requiring product-owner approval
+## 12. Approved product decisions
 
-Please review these recommendations:
+The product owner approved these decisions:
 
 1. Anonymous visitors can read and search, but personal progress/bookmarks require sign-in; no anonymous cross-device progress.
 2. Completion is explicit, not inferred from page views.
@@ -197,7 +197,7 @@ Please review these recommendations:
 8. The MVP includes bookmarks, explicit completion and basic progress/resume, while advanced gamification and personalization are deferred.
 9. Archive/unpublish defaults preserve learner history and references, consistent with the approved content contract.
 
-Approval of this document would approve these product behaviors and scope recommendations only. It would not approve architecture, technology selections, engineering/DevOps foundations or application implementation.
+These approved product behaviors and scope boundaries do not approve architecture, technology selections, engineering/DevOps foundations or application implementation. It would not approve architecture, technology selections, engineering/DevOps foundations or application implementation.
 
 ## 13. Related source-of-truth documents
 
