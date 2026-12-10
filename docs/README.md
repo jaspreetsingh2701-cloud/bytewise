@@ -54,6 +54,7 @@
 | [Source-code security scanning](engineering/security/code-scanning.md) | Authoritative CodeQL configuration, scan triggers, alert triage, remediation and relationship to other security controls | Approved |
 | [Engineering and delivery closure recommendations](delivery/engineering-delivery-closure-recommendations.md) | Approved Gate C decisions for coding standards, testing, Docker, CI/CD, security, governance and releases | Approved |
 | [Implementation readiness audit](delivery/implementation-readiness-audit.md) | Approved Gate D plan, current readiness status and explicit implementation authorization checklist | Approved |
+| [Project scope and progress](delivery/project-status-and-roadmap.md) | Current approved product scope, milestone status, verified delivery evidence, open work and authorization boundaries | Active status record |
 | [ADR 0011 — API and transport boundary](decisions/0011-api-transport.md) | Approved hybrid server-first transport using server application services, Route Handlers and selective Server Actions | Approved |
 
 ## Planned documentation map
