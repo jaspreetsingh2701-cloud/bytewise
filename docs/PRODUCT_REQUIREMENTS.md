@@ -314,6 +314,8 @@ Targets and event definitions should be specified before implementation and shou
 
 ## 17. Open product decisions
 
+Detailed recommendations for anonymous access, learner progress, daily activity, study plans, search, admin roles and MVP prioritization are maintained in [Learner and admin product decision proposals](product/learner-and-admin-product-decision-proposals.md). These remain Proposed pending product-owner review.
+
 - Final definitions and relationships for technology, subject, category, topic, lesson and question.
 - Exact Java question-based curriculum and practical curriculum, including their cross-links.
 - Which capabilities are in MVP versus the next release.
