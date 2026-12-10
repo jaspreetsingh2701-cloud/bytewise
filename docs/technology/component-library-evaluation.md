@@ -1,6 +1,6 @@
 ---
 title: Bytewise component library evaluation
-status: Proposed
+status: Superseded
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -13,7 +13,7 @@ related_adrs: [0003, 0004, 0008]
 
 Evaluate the reusable UI implementation approach for Bytewise, which has an approved Next.js, React, TypeScript and Tailwind CSS foundation. This document evaluates component behavior and source ownership separately from Bytewise's visual design system.
 
-This is a recommendation for review. ADR 0008 remains Proposed until explicitly approved.
+This evaluation records the options considered. The decision has since been approved in ADR 0008; that ADR is authoritative if this historical analysis and the decision record differ.
 
 ## 2. Bytewise requirements
 
@@ -162,4 +162,4 @@ The validation must include keyboard-only use, screen-reader spot checks, mobile
 
 ## 9. Scope boundary
 
-This evaluation does not install packages, generate components, create application code or authorize UI implementation. The component choice remains Proposed until ADR 0008 is explicitly approved.
+This evaluation does not install packages, generate components, create application code or authorize UI implementation. The component choice is approved in ADR 0008. The representative implementation validation described above remains future work and is not authorized by this document.
