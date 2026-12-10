@@ -1,0 +1,61 @@
+# Bytewise documentation
+
+**Status:** Active documentation baseline  
+**Source of truth:** This directory for product requirements, learning-content standards, architecture, technical decisions and delivery planning.
+
+## Documentation principles
+
+- Keep documents focused, readable and useful to product, design and engineering.
+- Maintain one authoritative document per subject; link to it rather than duplicating content.
+- Distinguish proposed direction from approved decisions and verified implementation.
+- Record material technical decisions as numbered ADRs.
+- Keep Bytewise and Paynex as separate products and repositories. Document their integration contract explicitly where learning assignments connect to Paynex.
+- Do not begin application implementation until product requirements, architecture and engineering foundations have been reviewed and explicitly approved.
+
+## Current documentation
+
+| Document | Purpose | Lifecycle |
+|---|---|---|
+| [Product requirements](PRODUCT_REQUIREMENTS.md) | Product vision, target learners, scope, MVP and reference-product analysis | Proposed |
+| [Content standards](CONTENT_STANDARDS.md) | Lesson structure, exercises, interview content and quality expectations | Proposed |
+| [ADR 0001 — Product boundaries](decisions/0001-product-boundaries.md) | Separation of Bytewise and Paynex responsibilities | Accepted |
+| [ADR 0002 — MVP scope](decisions/0002-mvp-scope.md) | Initial product-scope constraints | Accepted |
+
+## Planned documentation map
+
+Documents will be added as the relevant decisions are explored and approved. We will not create empty placeholder files merely to fill a directory tree.
+
+| Area | Planned authoritative documents |
+|---|---|
+| Product | PRD, MVP scope, roadmap, personas, glossary |
+| Design | Design system, information architecture, user flows, wireframes, accessibility |
+| Architecture | System architecture, component boundaries, integrations, security architecture |
+| Technology | Tech stack, engineering standards, coding conventions, technology evaluations |
+| Data | Database schema, content model/data dictionary, data lifecycle |
+| API | API documentation, API conventions, error handling and contracts |
+| Quality | Acceptance criteria, testing strategy, quality gates |
+| Delivery | Task breakdown, development workflow, CI/CD, versioning and releases |
+| Operations | Docker/local development, environments, observability, deployment, rollback and recovery |
+| Content operations | Curriculum design, lesson authoring, review, publishing and content versioning |
+
+## Reading order
+
+1. [Product requirements](PRODUCT_REQUIREMENTS.md) and [content standards](CONTENT_STANDARDS.md).
+2. Product decisions in [decisions](decisions/README.md).
+3. Design and user journeys once the product scope is agreed.
+4. Architecture and technology decisions.
+5. Data model and API contracts.
+6. Acceptance criteria, testing and delivery planning.
+7. Operations and deployment planning.
+
+## Document lifecycle
+
+Use the lifecycle and metadata conventions in [documentation conventions](documentation-conventions.md). A document being Approved does not mean the feature it describes has been implemented or verified.
+
+## Change control
+
+- Material product or architecture changes must update the relevant source-of-truth document.
+- Significant technical decisions require a numbered ADR.
+- Keep assumptions, open questions, risks and deferred scope visible.
+- Update related documentation in the same PR as the change it describes.
+- All changes go through a feature branch and PR targeting `main`; direct commits to `main` are not part of our workflow.
