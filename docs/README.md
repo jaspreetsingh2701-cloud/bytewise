@@ -39,6 +39,8 @@
 | [ADR 0006 — Modular application boundary](decisions/0006-modular-application-boundary.md) | Approved modular monolith and dependency boundaries | Approved |
 | [ADR 0007 — Supabase Auth](decisions/0007-supabase-auth.md) | Supabase Auth selected for social and email/password authentication; Bytewise retains authorization ownership | Approved |
 | [ADR 0008 — UI component library strategy](decisions/0008-component-library.md) | Approved shadcn/ui component source backed by Base UI primitives | Approved |
+| [ADR 0009 — PostgreSQL database](decisions/0009-postgresql-database.md) | PostgreSQL primary database and Supabase PostgreSQL preferred-provider direction, subject to operational validation | Approved |
+| [ADR 0010 — Drizzle ORM](decisions/0010-drizzle-orm.md) | Drizzle ORM and reviewed, version-controlled SQL migrations | Approved |
 | [Component library evaluation](technology/component-library-evaluation.md) | Historical options analysis; component-library decision is now governed by approved ADR 0008 | Superseded |
 | [Database and ORM evaluation](technology/database-and-orm-evaluation.md) | Approved PostgreSQL/provider and Drizzle ORM evaluation; operational provider validation remains | Approved |
 | [Physical data model](data/physical-data-model-proposal.md) | Approved relational mapping for content, revisions, taxonomy, curriculum, learner state and audit; executable schema remains an implementation task | Approved |
