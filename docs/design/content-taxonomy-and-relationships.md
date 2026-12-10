@@ -13,7 +13,7 @@ related_adrs: []
 
 This document defines the approved logical content taxonomy and relationship model for Bytewise. It resolves the most important vocabulary and navigation questions raised in the product requirements and information architecture.
 
-It is a conceptual model, not a database schema, API contract or implementation instruction. Relationship cardinalities and examples are proposed for product review. Database normalization, indexes, field types, API shapes and technology choices belong to later architecture work.
+It is a conceptual model, not a database schema, API contract or implementation instruction. Relationship cardinalities and examples reflect the approved product taxonomy and navigation rules. Database normalization, indexes, field types, API shapes and technology choices belong to later architecture work.
 
 ## 2. Design goals
 
@@ -75,7 +75,7 @@ A technology may have subjects when they provide useful broad organization. For 
 
 A small technology course may work perfectly well with topics and categories and no Subject records. A subject is an optional grouping, not a mandatory parent between Technology and Topic.
 
-## 4. Proposed navigation and relationship model
+## 4. Approved navigation and relationship model
 
 The logical model has two related but distinct structures.
 
@@ -135,9 +135,9 @@ Questions, lessons and exercises may link to each other through typed relationsh
 
 Use explicit relationship types rather than relying only on unstructured arrays of IDs. The initial release may support a small subset, but the meaning of each link should be clear to the learner.
 
-## 5. Proposed relationship cardinalities
+## 5. Approved relationship cardinalities
 
-| Relationship | Proposed cardinality | Notes |
+| Relationship | Cardinality | Notes |
 |---|---|---|
 | Technology → Subject | 1 to 0..many | Subjects are optional |
 | Technology → Topic | 1 to 1..many | A topic has exactly one owning technology |
@@ -203,7 +203,7 @@ A lesson such as "Choosing and using Java collections" may cover List, Set and M
 
 ## 7. Content identity and URL rules
 
-Proposed rules:
+Approved rules:
 - Every content entity has a stable internal identifier that does not change when its title changes.
 - Publicly addressable content has a human-readable slug unique within its content route scope.
 - Titles are editable; identifiers are not derived from array position or display order.
@@ -296,21 +296,19 @@ Validation should report the offending record and relationship rather than silen
 
 These decisions require subsequent design and technology evaluation.
 
-## 12. Review questions
+## 12. Approved taxonomy and relationship decisions
 
-The following product-level choices are approved:
+1. **Category vs Topic:** Topic is the canonical reusable concept; Category is a curated, ordered collection that can include questions and other supported content.
+2. **Subject:** Subject is optional and is not a mandatory hierarchy level.
+3. **Question ownership:** Each question has exactly one primary Topic, with optional secondary Topic associations.
+4. **Question collections:** A question may appear in multiple categories, with order defined independently in each category.
+5. **Practical curriculum:** The hierarchy is Learning Path → Stage → Lesson → Exercise; no separate Module level is used.
+6. **Cross-linking:** Questions and lessons may use controlled typed relationships such as prerequisite, practical application and follow-up.
 
-1. **Category vs Topic:** Is it correct that Topic represents the canonical concept, while Category is a curated, ordered collection that can include multiple topics and questions?
-2. **Subject:** Should Subject remain optional rather than a mandatory hierarchy level?
-3. **Question ownership:** Should each question have exactly one primary Topic, with optional secondary Topic associations?
-4. **Question collections:** Should a question be allowed to appear in multiple categories with a different order in each?
-5. **Practical curriculum:** Use Learning Path → Stage → Lesson → Exercise; no separate Module level is used in the initial model.
-6. **Cross-linking:** Should questions and lessons link to each other using typed relationships such as prerequisite, practical application and follow-up?
-
-These decisions are approved and form the basis for the logical content contract. Database mapping and API representations remain separate architecture decisions.
+These decisions form the approved logical content contract. Database mapping is governed by the approved physical data model, and transport behavior by ADR 0011.
 
 ## 13. Review and approval
 
-This model is Approved. The information architecture and content standards use the same terminology. Only then should the logical model be translated into typed contracts and representative mock records.
+This model is Approved and uses the same terminology as the information architecture, content standards and logical content contract. Typed contracts and representative mock records may be implemented only within the separately authorized implementation milestones.
 
 Approval of this document does not authorize application implementation, database selection or API design.
