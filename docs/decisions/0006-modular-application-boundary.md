@@ -1,6 +1,6 @@
 # ADR 0006: Modular application boundary for the Bytewise MVP
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 - **Decision owners:** Product / Engineering
 - **Related requirements:** Product requirements; MVP UX and functional specification

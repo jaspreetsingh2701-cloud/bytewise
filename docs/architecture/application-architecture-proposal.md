@@ -1,6 +1,6 @@
 ---
 title: Bytewise application architecture proposal
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -11,9 +11,9 @@ related_adrs: []
 
 ## 1. Purpose and decision boundary
 
-This document proposes the logical application architecture for the Java-first Bytewise MVP. It translates the approved product behavior, content contract and MVP UX specification into system responsibilities, boundaries, trust zones and data flows.
+This document defines the approved logical application architecture for the Java-first Bytewise MVP. It translates the approved product behavior, content contract and MVP UX specification into system responsibilities, boundaries, trust zones and data flows.
 
-It is a logical architecture proposal, not a final deployment topology. Framework, styling, client server-state, authentication, database and ORM decisions are recorded in approved ADRs. API transport is proposed separately in ADR 0011; hosting, search, asset delivery, caching vendors and cloud deployment remain open.
+It is the approved logical architecture baseline, not a final deployment topology. Framework, styling, client server-state, authentication, database and ORM decisions are recorded in approved ADRs. API transport is proposed separately in ADR 0011; hosting, search, asset delivery, caching vendors and cloud deployment remain open.
 
 No application code, scaffolding or infrastructure is authorized by this document.
 

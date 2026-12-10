@@ -1,6 +1,6 @@
 ---
 title: Bytewise DevOps and engineering toolchain proposal
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -13,7 +13,7 @@ related_adrs: [0003, 0004, 0005, 0007, 0009, 0010, 0011]
 
 This document proposes repository tooling, local development, CI quality gates, container strategy, security automation, versioning and release workflow for Bytewise.
 
-**Lifecycle: Proposed.** All choices require review and approval. Nothing described here is installed or configured.
+**Lifecycle: Approved.** This is the approved delivery/tooling direction. Nothing described here is installed or configured; exact versions and repository settings require implementation-time verification.
 
 This is a tooling and delivery proposal, not implementation authorization. It does not create application code, package manifests, Dockerfiles, Compose files, GitHub Actions workflows, secrets, cloud resources, databases or deployments.
 

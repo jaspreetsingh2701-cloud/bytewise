@@ -1,6 +1,6 @@
 ---
 title: ADR 0011 — API and transport boundary
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -9,7 +9,7 @@ related_adrs: [0003, 0005, 0006, 0007, 0010]
 
 # ADR 0011: API and transport boundary
 
-- **Status:** Proposed — pending review
+- **Status:** Accepted — owner approved
 - **Date:** 2026-12-10
 
 ## Context

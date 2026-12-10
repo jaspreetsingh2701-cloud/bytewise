@@ -26,8 +26,8 @@
 | [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Approved taxonomy, entity definitions and logical relationship cardinalities | Approved |
 | [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Low-fidelity layouts and interaction requirements for core learner/admin screens | Proposed |
 | [MVP UX and functional specification](design/mvp-ux-functional-specification.md) | Approved screen-level behavior, acceptance criteria and cross-screen rules for the Java-first MVP | Approved |
-| [Architecture closure recommendations](architecture/architecture-closure-recommendations.md) | Proposed Gate B decisions for modular boundaries, UI primitives, API transport and physical data model | Proposed |
-| [Application architecture proposal](architecture/application-architecture-proposal.md) | Logical modules, responsibilities, trust boundaries, request flows, data ownership and cross-cutting concerns; Supabase Auth integration boundary | Proposed |
+| [Architecture closure recommendations](architecture/architecture-closure-recommendations.md) | Approved Gate B decisions for modular boundaries, UI primitives, API transport and physical data model | Approved |
+| [Application architecture proposal](architecture/application-architecture-proposal.md) | Approved logical modules, responsibilities, trust boundaries, request flows and data ownership | Approved |
 | [Design system](design/design-system.md) | Design-token architecture, typography, themes, layout, component and accessibility rules | Proposed |
 | [Java flagship curriculum](curriculum/java-flagship-curriculum.md) | Proposed beginner-to-production Java roadmap, question map, practical path and Paynex milestones | Proposed |
 | [Java content exemplars](curriculum/java-content-exemplars.md) | Representative deep-dive question, practical lesson, exercise and editorial review checklist | Proposed |
@@ -36,19 +36,19 @@
 | [ADR 0003 — Next.js application framework](decisions/0003-nextjs-application-framework.md) | Approved Next.js, React and TypeScript foundation | Approved |
 | [ADR 0004 — Tailwind CSS styling approach](decisions/0004-tailwind-css.md) | Approved Tailwind CSS and semantic design-token approach | Approved |
 | [ADR 0005 — TanStack Query for server state](decisions/0005-tanstack-query-server-state.md) | Approved client-managed server-state and cache strategy | Approved |
-| [ADR 0006 — Modular application boundary](decisions/0006-modular-application-boundary.md) | Proposed modular application boundary instead of premature microservices | Proposed |
+| [ADR 0006 — Modular application boundary](decisions/0006-modular-application-boundary.md) | Approved modular monolith and dependency boundaries | Approved |
 | [ADR 0007 — Supabase Auth](decisions/0007-supabase-auth.md) | Supabase Auth selected for social and email/password authentication; Bytewise retains authorization ownership | Approved |
-| [ADR 0008 — UI component library strategy](decisions/0008-component-library.md) | Proposed shadcn/ui component source backed by Base UI primitives | Proposed |
+| [ADR 0008 — UI component library strategy](decisions/0008-component-library.md) | Approved shadcn/ui component source backed by Base UI primitives | Approved |
 | [Component library evaluation](technology/component-library-evaluation.md) | Options, trade-offs, recommended ownership model and future validation criteria | Proposed |
 | [Database and ORM evaluation](technology/database-and-orm-evaluation.md) | PostgreSQL/provider and TypeScript data-access options, migration controls and recommendations | Proposed |
-| [Physical data model proposal](data/physical-data-model-proposal.md) | Proposed relational mapping for content, revisions, taxonomy, curriculum, learner state and audit | Proposed |
+| [Physical data model](data/physical-data-model-proposal.md) | Approved relational mapping for content, revisions, taxonomy, curriculum, learner state and audit; executable schema remains an implementation task | Approved |
 | [API and transport evaluation](technology/api-boundary-evaluation.md) | Server Components, Route Handlers, Server Actions, DTOs, security and cache boundaries | Proposed |
 | [Core web technology stack](technology/core-web-stack-proposal.md) | Approved framework, styling, rendering, client server state and authentication boundaries; remaining integrations deferred | Approved |
-| [Engineering standards and best practices](engineering/engineering-standards-and-best-practices.md) | Authoritative engineering principles, TypeScript/React/Next.js boundaries, security, accessibility, performance, review and AI-assisted development expectations | Proposed |
-| [Testing strategy and quality assurance](quality/testing-strategy.md) | Test layers, proposed TypeScript/React/browser/database tools, Bytewise invariants, accessibility/security testing and CI quality gates | Proposed |
-| [DevOps and engineering toolchain proposal](delivery/devops-and-engineering-toolchain-proposal.md) | Proposed Node/package policy, lint/format/hooks, Docker/Compose, GitHub Actions, security scanning, environments, versioning and release workflow | Proposed |
-| [Engineering and delivery closure recommendations](delivery/engineering-delivery-closure-recommendations.md) | Proposed Gate C resolutions for coding standards, testing, Docker, CI/CD, security, governance and releases | Proposed |\n| [Implementation readiness audit](delivery/implementation-readiness-audit.md) | Consolidated approval status, implementation blockers, deferred scope, closure gates and implementation-readiness checklist | Proposed |
-| [ADR 0011 — API and transport boundary](decisions/0011-api-transport.md) | Proposed hybrid server-first transport using server application services, Route Handlers and selective Server Actions | Proposed |
+| [Engineering standards and best practices](engineering/engineering-standards-and-best-practices.md) | Approved engineering principles, TypeScript/React/Next.js boundaries, security, accessibility, performance, review and AI-assisted development expectations | Approved |
+| [Testing strategy and quality assurance](quality/testing-strategy.md) | Approved test layers, tools, Bytewise invariants, accessibility/security testing and CI quality gates | Approved |
+| [DevOps and engineering toolchain](delivery/devops-and-engineering-toolchain-proposal.md) | Approved Node/package policy, lint/format/hooks, Docker/Compose, GitHub Actions, security scanning, environments, versioning and release workflow | Approved |
+| [Engineering and delivery closure recommendations](delivery/engineering-delivery-closure-recommendations.md) | Approved Gate C decisions for coding standards, testing, Docker, CI/CD, security, governance and releases | Approved |\n| [Implementation readiness audit](delivery/implementation-readiness-audit.md) | Current gate status, remaining implementation-readiness work and explicit authorization checklist | Proposed |
+| [ADR 0011 — API and transport boundary](decisions/0011-api-transport.md) | Approved hybrid server-first transport using server application services, Route Handlers and selective Server Actions | Approved |
 
 ## Planned documentation map
 
