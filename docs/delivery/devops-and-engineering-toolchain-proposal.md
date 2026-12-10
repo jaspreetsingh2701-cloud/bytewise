@@ -13,9 +13,9 @@ related_adrs: [0003, 0004, 0005, 0007, 0009, 0010, 0011]
 
 This document proposes repository tooling, local development, CI quality gates, container strategy, security automation, versioning and release workflow for Bytewise.
 
-**Lifecycle: Approved.** This is the approved delivery/tooling direction. Nothing described here is installed or configured; exact versions and repository settings require implementation-time verification.
+**Lifecycle: Approved.** This is the approved delivery/tooling source of truth. M0 implementation is in progress on `feat/m0-engineering-foundation`; the repository files are the implementation record. Exact dependency resolution, lockfile generation, local execution and CI verification remain outstanding until M0 checks pass.
 
-This is a tooling and delivery proposal, not implementation authorization. It does not create application code, package manifests, Dockerfiles, Compose files, GitHub Actions workflows, secrets, cloud resources, databases or deployments.
+M0 authorization is limited to engineering-foundation assets. It does not authorize M1 product features, hosted database provisioning, production secrets, hosting selection or deployment.
 
 ## 2. Design goals
 
