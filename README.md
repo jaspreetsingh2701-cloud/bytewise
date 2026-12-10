@@ -21,7 +21,7 @@ The first substantial learning path is Java, Spring, databases, and distributed 
 
 ## Documentation-first workflow
 
-No application implementation should begin until product requirements, architecture decisions, data/content models, and delivery milestones have been reviewed and recorded in `docs/`.
+Product requirements, architecture decisions, data/content models, and delivery milestones are documented and approved. M0 engineering-foundation work is now in progress on a feature branch; M1 learning-product implementation remains separately gated.
 
 ## Repository map
 
