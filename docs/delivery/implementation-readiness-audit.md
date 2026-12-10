@@ -1,7 +1,7 @@
 ---
 title: Bytewise implementation readiness audit
 status: Proposed
-version: 0.2
+version: 0.3
 last_updated: 2026-12-10
 source_of_truth: true
 related_adrs: [0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
@@ -54,17 +54,121 @@ These are implementation-readiness details, not reasons to reopen approved direc
 7. Verify GitHub plan support and configure branch rules, required checks, Dependabot, CodeQL and secret scanning accordingly.
 8. Select hosting/deployment provider and define initial staging/production environments; hosting remains unselected.
 
-## 5. Gate D deliverables
+## 5. Gate D implementation plan
 
-Before implementation, produce one compact implementation plan containing:
-- Requirement-to-screen-to-module-to-test traceability for the first release.
-- The first vertical slice, acceptance criteria, dependencies and verification steps.
-- Initial repository structure and package/script inventory derived from approved architecture.
-- Initial database tables and migrations in scope for that slice.
-- Explicit deferred items and operational assumptions.
-- Milestone sequence for public content, authentication, learner progress and admin publishing.
+This section is the working implementation plan for the first Bytewise release. It is intentionally limited to the first useful product journey and the dependencies needed to deliver it. It does not authorize implementation.
 
-Candidate first slice: render one published Java category and question from the approved content contract through the server-side repository boundary, with responsive question navigation and tests for content validation, rendering and navigation.
+### 5.1 First vertical slice — public Java question experience
+
+**User outcome:** A visitor can open the Java learning area, choose a question category, navigate an ordered list of questions and read a rich question page without signing in.
+
+Use the existing exemplar, **“Is Java pass-by-value or pass-by-reference?”**, as the first content fixture. Do not create a second sample question just to demonstrate the renderer.
+
+| Step | Requirement / screen | Application boundary | Verification |
+|---|---|---|---|
+| VS-01 | Open Java landing and enter a question collection | Next.js route + server-side catalogue query | Playwright: landing and collection navigation |
+| VS-02 | View ordered category questions in a side navigation | Category/question-list domain query + accessible UI | RTL: current item, ordering, selected state; Playwright: keyboard and mobile drawer |
+| VS-03 | Open a canonical question URL and read the full content | Server Component + content query service + content repository port | Unit: content validation/mapping; Playwright: direct URL, refresh and navigation |
+| VS-04 | Render typed question blocks without empty sections | Shared content renderer and question template | RTL: supported blocks, optional sections, code/table/callout behavior |
+| VS-05 | Show correct loading, not-found and error states | Route boundary and application error mapping | Component and Playwright coverage for each state |
+
+**Acceptance criteria**
+- Public question pages require no sign-in.
+- A direct URL, refresh or shared URL opens the same question and collection context.
+- The collection is an ordered side list on desktop and an accessible collapsible drawer/sheet on small screens.
+- The selected question is clearly identified; navigation is keyboard-operable and focus moves to the selected question heading.
+- The page renders only published content and never exposes drafts.
+- Typed blocks render safely; arbitrary HTML, scripts, JSX and event handlers are not accepted as content.
+- Optional editorial sections are omitted when absent; no empty headings appear.
+- Unknown slugs return the designed not-found experience; repository failures produce a safe error state.
+- No learner-specific progress, bookmarks or admin controls appear in this anonymous slice.
+
+**Initial content scope:** one Java technology landing, one curated category, and the existing pass-by-value question exemplar. Keep the content fixture realistic enough to exercise explanation, code, testing, common mistakes, best practices, follow-ups and references.
+
+### 5.2 Technical shape for the first slice
+
+- Use Next.js App Router and React Server Components for the public read path.
+- Keep route components thin. Call server-only application query services directly; do not make an HTTP request from a Server Component to the application's own Route Handler.
+- Define a content repository port and a deterministic mock/fixture adapter first, as already specified by the architecture.
+- Map repository data to the approved logical content contract. UI components must not import Drizzle, Supabase or database types.
+- Use client components only for interactive question navigation/drawer behavior and other genuinely interactive controls.
+- Do not introduce TanStack Query into the initial server-rendered read path without a demonstrated client-managed server-state use case.
+- Establish explicit public-content cache behavior and invalidation rules before enabling caching; do not cache draft or learner-scoped data as public content.
+- Add Route Handlers only when a browser-driven HTTP interaction needs them. The initial public server-rendered read does not require a redundant API endpoint.
+
+### 5.3 Delivery milestones and dependencies
+
+| Milestone | Scope | Exit evidence |
+|---|---|---|
+| M0 — Engineering foundation | Confirm supported Node 24 LTS patch and compatible Next.js release; initialize package scripts and lockfile; configure TypeScript strictness, ESLint, Prettier, Husky/lint-staged, Vitest, RTL, Playwright, Docker, Compose/Supabase local workflow and GitHub Actions PR checks | Reproducible local setup; clean install, lint, format, typecheck, tests and production build pass in CI; PR-only main protection configured where plan permits |
+| M1 — Public question slice | Java landing, one category, ordered side navigation, one rich question page, mock repository, responsive/accessibility states | VS-01 to VS-05 acceptance criteria pass; public route works without auth |
+| M2 — Persistent content catalogue | Drizzle PostgreSQL adapter and reviewed migrations for technology, optional subject, category, topic, content identity/revision/publication and ordered associations; deterministic seed content; real PostgreSQL integration tests | Fresh database migration and seed pass; published question/category reads match mock contract; ordering, uniqueness and publication constraints tested |
+| M3 — Identity and administrator access | Supabase Auth integration, server-side session validation, Bytewise user/role mapping and initial Administrator authorization | OAuth/email methods configured as approved; unauthenticated and non-admin requests denied at server boundary; no privileged secrets in client bundles |
+| M4 — Admin authoring and publishing | Admin content list/editor, topic/category management, draft preview, immutable revision publication, unpublish/archive and audit trail | Admin can create/edit/preview/publish; public reads see only current published revision; non-admin cannot mutate content |
+| M5 — Learner state | Bookmarks, explicit completion, dashboard/resume, rolling activity history and heatmap | State is isolated per learner; explicit completion and bookmark behavior verified; activity excludes passive views |
+| M6 — Practical Java path and search | Learning Path → Stage → Lesson → Exercise, curated study plans, resources and approved initial search scope | Learner can navigate practical content; exercise acceptance criteria are visible; search returns only published supported content |
+
+M0 is an engineering setup milestone, not product feature implementation. M1 deliberately proves the server-first content contract with fixtures before introducing database persistence. M2 then replaces the mock adapter with a PostgreSQL adapter behind the same repository port. M3–M6 build on the persistent content baseline.
+
+### 5.4 Initial database scope for M2
+
+The first migration set should be limited to the public content catalogue and must be derived from the Approved physical data model:
+
+- `technology`
+- `subject` (nullable relationship; do not require a subject for every item)
+- `category`
+- `topic`
+- `content_item`
+- `content_revision`
+- `content_publication`
+- `content_topic`
+- `category_item)
+- `content_relationship` only if the first authored question actually needs typed cross-links
+
+Required integrity:
+- Unique scoped slugs and stable content identity.
+- One current published revision per content item, with immutable published revision snapshots.
+- Exactly one primary topic for each question; optional secondary topics.
+- Unique category/question association and deterministic category ordering.
+- Valid content type and publication state.
+- Foreign keys and indexes for actual lookup patterns.
+- Public read adapter returns published revisions only.
+
+Do **not** add learner-state tables, admin audit tables, study-plan enrollment, activity events or search infrastructure in M2. Add those with the milestones that introduce their behavior. Do not add a separate Module entity.
+
+### 5.5 Repository structure and implementation boundaries
+
+The first implementation should remain a single Next.js application and a modular monolith. The detailed directory names can be finalized during M0, but preserve these boundaries:
+
+- `app/`: route composition, layouts, metadata and route-level loading/error/not-found UI.
+- `modules/content/`: content domain contracts, validation, query use cases and repository ports.
+- `modules/taxonomy/`: technology/category/topic read contracts and queries.
+- `infrastructure/content/`: mock fixture adapter in M1; PostgreSQL/Drizzle adapter introduced in M2.
+- `components/`: shared design-system primitives and Bytewise-specific question navigation/content renderer.
+- `tests/` or colocated tests: unit, component, integration and E2E tests with clear ownership.
+- `docs/`: existing approved product, architecture, engineering and delivery sources of truth.
+
+These are boundary responsibilities, not a demand to create every folder or abstraction before it is needed. Avoid premature generic frameworks and duplicate domain layers.
+
+### 5.6 Deferred from the first slice
+
+- Sign-in, learner progress, bookmarks, activity and dashboard.
+- Admin authoring, publishing and role management.
+- Practical learning path, exercises and study-plan enrollment.
+- Global search, advanced filtering and dedicated search infrastructure.
+- Paynex integration or implementation.
+- OpenAPI/Swagger, separate backend services, Kubernetes, multi-region hosting and advanced analytics.
+- Production hosting selection until operational requirements and cost are evaluated.
+
+### 5.7 Gate D review checklist
+
+- [ ] Approve the M0–M6 sequence and the M1 mock-first/M2 PostgreSQL progression.
+- [ ] Approve the first slice content scope: Java landing, one category and the existing pass-by-value exemplar.
+- [ ] Approve the M2 initial database table scope and explicit exclusions.
+- [ ] Confirm hosting remains deferred until deployment requirements are known.
+- [ ] Explicitly authorize implementation, beginning with M0 engineering foundation.
+
+**Until these items are approved and the owner explicitly authorizes implementation, no application code, package installation, Docker/Compose assets, workflows, database resources, migrations or secrets may be created.**
 
 ## 6. Implementation authorization
 
