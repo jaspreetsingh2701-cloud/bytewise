@@ -39,6 +39,8 @@
 | [ADR 0008 — UI component library strategy](decisions/0008-component-library.md) | Proposed shadcn/ui component source backed by Base UI primitives | Proposed |
 | [Component library evaluation](technology/component-library-evaluation.md) | Options, trade-offs, recommended ownership model and future validation criteria | Proposed |
 | [Database and ORM evaluation](technology/database-and-orm-evaluation.md) | PostgreSQL/provider and TypeScript data-access options, migration controls and recommendations | Proposed |
+| [Physical data model proposal](data/physical-data-model-proposal.md) | Proposed relational mapping for content, revisions, taxonomy, curriculum, learner state and audit | Proposed |
+| [API and transport evaluation](technology/api-boundary-evaluation.md) | Server Components, Route Handlers, Server Actions, DTOs, security and cache boundaries | Proposed |
 | [Core web technology stack](technology/core-web-stack-proposal.md) | Approved framework, styling, rendering, client server state and authentication boundaries; remaining integrations deferred | Approved |
 
 ## Planned documentation map
@@ -66,7 +68,7 @@ Documents will be added as the relevant decisions are explored and approved. We 
 4. [Learner and admin wireframes](design/learner-and-admin-wireframes.md) and [design system](design/design-system.md).
 5. [Java flagship curriculum](curriculum/java-flagship-curriculum.md) and representative content design.
 6. Architecture and technology decisions, including the database/ORM evaluation.
-7. Physical data model and API contracts.
+7. [Physical data model proposal](data/physical-data-model-proposal.md) and API/transport decisions.
 8. Engineering standards, acceptance criteria, testing and delivery planning.
 9. Operations and deployment planning.
 
