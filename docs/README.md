@@ -18,6 +18,8 @@
 |---|---|---|
 | [Product requirements](PRODUCT_REQUIREMENTS.md) | Product vision, target learners, scope, MVP and reference-product analysis | Proposed |
 | [Content standards](CONTENT_STANDARDS.md) | Lesson structure, exercises, interview content and quality expectations | Proposed |
+| [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) | Navigation, screen inventory, role access and key learner/admin journeys | Proposed |
+| [Content data contract](design/content-data-contract.md) | Mock-first content contracts and future database migration expectations | Proposed |
 | [ADR 0001 — Product boundaries](decisions/0001-product-boundaries.md) | Separation of Bytewise and Paynex responsibilities | Accepted |
 | [ADR 0002 — MVP scope](decisions/0002-mvp-scope.md) | Initial product-scope constraints | Accepted |
 
@@ -28,10 +30,10 @@ Documents will be added as the relevant decisions are explored and approved. We 
 | Area | Planned authoritative documents |
 |---|---|
 | Product | PRD, MVP scope, roadmap, personas, glossary |
-| Design | Design system, information architecture, user flows, wireframes, accessibility |
+| Design | Design system, wireframes, accessibility specifications |
 | Architecture | System architecture, component boundaries, integrations, security architecture |
 | Technology | Tech stack, engineering standards, coding conventions, technology evaluations |
-| Data | Database schema, content model/data dictionary, data lifecycle |
+| Data | Detailed logical content model, database schema, data dictionary, data lifecycle |
 | API | API documentation, API conventions, error handling and contracts |
 | Quality | Acceptance criteria, testing strategy, quality gates |
 | Delivery | Task breakdown, development workflow, CI/CD, versioning and releases |
@@ -42,11 +44,12 @@ Documents will be added as the relevant decisions are explored and approved. We 
 
 1. [Product requirements](PRODUCT_REQUIREMENTS.md) and [content standards](CONTENT_STANDARDS.md).
 2. Product decisions in [decisions](decisions/README.md).
-3. Design and user journeys once the product scope is agreed.
-4. Architecture and technology decisions.
-5. Data model and API contracts.
-6. Acceptance criteria, testing and delivery planning.
-7. Operations and deployment planning.
+3. [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) and [content data contract](design/content-data-contract.md).
+4. Wireframes and detailed content model after the product/design baseline is reviewed.
+5. Architecture and technology decisions.
+6. Data model and API contracts.
+7. Acceptance criteria, testing and delivery planning.
+8. Operations and deployment planning.
 
 ## Document lifecycle
 
