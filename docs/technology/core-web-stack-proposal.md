@@ -1,0 +1,134 @@
+---
+title: Bytewise core web technology stack proposal
+status: Proposed
+version: 0.1
+last_updated: 2026-12-10
+source_of_truth: true
+related_adrs: [0003, 0004, 0005, 0007]
+---
+
+# Bytewise core web technology stack proposal
+
+## 1. Purpose
+
+This document consolidates the proposed core web stack for the Bytewise MVP. It makes the relationships between framework rendering, styling, client-side server state and authentication explicit, while keeping unresolved decisions visible.
+
+This is a proposal for review, not approval to implement. Individual technology decisions remain governed by their ADRs.
+
+## 2. Proposed core stack
+
+| Concern | Proposed direction | Decision status | Notes |
+|---|---|---|---|
+| Web application | Next.js with React and TypeScript | Proposed — ADR 0003 | App Router and server-first rendering are the working direction; validate supported versions and runtime before implementation. |
+| Styling | Tailwind CSS with semantic design tokens | Proposed — ADR 0004 | Tailwind is the styling mechanism; the design system remains the source of truth for visual rules. |
+| Server-rendered public content | Next.js Server Components and framework data access | Proposed | Prefer server rendering/static generation for published questions, lessons and public catalogue pages where freshness rules allow. |
+| Interactive client server state | TanStack Query | Proposed — ADR 0005 | Use for learner/admin interactions, mutations, client search and pagination where client cache behavior is valuable. |
+| Authentication | Supabase Auth | Selected — ADR 0007 | Google/GitHub OAuth and email/password support; Bytewise owns application roles and server-side authorization. |
+| Local UI state | React state and Context where appropriate | Working principle | Keep ephemeral state local; introduce a dedicated state library only when a concrete cross-component use case justifies it. |
+| Component primitives | Not selected | Open | Evaluate accessible primitives and composition/maintenance trade-offs before choosing Radix-based components, shadcn/ui or custom components. |
+| Application database | Not selected | Open | Supabase Auth selection does not automatically select Supabase PostgreSQL for all application data. |
+| Data access and API boundary | Not selected | Open | Define repository contracts and compare server-side data access, Route Handlers and Server Actions against the product's read/write needs. |
+
+## 3. Rendering and data-flow principles
+
+### Public learning content
+
+- Public question, lesson, category, topic and roadmap pages should be server-rendered or statically generated when appropriate.
+- Deliver useful HTML without requiring client JavaScript for basic reading and navigation.
+- Keep public pages indexable and fast.
+- Revalidate or refresh published content according to an explicit publication/cache policy.
+- Do not fetch public content through a client query cache by default when the server can provide the required page data directly.
+
+### Authenticated learner experiences
+
+- Verify the Supabase session at trusted server boundaries.
+- Fetch learner-specific data only after resolving the authenticated principal.
+- Use TanStack Query for interactive client-managed data where background refresh, mutations, pagination or cache invalidation materially improve the experience.
+- Partition or clear user-specific cache state when identity changes or a session ends.
+- Never use cached client data as an authorization control.
+
+### Admin experiences
+
+- Protect admin routes and every admin operation with server-side authorization.
+- Use client-side query/mutation patterns for interactive lists and editors where useful.
+- Keep draft content and previews out of public caches and public search.
+- Revalidate published content only after a successful authorized publication operation.
+
+### Local interface state
+
+Examples include an open mobile question drawer, selected tab, temporary form input and expanded table row. Prefer React component state. Use Context for genuinely shared UI state with a clear scope. Do not introduce Redux or Zustand by default.
+
+## 4. Styling and responsive design principles
+
+- Treat the design-system document as the authority for semantic colors, typography, spacing, breakpoints, themes and component behavior.
+- Use Tailwind utilities to implement those tokens and layouts, not to invent arbitrary visual values.
+- Support light and dark themes.
+- Define responsive behavior at phone, tablet and desktop widths.
+- Use shared accessible components for navigation, forms, dialogs, menus and feedback states.
+- Keep content typography, code blocks, tables and diagrams readable on narrow screens.
+- The final component primitive library remains open pending a focused accessibility and maintenance evaluation.
+
+## 5. Supabase Auth integration boundary
+
+Supabase Auth is the selected authentication provider under ADR 0007.
+
+- Authentication methods: Google OAuth, GitHub OAuth and email/password support.
+- Supabase establishes identity and manages supported authentication/session capabilities.
+- Bytewise maps the verified identity to its own application principal and owns learner/admin role assignment.
+- Admin permissions are explicitly granted and checked server-side; OAuth provider identity or email address alone never grants admin rights.
+- Keep privileged credentials server-side.
+- If Supabase PostgreSQL is later selected for application persistence, row-level security should add a database-level ownership boundary and be tested independently.
+
+## 6. Why this combination is proposed
+
+The combination aligns with the product's two main experience types:
+
+1. **Public, content-heavy learning:** server rendering and static generation support fast, indexable pages and avoid unnecessary client-side fetching.
+2. **Interactive signed-in tools:** TanStack Query can manage client-side learner/admin server state without taking over server rendering or ephemeral UI state.
+
+React and TypeScript provide a shared component and contract language. Tailwind offers a consistent responsive styling mechanism when governed by semantic design tokens. Supabase Auth avoids building and maintaining OAuth and password authentication infrastructure ourselves.
+
+## 7. Important alternatives and trade-offs
+
+| Area | Alternative | Why it is not the current recommendation | When to reconsider |
+|---|---|---|---|
+| Web framework | React + Vite | Server rendering, routing and public content delivery would require additional choices and integration. | If deployment or product constraints favor a client-rendered application. |
+| Styling | CSS Modules | Fully viable, but requires more conventions for responsive utilities and consistent composition. | If utility-class composition becomes difficult to maintain. |
+| Client server state | SWR or framework-native fetching only | SWR is viable; framework-native fetching remains preferred for server-rendered reads. TanStack Query offers a richer mutation/cache lifecycle for interactive client workflows. | If client-managed remote state remains very small or a different API model changes cache needs. |
+| GraphQL client | Apollo Client | No GraphQL API requirement has been established. | If a GraphQL-first API and normalized cache become explicit requirements. |
+| Global client state | Redux Toolkit or Zustand | No current requirement demonstrates complex global client-owned state. | If multiple unrelated client workflows need coordinated, durable client state. |
+| Authentication | Self-managed Passport.js strategies or another provider | Supabase Auth has already been selected; another auth layer would duplicate responsibilities without a concrete need. | If security, compliance, regional, cost or availability requirements cannot be met. |
+
+## 8. Decisions intentionally deferred
+
+The following must be addressed in subsequent technology/data/API/security work:
+
+- Application database and whether Supabase PostgreSQL will store content and learner state.
+- ORM/query builder and migration tooling.
+- Exact Supabase SDK integration and session/cookie strategy for Next.js.
+- OAuth callback configuration, email verification, password recovery and account-linking policy.
+- Component primitive library and rich editor approach for structured content authoring.
+- API transport boundaries and error contract.
+- Validation and form libraries.
+- Search implementation and ranking.
+- Asset storage, image processing and CDN.
+- Testing framework choices, linting, formatting, type-checking and CI quality gates.
+- Hosting, observability, secrets, backups, recovery and production deployment.
+
+These are not implied by the proposed core stack.
+
+## 9. Approval checklist
+
+- [ ] Approve or reject Next.js with React and TypeScript (ADR 0003).
+- [ ] Approve or reject Tailwind CSS with semantic design tokens (ADR 0004).
+- [ ] Approve or reject TanStack Query for selected client-managed server state (ADR 0005).
+- [ ] Confirm server-first public content rendering and intentional client boundaries.
+- [ ] Confirm React state/Context as the default for local UI state, without adding a global state library prematurely.
+- [ ] Confirm Supabase Auth remains the selected authentication provider (ADR 0007).
+- [ ] Keep the component primitive library, application database, API boundary and deployment model open until their focused evaluations are complete.
+
+## 10. Scope boundary
+
+This proposal does not select a database, ORM, hosting provider, editor, search engine, component primitive library or testing toolchain. It does not create application code, package manifests, scaffolding, Supabase projects, schemas, migrations, containers or deployment workflows.
+
+No implementation is authorized until the remaining technology decisions and Engineering & DevOps foundation are reviewed and approved.
