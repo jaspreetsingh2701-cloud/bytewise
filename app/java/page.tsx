@@ -25,8 +25,8 @@ export default function JavaPage() {
           Learn Java, from fundamentals to production
         </h1>
         <p className="mt-5 text-lg leading-8 text-slate-600 dark:text-slate-300">
-          Understand the language first, then build toward Spring, databases and distributed systems.
-          Start with focused questions that explain the why behind the code.
+          Understand the language first, then build toward Spring, databases and distributed
+          systems. Start with focused questions that explain the why behind the code.
         </p>
       </div>
       <section className="mt-12 max-w-3xl rounded-2xl border border-slate-200 p-6 dark:border-slate-800">
@@ -34,7 +34,8 @@ export default function JavaPage() {
           <div>
             <h2 className="text-xl font-semibold">Question-based learning</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              Explore curated Java questions with explanations, code examples and validation guidance.
+              Explore curated Java questions with explanations, code examples and validation
+              guidance.
             </p>
           </div>
           <Link
