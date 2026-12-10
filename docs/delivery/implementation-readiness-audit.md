@@ -185,7 +185,7 @@ The repository integration used for this work cannot run npm dependency resoluti
 - M0 may create the package/tooling configuration, Docker/Compose local-development assets and CI validation workflows described in the approved plan. It must not implement M1 product features, provision hosted databases, create production secrets or deploy. M2+ work requires separate milestone authorization.
 - Implementation status and verification evidence must be recorded separately from document approval.
 
-## 7. Final readiness checklist
+## 8. Final readiness checklist
 
 - [x] Gate A — Product and content approved.
 - [x] Gate B — Architecture and data approved.
