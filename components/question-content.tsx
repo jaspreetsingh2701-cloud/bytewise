@@ -38,6 +38,23 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
           {block.items.map((item) => <li key={item}>{item}</li>)}
         </ul>
       );
+    case 'referenceList':
+      return (
+        <ul className="list-disc space-y-2 pl-6 leading-7 text-slate-700 dark:text-slate-300">
+          {block.items.map((item) => (
+            <li key={item.url}>
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-slate-400 underline-offset-4 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 dark:hover:text-sky-400"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      );
   }
 }
 
