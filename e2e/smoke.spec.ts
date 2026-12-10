@@ -10,11 +10,12 @@ test('a public visitor can reach the Java question experience', async ({ page })
   await page.getByRole('link', { name: 'Explore questions' }).click();
 
   await expect(page).toHaveURL('/java/fundamentals');
-  await page.getByRole('link', { name: /Is Java pass-by-value or pass-by-reference/ }).last().click();
+  await page
+    .getByRole('link', { name: /Is Java pass-by-value or pass-by-reference/ })
+    .last()
+    .click();
 
-  await expect(page).toHaveURL(
-    /\/java\/fundamentals\/is-java-pass-by-value-or-pass-by-reference$/,
-  );
+  await expect(page).toHaveURL(/\/java\/fundamentals\/is-java-pass-by-value-or-pass-by-reference$/);
   const questionHeading = page.getByRole('heading', {
     name: 'Is Java pass-by-value or pass-by-reference?',
   });
