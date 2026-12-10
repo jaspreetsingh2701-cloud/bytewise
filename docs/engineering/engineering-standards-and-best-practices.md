@@ -329,20 +329,28 @@ Before implementation approval, document trust boundaries, assets, actors, abuse
 
 ## 10. Accessibility and responsive behavior
 
-**Target proposal:** WCAG 2.2 AA for learner and admin experiences, subject to explicit product approval.
+**Approved product requirement: Bytewise targets WCAG 2.2 Level AA conformance across the complete portal.** This applies to public discovery and learning pages, signed-in learner experiences, authentication flows, and every administrator workflow—not only the first Java question slice. Accessibility is a release requirement and part of definition of done.
 
-Required design and review expectations:
+WCAG conformance is evaluated against all applicable Level A and Level AA success criteria. Automated tools alone cannot establish conformance. Do not claim that the portal is universally accessible or WCAG-conformant without a documented evaluation of the implemented experience. Level AAA criteria should be adopted wherever applicable and feasible, but Bytewise does not claim full AAA conformance.
 
-- Semantic HTML landmarks, headings, lists, buttons, links, labels and form controls.
-- Complete keyboard operation for navigation, question sidebars, dialogs, menus, tabs, forms and admin workflows.
-- Visible, predictable focus indicators; focus must be managed correctly when opening/closing dialogs and mobile drawers.
-- Accessible names, descriptions and validation/error announcements.
-- Sufficient text and non-text contrast; do not communicate state by color alone.
-- Respect reduced-motion preferences.
-- Meaningful alternative text for informative images and diagrams; decorative images are ignored by assistive technology.
-- Code samples, tables and diagrams remain usable at narrow widths and with assistive technology.
-- Responsive layouts must support touch targets and avoid horizontal page overflow.
-- Test representative journeys with keyboard-only navigation and screen readers; automated scans supplement but do not replace manual checks.
+**Required implementation and review expectations:**
+
+- Use semantic HTML landmarks, headings, lists, buttons, links, labels and form controls; preserve meaningful reading and focus order.
+- Provide complete keyboard operation for every action and workflow, with no keyboard traps; ensure visible, unobscured and predictable focus.
+- Implement correct focus entry, containment where appropriate, Escape behavior and focus restoration for dialogs, menus and mobile drawers.
+- Provide accessible names, roles, states, descriptions, instructions and programmatically associated validation/error feedback.
+- Meet text and non-text contrast requirements; never communicate meaning or state by color alone.
+- Support text resizing, browser zoom, reflow and orientation without loss of content or functionality; avoid unnecessary horizontal scrolling.
+- Respect reduced-motion preferences and avoid content that flashes in ways that can trigger seizures.
+- Provide meaningful text alternatives for informative images, diagrams and charts; mark decorative visuals appropriately.
+- Make code samples, tables, equations, diagrams, media and rich learning content usable with assistive technology and at narrow widths.
+- Provide captions for prerecorded video with audio and appropriate alternatives/transcripts for other relevant media.
+- Ensure touch targets, pointer interactions and authentication flows meet applicable WCAG 2.2 AA requirements.
+- Test loading, empty, error, validation, selected, expanded, disabled and other relevant interaction states—not only the default screen.
+- Evaluate representative journeys manually with keyboard-only use and supported screen readers; automated scans are supplemental.
+- Third-party components and embedded content do not exempt Bytewise from evaluating the complete user experience. Provide an accessible alternative or replace a component that cannot meet the requirement.
+
+A feature must not be marked complete while an applicable Level A or AA failure remains unresolved. Any claimed exception must identify the affected criterion, user impact, mitigation and owner-approved remediation plan; it does not automatically waive the release requirement.
 
 ## 11. Performance and user experience
 
@@ -431,7 +439,7 @@ AI-generated code is a draft, not trusted implementation.
 | API | Validated DTOs, stable errors, bounded pagination, authorization | ADR 0011 approval, route inventory and contract conventions |
 | Database | Drizzle boundary, transactions, constraints and reviewed migrations | Physical schema review and migration/CI workflow |
 | Security | Threat model, server authorization, secrets and privacy controls | Security control matrix, scans and release gates |
-| Accessibility | WCAG 2.2 AA target proposal and manual checks | Approved accessibility target and test matrix |
+| Accessibility | WCAG 2.2 Level AA conformance across all portal surfaces | Criterion-by-criterion evaluation, assistive-technology test matrix and release evidence |
 | Testing | Tests required for behavior and regressions | Separate testing strategy, framework choices and coverage policy |
 | Delivery | PR-only workflow and review expectations | Branch protection, CI/CD, versioning and release standards |
 | Operations | Logs, health, backups and rollback expectations | Docker/Compose, hosting, monitoring, recovery and incident runbooks |
@@ -462,7 +470,7 @@ These decisions require focused evaluation and approval in subsequent milestones
 - [ ] React/Next.js server-first and state-ownership rules are approved.
 - [ ] API and persistence boundaries align with approved ADRs.
 - [ ] Security, privacy and threat-model expectations are sufficient.
-- [ ] WCAG 2.2 AA is accepted as the accessibility target.
+- [x] WCAG 2.2 Level AA is the approved accessibility target across public, learner, authentication and admin experiences; conformance evidence is required for release.
 - [ ] Performance and observability expectations are measurable enough for implementation planning.
 - [ ] AI-assisted development and PR review expectations are accepted.
 - [ ] Separate testing and DevOps milestones are agreed.
