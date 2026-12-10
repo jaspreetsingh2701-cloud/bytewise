@@ -134,7 +134,15 @@ Owns the boundary between a verified identity and application permissions:
 - Admin capabilities are checked server-side on every protected operation, not merely by hiding navigation.
 - Provider-specific identity claims must be mapped into an application-owned principal/permission model.
 
-The identity provider and exact role/permission representation remain open technology decisions.
+**Selected authentication provider:** Supabase Auth.
+
+Supabase Auth is the chosen identity provider for Bytewise. The initial sign-in experience is expected to support Google and GitHub OAuth. Email/password signup and sign-in will also be supported as a first-party option, either at initial launch or introduced in a later release; enabling it must not require replacing the identity provider.
+
+Supabase Auth is responsible for authentication and managed identity/session capabilities. Bytewise remains responsible for its application-owned authorization model, including the explicitly granted Administrator role. Provider identities and claims must be mapped to a stable Bytewise principal; OAuth provider login must never automatically grant administrative permissions.
+
+The Supabase Auth integration must be accessed through the appropriate server-side trust boundary. Protected operations must validate the session and enforce permissions server-side. Secrets and privileged service credentials must never be exposed to the browser. If Supabase database services are adopted later, row-level security policies should provide an additional data-access boundary rather than replacing application authorization checks.
+
+The selection of Supabase Auth does not, by itself, finalize the Bytewise application database, schema, ORM/data-access approach, hosting topology or deployment model. Those remain separate decisions.
 
 ### 5.4 Administration and publishing
 
@@ -307,7 +315,7 @@ Docker is a confirmed engineering requirement. Local development/test container 
 | UI styling and primitives | Tailwind approach proposed; design system is conceptual | Evaluate component primitives, accessibility, theming and maintenance |
 | Server-state/cache strategy | TanStack Query proposed for client server-state; not a replacement for server rendering or local state | Define ownership, invalidation and actual client-side use cases |
 | Database and data access | Not selected | Evaluate relational/document options, transactions, indexing, migrations and operational cost |
-| Authentication and sessions | Not selected | Evaluate provider/self-managed options, roles, account lifecycle and session security |
+| Authentication and sessions | Supabase Auth selected; Google/GitHub OAuth and email/password are the intended methods | Define integration, account linking, session lifecycle, server-side role enforcement and security configuration |
 | API/transport | Not selected | Decide server actions, route handlers/API boundaries or other transport based on client/server needs |
 | Search | Logical search contract only | Evaluate catalogue size, relevance, filters, typo tolerance and cost |
 | Assets and diagrams | Logical asset boundary only | Select storage, image processing, access and delivery |
