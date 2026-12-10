@@ -1,4 +1,4 @@
-import type { ContentBlock, JavaQuestion } from '@/src/modules/content/java-catalogue';
+import type { ContentBlock, JavaQuestion } from '@/modules/content/java-catalogue';
 
 function ContentBlockView({ block }: { block: ContentBlock }) {
   switch (block.type) {
