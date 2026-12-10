@@ -16,6 +16,8 @@
 
 | Document | Purpose | Lifecycle |
 |---|---|---|
+| [Documentation conventions](documentation-conventions.md) | Approved metadata, lifecycle, requirements, ADR and content-document conventions | Approved |
+| [Development workflow](development-workflow.md) | Approved feature-branch, pull-request, commit and milestone-approval workflow | Approved |
 | [Product requirements](PRODUCT_REQUIREMENTS.md) | Approved product vision, target learners, Java-first scope and MVP boundaries | Approved |
 | [Product and content closure recommendations](product/product-and-content-closure-recommendations.md) | Approved Gate A decisions for launch scope, UX, metadata, Java content rollout and editorial quality | Approved |
 | [Learner and admin product decisions](product/learner-and-admin-product-decision-proposals.md) | Approved anonymous access, learner progress, activity, plans, search, admin roles and MVP boundaries | Approved |
