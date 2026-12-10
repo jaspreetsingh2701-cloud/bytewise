@@ -1,6 +1,6 @@
 ---
 title: Bytewise implementation readiness audit
-status: Active
+status: Approved
 version: 0.3
 last_updated: 2026-12-10
 source_of_truth: true
@@ -13,7 +13,7 @@ related_adrs: [0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
 
 This audit consolidates what Bytewise has approved, what remains open, and what must be completed before implementation.
 
-**Lifecycle: Active planning document.** Gates A–D have been approved as documentation/planning gates. This audit does not itself authorize application code, scaffolding, package installation, database provisioning, migrations, containers, CI workflows, secrets or deployments.
+**Lifecycle: Approved planning document.** Gates A–D have been approved as documentation/planning gates. This audit does not itself authorize application code, scaffolding, package installation, database provisioning, migrations, containers, CI workflows, secrets or deployments.
 
 ## 2. Gate status
 
