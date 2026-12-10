@@ -6,7 +6,9 @@ export default function NotFound() {
       <p className="text-sm font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
         404 · Not found
       </p>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight">This learning page is unavailable</h1>
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+        This learning page is unavailable
+      </h1>
       <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">
         The question may have moved, or it may not be published yet.
       </p>
