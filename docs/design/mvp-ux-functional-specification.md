@@ -91,7 +91,7 @@ Every applicable screen must define:
 - Validation and unsaved-change states for forms.
 - Success feedback for state-changing actions.
 
-All controls must be keyboard operable, have accessible names, show visible focus, preserve semantic heading order, support reduced motion, and meet the agreed accessibility target (formal target to be finalized in NFRs). Status must not be communicated by color alone.
+All controls and workflows must conform to the approved WCAG 2.2 Level AA target. They must be keyboard operable, expose correct names/roles/states to assistive technology, show visible and unobscured focus, preserve logical reading and heading order, support text resize/reflow and reduced motion, and provide accessible instructions, validation and status announcements. Status must not be communicated by color alone. Apply these requirements to public, authentication, learner and admin screens, including loading, empty, error, selected, expanded and form-validation states. Automated checks supplement manual keyboard and screen-reader evaluation; they do not replace it.
 
 ## 4. Public discovery screens
 
@@ -401,7 +401,7 @@ The MVP is functionally ready for implementation planning when:
 - [ ] A single trusted Administrator can manage content and taxonomy through a protected CMS workflow.
 - [ ] Draft preview, validation, publish, unpublish and archive behave as specified.
 - [ ] Content revision and learner history rules are preserved.
-- [ ] Responsive, keyboard and accessibility states are specified and testable.
+- [ ] Responsive and keyboard behavior is specified and testable against WCAG 2.2 Level AA for every applicable screen and interaction state.
 - [ ] Every MVP feature has acceptance criteria and known dependencies.
 - [ ] Product owner approves the final screen/interaction specification.
 
