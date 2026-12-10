@@ -1,3 +1,12 @@
+---
+title: Bytewise learning content standards
+status: Approved
+version: 1.0
+last_updated: 2026-12-10
+source_of_truth: true
+related_adrs: []
+---
+
 # Bytewise — Learning Content Standards
 
 ## Audience and voice
@@ -11,17 +20,17 @@
 
 ## Content taxonomy
 
-Use the proposed definitions and relationships in [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) as the detailed reference. The current proposal distinguishes:
+Use the approved definitions and relationships in [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) as the detailed reference. The current proposal distinguishes:
 
 - **Technology:** top-level technology/course domain (Java, Python, React, Angular).
 - **Subject:** optional broad discipline within a technology; not a mandatory hierarchy level.
 - **Topic:** canonical, reusable concept being taught (for example, HashMap or dependency injection).
 - **Category:** curated, ordered browse collection; it may contain content from multiple topics, and a content item may appear in multiple categories.
 - **Question:** question-led learning resource with one primary topic and optional secondary topic associations.
-- **Learning path:** ordered practical curriculum organized into stages/modules/lessons as justified by the course.
-- **Exercise / assignment:** practical work associated with a lesson or module.
+- **Learning path:** ordered practical curriculum organized as Learning Path → Stage → Lesson → Exercise.
+- **Exercise / assignment:** practical work associated with a lesson.
 
-Category and Topic are deliberately different: Topic describes the concept; Category describes an editorially curated learning collection. These definitions remain Proposed until the taxonomy document is approved.
+Category and Topic are deliberately different: Topic describes the concept; Category describes an editorially curated learning collection. These definitions are approved in the content taxonomy document.
 
 ## Question metadata
 
@@ -70,7 +79,7 @@ Not every question requires every section. Keep the page focused and do not pad 
 
 Each lesson should eventually have:
 - Stable identifier and title.
-- Learning path, module and topic.
+- Learning path, stage and topic.
 - Prerequisites.
 - Learning objectives.
 - Estimated study time (clearly marked as an estimate).
@@ -124,7 +133,7 @@ Questions should be grouped by technology, subject/topic and difficulty. Answers
 ## Authoring, review and publishing
 
 - Content creation and editing are restricted to authorized admin roles.
-- Support a draft/review/published lifecycle; exact reviewer roles remain to be decided.
+- Support a draft/review/published lifecycle. The initial operating model uses one trusted Administrator role; review evidence is recorded in the publishing checklist.
 - Public learners should see only published content.
 - Preview drafts before publication.
 - Record meaningful authoring changes and administrative actions.
