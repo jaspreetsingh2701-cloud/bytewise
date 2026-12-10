@@ -78,7 +78,7 @@ Trade-offs:
 
 Do not introduce independently deployed microservices unless a documented future ADR demonstrates a concrete need.
 
-This ADR remains Proposed and is not an implementation authorization.
+This ADR is Approved. Approval of the architecture decision does not itself authorize product-feature implementation.
 
 ## Rationale
 
