@@ -28,7 +28,7 @@ The core technology choices below are approved through ADRs 0003–0005. This ap
 | Component primitives | Not selected | Open | Evaluate accessible primitives and composition/maintenance trade-offs before choosing Radix-based components, shadcn/ui or custom components. |
 | Application database | PostgreSQL proposed; Supabase PostgreSQL preferred provider subject to region/cost/recovery validation | Proposed — ADR 0009 | Supabase Auth did not automatically select Supabase PostgreSQL; this is a separate proposed decision. Neon remains the fallback provider. |
 | Data access / ORM | Drizzle ORM proposed | Proposed — ADR 0010 | Keep Drizzle inside persistence adapters; map database records to domain contracts through repository ports. |
-| API / transport boundary | Not selected | Open | Define repository contracts and compare server-side data access, Route Handlers and Server Actions against the product's read/write needs. |
+| API / transport boundary | Hybrid server-first transport proposed in ADR 0011 | Proposed | Server Components call application services directly; Route Handlers are the primary browser HTTP boundary; Server Actions are selective. |
 
 ## 3. Rendering and data-flow principles
 
