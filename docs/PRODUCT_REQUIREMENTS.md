@@ -56,7 +56,7 @@ Potential future technology areas include Python, Angular, React and other techn
 
 **B. Practical learning flow**
 - An ordered curriculum that takes the learner from foundations to applied engineering.
-- Modules, topics, lessons, exercises and assignments.
+- Stages, lessons, exercises and assignments.
 - Clear prerequisites, learning outcomes and estimated effort.
 - Practical work is completed in the learner's own development environment.
 - Selected assignments may use Paynex as the companion capstone project.
@@ -245,7 +245,7 @@ The MVP should prove the core learning loop and the content operations required 
 - Public browsing and reading without login.
 - Detailed question pages with structured learning content.
 - Question side navigation and related-question navigation.
-- Practical Java learning path with modules, lessons and assignments.
+- Practical Java learning path with stages, lessons and exercises.
 - Search across the initial content catalogue.
 - Sign-in and learner profile.
 - Learner progress and completion state.
