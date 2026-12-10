@@ -59,9 +59,9 @@ Topics are reusable concepts rather than necessarily a visible navigation level.
 
 Practical learning has a separate ordered path:
 
-Technology → Learning path → Stage → Module → Lesson → Exercise/assignment
+Technology → Learning path → Stage → Lesson → Exercise/assignment
 
-Stage and Module may be simplified if the approved Java curriculum does not need both. Questions and practical learning items should cross-link using meaningful relationship types.
+The approved Java curriculum hierarchy does not include a separate Module level. Questions and practical learning items should cross-link using meaningful relationship types.
 
 ## 4. Screen inventory
 
@@ -254,7 +254,7 @@ Success: content lifecycle changes do not silently orphan learner progress or cr
 | Manage users/roles | No | No | Separate elevated permission if needed |
 | View audit history | No | No | Explicit permission required |
 
-The final admin role model and whether editor/reviewer/publisher roles are separate remain open.
+The initial operating model is one trusted Administrator role; finer author/reviewer/publisher roles may be introduced later if multiple contributors require them.
 
 ## 8. Shared interaction states
 
@@ -279,12 +279,12 @@ These decisions can be resolved during design and content-model review without b
 2. Is Category a curated navigation collection while Topic is a reusable concept, and can a question belong to multiple topics?
 3. Does the question side navigation operate within a category, topic, roadmap stage or an explicitly curated collection?
 4. What is the mobile question-navigation interaction?
-5. What exact events count as daily activity, and what qualifies a question/lesson as completed?
-6. Is learner completion explicit, automatic, or configurable by content type?
-7. Are study plans curated only, learner-customizable, or both?
+5. What is the exact dashboard heatmap range and recent-activity retention window?
+6. What exact completion aggregation applies to a path when lessons contain multiple exercises?
+7. Should following a curated study plan be part of MVP or a later increment?
 8. Which dashboard metrics are genuinely useful for the MVP?
-9. Which admin roles can author, review, publish, archive and manage taxonomy?
-10. Should removal mean unpublish, archive, soft-delete or permanent deletion, and what redirects/retention rules apply?
+9. What formal accessibility conformance target and browser/device support matrix should apply?
+10. What public URL behavior should apply to archived content (unavailable page or redirect)?
 11. Which content types are searchable in the first release, and what filters are essential?
 12. What draft preview and review workflow is needed for a single-admin MVP?
 
