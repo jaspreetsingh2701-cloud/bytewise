@@ -314,9 +314,9 @@ Docker is a confirmed engineering requirement. Local development/test container 
 | Application framework and rendering | Proposed Next.js/React/TypeScript ADR exists | Evaluate requirements, support, licensing, operational trade-offs and approve/reject ADR |
 | UI styling and primitives | Tailwind approach proposed; design system is conceptual | Evaluate component primitives, accessibility, theming and maintenance |
 | Server-state/cache strategy | TanStack Query proposed for client server-state; not a replacement for server rendering or local state | Define ownership, invalidation and actual client-side use cases |
-| Database and data access | PostgreSQL + Supabase PostgreSQL provider proposed (ADR 0009); Drizzle ORM proposed (ADR 0010) | Review proposals; validate region, cost, pooling, backup/recovery and approve/reject the ADRs before physical schema design |
+| Database and data access | PostgreSQL + Supabase PostgreSQL provider proposed (ADR 0009); Drizzle ORM proposed (ADR 0010) | Review ADRs and validate provider operations before executable schema design; conceptual model is documented separately |
 | Authentication and sessions | Supabase Auth selected; Google/GitHub OAuth and email/password are the intended methods | Define integration, account linking, session lifecycle, server-side role enforcement and security configuration |
-| API/transport | Not selected | Decide server actions, route handlers/API boundaries or other transport based on client/server needs |
+| API/transport | Hybrid server-first model proposed in ADR 0011 | Review direct server use cases, Route Handlers and selective Server Actions; finalize route inventory/DTOs before implementation |
 | Search | Logical search contract only | Evaluate catalogue size, relevance, filters, typo tolerance and cost |
 | Assets and diagrams | Logical asset boundary only | Select storage, image processing, access and delivery |
 | Caching and CDN | Requirements recorded, vendors not selected | Define cache matrix, invalidation and privacy boundaries |
