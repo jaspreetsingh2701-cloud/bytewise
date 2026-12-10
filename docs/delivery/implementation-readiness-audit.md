@@ -13,7 +13,7 @@ related_adrs: [0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
 
 This audit consolidates approved decisions, implementation progress, remaining validation and milestone authorization boundaries.
 
-**Lifecycle: Approved source of truth.** Gates A–D planning is approved. The owner has separately authorized M0 engineering-foundation implementation; M1 product features and later milestones remain separately gated. This document records the boundary but does not itself grant additional authorization.
+**Lifecycle: Approved source of truth.** Gates A–D planning is approved. M0 engineering foundation is merged. The owner explicitly authorized the M1 public Java question slice on 2026-12-10; M2 and later milestones remain separately gated.
 
 ## 2. Gate status
 
@@ -22,7 +22,7 @@ This audit consolidates approved decisions, implementation progress, remaining v
 | A — Product and content | Java-first product, MVP UX, learner/admin behavior, content rules and editorial baseline | Approved |
 | B — Architecture and data | Modular monolith, component strategy, API boundary, physical data model and application architecture | Approved |
 | C — Engineering and delivery | Coding standards, test strategy, runtime/toolchain, Docker, CI/CD, security and release policy | Approved |
-| D — Implementation readiness | Traceability, initial vertical slice, detailed implementation backlog and explicit owner authorization | Plan approved; M0 authorized, later milestones gated |
+| D — Implementation readiness | Traceability, initial vertical slice, detailed implementation backlog and explicit owner authorization | Plan approved; M1 explicitly authorized on 2026-12-10; M2+ gated |
 
 Approval means the direction is accepted; it does not mean any feature, tool, infrastructure or workflow has been implemented or verified.
 
@@ -167,9 +167,10 @@ These are boundary responsibilities, not a demand to create every folder or abst
 - [x] Approve the first slice content scope: Java landing, one category and the existing pass-by-value exemplar.
 - [x] Approve the M2 initial database table scope and explicit exclusions.
 - [x] Confirm hosting remains deferred until deployment requirements are known.
-- [x] Explicitly authorize M0 engineering-foundation implementation. M1 and later milestones remain separately gated.
+- [x] Explicitly authorize M0 engineering-foundation implementation.
+- [x] Owner explicitly authorizes M1 public Java question-slice implementation on 2026-12-10; M2+ remain gated.
 
-**The planning items above are approved, and the owner has explicitly authorized M0. M0 may create only the engineering-foundation assets listed in its milestone scope. M1 product implementation and later milestones remain blocked until separately authorized.**
+**The planning items above are approved. M0 foundation is merged. The owner explicitly authorized M1 public Java question-slice implementation on 2026-12-10. M2 and later milestones remain blocked until separately authorized.**
 
 ## 6. M0 implementation status and authorization
 
@@ -181,8 +182,8 @@ The repository integration used for this work cannot run npm dependency resoluti
 
 - All changes use feature branches and PRs targeting `main`; no direct commits to `main`.
 - The owner reviews and merges PRs. Do not merge on the owner's behalf without an explicit request.
-- Documentation approval alone is not implementation authorization; the owner's explicit M0 authorization is recorded in this audit.
-- M0 may create the package/tooling configuration, Docker/Compose local-development assets and CI validation workflows described in the approved plan. It must not implement M1 product features, provision hosted databases, create production secrets or deploy. M2+ work requires separate milestone authorization.
+- Documentation approval alone is not implementation authorization; the owner's explicit M1 authorization for the public Java question slice is recorded in this audit.
+- M1 may implement only the approved public Java question slice: Java landing, one Java Fundamentals collection, ordered question navigation, the existing pass-by-value exemplar, mock-first published-content reads and responsive/accessibility states. It must not introduce persistence, authentication, admin authoring, learner state, search infrastructure, Paynex integration, hosted services or code execution. M2+ work requires separate milestone authorization.
 - Implementation status and verification evidence must be recorded separately from document approval.
 
 ## 8. Final readiness checklist
@@ -197,4 +198,4 @@ The repository integration used for this work cannot run npm dependency resoluti
 - [x] Hosting and environment assumptions recorded as deferred.
 - [x] Owner explicitly authorizes M0 engineering-foundation implementation only.
 
-**Current decision: Gates A–D planning is approved. M0 engineering-foundation implementation is authorized. M1 product implementation and all later milestones remain separately gated.**
+**Current decision: Gates A–D planning is approved; M0 foundation is merged; M1 public Java question-slice implementation is explicitly authorized. M2 and later milestones remain separately gated.**
