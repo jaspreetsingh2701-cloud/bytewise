@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { QuestionNavigation } from './question-navigation';
-import { javaQuestion } from '@/modules/content/java-catalogue';
+import { javaQuestion } from '../src/modules/content/java-catalogue';
 
 describe('QuestionNavigation', () => {
   it('marks the selected question and exposes named desktop and mobile navigation', () => {
