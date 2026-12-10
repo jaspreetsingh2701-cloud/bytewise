@@ -1,6 +1,6 @@
 ---
 title: ADR 0010 — TypeScript data access and ORM
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -9,7 +9,7 @@ related_adrs: [0006, 0009]
 
 # ADR 0010: TypeScript data access and ORM
 
-- **Status:** Proposed — pending review
+- **Status:** Approved
 - **Date:** 2026-12-10
 
 ## Context
@@ -32,7 +32,7 @@ Bytewise's approved application direction is Next.js, React and TypeScript. The 
 3. **Kysely:** type-safe SQL query builder; not a full ORM.
 4. **Direct SQL with node-postgres:** minimal abstraction and maximum SQL control.
 
-## Proposed decision
+## Decision
 
 Use **Drizzle ORM** for PostgreSQL data access.
 
