@@ -1,7 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import { QuestionContent } from './question-content';
 import { javaQuestion } from '../src/modules/content/java-catalogue';
+
+afterEach(cleanup);
 
 describe('QuestionContent', () => {
   it('renders section headings and inert Java code examples', () => {
