@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { JavaQuestion } from '@/src/modules/content/java-catalogue';
+import type { JavaQuestion } from '@/modules/content/java-catalogue';
 
 export function QuestionNavigation({
   questions,
