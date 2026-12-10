@@ -22,3 +22,4 @@ This directory contains numbered Architecture Decision Records (ADRs) and materi
 | [0005 — TanStack Query for server state](0005-tanstack-query-server-state.md) | TanStack Query for selected client-managed server state | Approved |
 | [0006 — Modular application boundary](0006-modular-application-boundary.md) | Proposed modular application boundary instead of premature microservices | Proposed |
 | [0007 — Supabase Auth](0007-supabase-auth.md) | Supabase Auth selected for Bytewise identity; application roles remain Bytewise-owned | Approved |
+| [0008 — UI component library strategy](0008-component-library.md) | Proposed shadcn/ui components backed by Base UI primitives | Proposed |

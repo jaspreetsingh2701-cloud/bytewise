@@ -4,7 +4,7 @@ status: Proposed
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
-related_adrs: [0004]
+related_adrs: [0004, 0008]
 ---
 
 # Bytewise design system
@@ -157,7 +157,7 @@ Do not create a component solely to wrap another component without adding a mean
 
 ## 5. Styling rules
 
-- Tailwind CSS is the proposed styling approach, subject to ADR 0004 approval.
+- Tailwind CSS is the approved styling approach under ADR 0004.
 - Map semantic design tokens to the styling system; do not hardcode palette values in page-level markup.
 - Prefer shared components for repeated patterns.
 - Keep conditional styling readable; extract complex variant logic into named component variants.
@@ -216,12 +216,16 @@ Code blocks should support horizontal overflow without breaking the page, preser
 - Final brand palette and exact token values.
 - Final font selection and font-hosting strategy.
 - Exact responsive breakpoints and content widths.
-- Component primitive/library strategy.
+- Component primitive strategy is proposed in ADR 0008; use the evaluation document until that ADR is approved.
 - Syntax-highlighting and diagram-rendering approach.
 - Formal accessibility target and audit process.
 - Whether design tokens will be maintained as CSS variables only or generated from a structured token source.
 
-## 10. Related documents
+## 10. Component implementation direction
+
+The proposed component strategy is recorded in [ADR 0008 — UI component library strategy](../decisions/0008-component-library.md) and the [component library evaluation](../technology/component-library-evaluation.md). Until ADR 0008 is approved, no component library is selected. The design system remains authoritative for Bytewise tokens and visual behavior regardless of the eventual primitive choice.
+
+## 11. Related documents
 
 - [Learner and admin wireframes](learner-and-admin-wireframes.md)
 - [Information architecture and user journeys](information-architecture-and-user-journeys.md)
