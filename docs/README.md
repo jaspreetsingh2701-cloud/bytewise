@@ -40,14 +40,15 @@
 | [ADR 0007 — Supabase Auth](decisions/0007-supabase-auth.md) | Supabase Auth selected for social and email/password authentication; Bytewise retains authorization ownership | Approved |
 | [ADR 0008 — UI component library strategy](decisions/0008-component-library.md) | Approved shadcn/ui component source backed by Base UI primitives | Approved |
 | [Component library evaluation](technology/component-library-evaluation.md) | Historical options analysis; component-library decision is now governed by approved ADR 0008 | Superseded |
-| [Database and ORM evaluation](technology/database-and-orm-evaluation.md) | PostgreSQL/provider and TypeScript data-access options, migration controls and recommendations | Proposed |
+| [Database and ORM evaluation](technology/database-and-orm-evaluation.md) | Approved PostgreSQL/provider and Drizzle ORM evaluation; operational provider validation remains | Approved |
 | [Physical data model](data/physical-data-model-proposal.md) | Approved relational mapping for content, revisions, taxonomy, curriculum, learner state and audit; executable schema remains an implementation task | Approved |
-| [API and transport evaluation](technology/api-boundary-evaluation.md) | Server Components, Route Handlers, Server Actions, DTOs, security and cache boundaries | Proposed |
+| [API and transport evaluation](technology/api-boundary-evaluation.md) | Approved hybrid server-first transport evaluation; route inventory and DTO details remain implementation-time work | Approved |
 | [Core web technology stack](technology/core-web-stack-proposal.md) | Approved framework, styling, rendering, client server state and authentication boundaries; remaining integrations deferred | Approved |
 | [Engineering standards and best practices](engineering/engineering-standards-and-best-practices.md) | Approved engineering principles, TypeScript/React/Next.js boundaries, security, accessibility, performance, review and AI-assisted development expectations | Approved |
 | [Testing strategy and quality assurance](quality/testing-strategy.md) | Approved test layers, tools, Bytewise invariants, accessibility/security testing and CI quality gates | Approved |
 | [DevOps and engineering toolchain](delivery/devops-and-engineering-toolchain-proposal.md) | Approved Node/package policy, lint/format/hooks, Docker/Compose, GitHub Actions, security scanning, environments, versioning and release workflow | Approved |
-| [Engineering and delivery closure recommendations](delivery/engineering-delivery-closure-recommendations.md) | Approved Gate C decisions for coding standards, testing, Docker, CI/CD, security, governance and releases | Approved |\n| [Implementation readiness audit](delivery/implementation-readiness-audit.md) | Approved Gate D plan, current readiness status and explicit implementation authorization checklist | Approved |
+| [Engineering and delivery closure recommendations](delivery/engineering-delivery-closure-recommendations.md) | Approved Gate C decisions for coding standards, testing, Docker, CI/CD, security, governance and releases | Approved |
+| [Implementation readiness audit](delivery/implementation-readiness-audit.md) | Approved Gate D plan, current readiness status and explicit implementation authorization checklist | Approved |
 | [ADR 0011 — API and transport boundary](decisions/0011-api-transport.md) | Approved hybrid server-first transport using server application services, Route Handlers and selective Server Actions | Approved |
 
 ## Planned documentation map
