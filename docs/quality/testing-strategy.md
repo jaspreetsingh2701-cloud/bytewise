@@ -269,13 +269,37 @@ Use contract-like tests to ensure adapters honor their application interfaces, w
 
 ## 9. Accessibility, visual and responsive testing
 
-- Run automated axe checks on representative critical pages and interactive states.
-- Test keyboard-only navigation for global navigation, question sidebar/drawer, search, dialogs, forms and admin editor.
-- Verify focus entry, containment where appropriate, restoration and visible focus.
-- Manually test screen-reader announcements for validation, loading and mutation feedback.
-- Verify zoom/reflow, text contrast, reduced motion and touch interaction.
-- Use visual regression snapshots selectively for stable, high-value pages after layout design is approved; do not make screenshot diffs the only acceptance criterion.
-- Keep screenshot baselines deterministic (fixed viewport, fonts, data and animations).
+**Release target:** WCAG 2.2 Level AA conformance across every Bytewise surface and workflow: public, authentication, signed-in learner and administrator. Automated checks are necessary but insufficient; conformance requires review against every applicable Level A and AA success criterion.
+
+### Automated and code-level checks
+
+- Integrate axe-core into component and browser tests; fail CI for newly introduced serious/critical violations and define a reviewed process for all remaining findings.
+- Test semantic roles, accessible names, labels, descriptions, heading structure and landmark navigation with user-facing queries.
+- Check color contrast for text, controls, focus indicators, boundaries and meaningful graphical objects, including theme variants.
+- Test form labels, instructions, required state, error association and live-region announcements.
+- Check image alternatives, decorative-image handling, captions and accessible names for icon-only controls.
+- Include automated checks for supported interactive states, not just initial page load.
+
+### Manual assistive-technology and interaction checks
+
+- Test every critical journey using keyboard only: navigation, question side navigation, mobile drawer, search, sign-in, bookmarks, completion, lessons/exercises and admin authoring/publishing.
+- Verify logical tab order, visible and unobscured focus, no keyboard traps, skip navigation, focus entry/restoration, Escape behavior and correct focus after route/state changes.
+- Manually evaluate screen-reader reading order, landmarks, headings, names/roles/states, status messages, validation errors, loading feedback and dynamic updates.
+- Maintain a documented browser/assistive-technology matrix. At minimum, cover NVDA with Firefox and Chrome on Windows, VoiceOver with Safari on macOS/iOS, and TalkBack with Chrome on Android for representative critical journeys; record versions and results.
+- Verify 200% text resize and 400% zoom/reflow at the applicable narrow viewport, orientation changes, text spacing, contrast, reduced motion and target size.
+- Test content-specific patterns: code blocks, syntax highlighting, tables, diagrams, charts, equations, pagination and embedded media.
+- Test both light and dark themes and all responsive layouts.
+- Re-test affected criteria after fixes and retain reproducible evidence (test case, environment, result and issue reference).
+
+### Release and defect policy
+
+- Track findings against the exact WCAG 2.2 success criterion, conformance level, affected route/component, impact and reproduction steps.
+- Applicable Level A and AA failures are release blockers. A clean axe scan is not proof of conformance.
+- Do not mark a feature verified or release-ready until its accessibility checks pass alongside functional, security and performance acceptance.
+- Where a third-party widget or embedded resource fails, replace it, remediate it or provide an equivalent accessible path; document ownership and verification.
+- Level AAA criteria should be considered and implemented where applicable and feasible, without representing the product as AAA-conformant.
+
+Use visual regression snapshots selectively for stable, high-value pages after layout design is approved; do not make screenshot diffs the only acceptance criterion. Keep screenshot baselines deterministic (fixed viewport, fonts, data and animations).
 
 ## 10. Security testing
 
