@@ -1,6 +1,6 @@
 ---
 title: ADR 0004 — Tailwind CSS styling approach
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -9,7 +9,7 @@ related_adrs: []
 
 # ADR 0004: Tailwind CSS styling approach
 
-- **Status:** Proposed — pending review
+- **Status:** Approved
 - **Date:** 2026-12-10
 
 ## Context
@@ -23,7 +23,7 @@ Bytewise needs a consistent responsive interface across public learning pages, l
 3. **Vanilla CSS with global conventions:** maximum control but requires stronger discipline to prevent drift and naming conflicts.
 4. **CSS-in-JS:** component-local styling options, with runtime/build and ecosystem trade-offs depending on the library.
 
-## Proposed decision
+## Decision
 
 Use **Tailwind CSS** for application styling, with the design-system document as the authority for semantic tokens, typography, spacing, themes and component behavior.
 
