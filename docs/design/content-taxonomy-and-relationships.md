@@ -38,15 +38,14 @@ The model should:
 | Question | A question-led learning resource with a detailed explanation | How does HashMap work internally? |
 | Learning path | An ordered practical curriculum with a learning outcome | Java to production microservices |
 | Stage | A major milestone in a learning path | Java foundations |
-| Module | A cohesive unit within a stage | Collections and generics |
-| Lesson | A focused instructional unit within a stage | Choosing the right collection |
+| Lesson | A focused instructional unit within a Stage | Choosing the right collection |
 | Exercise/assignment | A practical task with requirements and acceptance criteria | Implement a transaction-safe transfer service |
 | Resource | A curated reference or external learning resource | Official Java Collections documentation |
 | Learning collection | An explicitly ordered set of questions or other learning items | Java Collections interview set |
 
 ### 3.1 Category and Topic are different
 
-This distinction is central to the proposed model.
+This distinction is central to the approved model.
 
 **Topic is the concept.** It describes what the learner is studying. It should be reusable across questions, lessons, exercises and roadmaps.
 
@@ -110,16 +109,15 @@ Technology
   │          └── Resource
   └── Learning paths
        └── ordered Stages
-            └── ordered Modules
-                 ├── ordered Lessons
-                 └── Exercises
+             └── ordered Lessons
+                  └── ordered Exercises
 ```
 
 - A Category belongs to one Technology.
 - A Category contains an explicitly ordered set of content entries.
 - A content item may appear in multiple Categories.
 - A Learning Path belongs to one Technology.
-- Stages and Lessons have explicit order within their parent.
+- Stages, Lessons and Exercises have explicit order within their parent.
 - A Lesson may be referenced from more than one learning path/stage if the curriculum needs reuse; the relationship carries its own order and contextual notes.
 - Categories do not own or duplicate the underlying content.
 
@@ -148,15 +146,13 @@ Use explicit relationship types rather than relying only on unstructured arrays 
 | Category ↔ content item | many-to-many | Category entries include explicit order |
 | Technology → Learning Path | 1 to 0..many | Multiple paths may exist later |
 | Learning Path → Stage | 1 to 1..many | Ordered |
-| Stage → Module | 1 to 1..many | Ordered |
-| Module → Lesson | 1 to 1..many | Ordered |
 | Lesson → Exercise | 1 to 0..many | Exercises may be optional |
 | Lesson ↔ Topic | many-to-many | A lesson can teach several concepts |
 | Question ↔ Question | many-to-many | Typed links such as follow-up or related |
 | Question ↔ Lesson | many-to-many | Typed learning relationship |
 | Resource ↔ Topic/content | many-to-many | Curated relevance links |
 
-The cardinalities above are logical recommendations. The final model may simplify Stage and Module if the Java curriculum does not need both levels.
+These cardinalities are the approved logical relationship model. The physical data model translates them into relational constraints during M2.
 
 ## 6. Example: Java Collections
 
@@ -311,4 +307,4 @@ These decisions form the approved logical content contract. Database mapping is 
 
 This model is Approved and uses the same terminology as the information architecture, content standards and logical content contract. Typed contracts and representative mock records may be implemented only within the separately authorized implementation milestones.
 
-Approval of this document does not authorize application implementation, database selection or API design.
+This document approves the logical taxonomy only. Physical persistence follows the approved data model; transport follows ADR 0011. M0 is authorized, while M1 content implementation remains separately gated.
