@@ -1,6 +1,6 @@
 ---
 title: Bytewise logical content contract and mock-first strategy
-status: Proposed
+status: Approved
 version: 0.2
 last_updated: 2026-12-10
 source_of_truth: true
@@ -15,7 +15,7 @@ Define a storage-independent logical contract for Bytewise learning content. The
 
 This document brings together the existing taxonomy, content standards and Java content exemplars. It describes the shape and behavior content must support; it is not a database schema, API specification, serialization decision or implementation authorization.
 
-All entity names, fields and rules below remain Proposed until reviewed and approved.
+The logical entities, relationships and authoring rules below are approved; implementation-specific validation and persistence details remain subject to engineering review.
 
 ## 2. Core principles
 
@@ -45,7 +45,7 @@ A layer may map to another, but the shapes should not be assumed identical. The 
 
 ## 4. Logical content inventory
 
-The proposed domain includes:
+The approved logical domain includes:
 
 | Entity | Purpose | Notes |
 |---|---|---|
@@ -55,10 +55,9 @@ The proposed domain includes:
 | Category | Curated, ordered discovery collection | May contain questions and other supported content types |
 | Question | Question-led learning resource | One primary topic; optional secondary topics |
 | LearningPath | Ordered practical curriculum | Belongs to one technology |
-| Stage | Optional major curriculum milestone | Retain only if it adds useful grouping |
-| Module | Cohesive curriculum grouping | Stage/Module distinction remains open |
+| Stage | Ordered major curriculum milestone within a LearningPath | Groups related lessons; no separate Module entity |
 | Lesson | Instructional unit | May cover multiple topics |
-| Exercise | Practical task attached to a lesson or module | Includes testable acceptance criteria |
+| Exercise | Practical task attached to a lesson | Includes testable acceptance criteria |
 | Resource | Curated reference or supporting material | May be linked to multiple content items |
 | ContentRelationship | Typed cross-link between canonical content items | Avoid opaque, untyped ID lists |
 | ContentRevision | Authored revision and publication history | Detailed retention policy remains open |
@@ -72,11 +71,11 @@ The proposed domain includes:
 - A content item may appear in multiple Categories. Its order is defined by each category entry, not globally on the item.
 - Learning paths contain explicitly ordered curriculum entries. Reusable lessons may be referenced from more than one context where appropriate.
 - A Category or LearningPath references content by stable ID; it does not embed a second copy of the content body.
-- Whether both Stage and Module are needed must be settled against the Java course before the curriculum contract is frozen.
+- The approved curriculum hierarchy is Learning Path → Stage → Lesson → Exercise. No separate Module entity is part of the approved model.
 
 ## 5. Shared metadata
 
-The following metadata is proposed as a common baseline. Fields may be required or optional depending on content type.
+The following metadata is the approved common baseline. Fields may be required or optional depending on content type.
 
 | Field | Meaning | Contract rule |
 |---|---|---|
@@ -107,7 +106,7 @@ Avoid copying derived values such as category titles, topic names or technology 
 
 ### 6.1 Question
 
-A Question is a focused question-led learning resource. Proposed required content:
+A Question is a focused question-led learning resource. Required editorial content:
 - A clear question/problem statement.
 - A short answer or orientation.
 - A detailed explanation that teaches the mental model.
@@ -135,7 +134,7 @@ Do not require every section on every question. A section is included only when 
 
 ### 6.2 Lesson
 
-A Lesson is an instructional unit in the practical learning path. Proposed required content:
+A Lesson is an instructional unit in the practical learning path. Required editorial content:
 - Purpose and learner-facing explanation.
 - Learning objectives.
 - Technology and relevant version context.
@@ -176,7 +175,7 @@ The same Question may occupy different positions in different Categories. Duplic
 
 A LearningPath has an outcome, owning Technology, audience/level, prerequisites and an explicitly ordered curriculum.
 
-The current curriculum proposal uses Stage → Module → Lesson → Exercise. The detailed contract should support ordered parent-child relationships, but Stage and Module must not both become mandatory until the Java course proves that both are useful. A simplified path may be Technology → LearningPath → Module → Lesson → Exercise.
+The approved curriculum hierarchy is LearningPath → Stage → Lesson → Exercise. Each Stage contains ordered lessons, and each Lesson may contain ordered exercises. A separate Module level is not part of the model.
 
 Ordering belongs to the parent-child relationship. Do not use array position as an item's stable identity.
 
@@ -265,7 +264,7 @@ All estimates are editorial guidance, not promises. A question may have reading 
 
 ## 9. Relationships and cross-links
 
-Use explicit, controlled relationship types between canonical content IDs. Proposed initial vocabulary:
+Use explicit, controlled relationship types between canonical content IDs. The approved vocabulary is:
 
 | Relationship | Direction/meaning | Example |
 |---|---|---|
@@ -283,7 +282,7 @@ A collection membership (such as Category entry or LearningPath placement) is no
 
 ## 10. Publication lifecycle and revision history
 
-Proposed content lifecycle:
+Approved content lifecycle:
 - Draft
 - In review
 - Published
@@ -298,7 +297,7 @@ Rules:
 - A publish action should record who approved it and when.
 - Meaningful authored changes should be traceable to a revision.
 
-A ContentRevision concept should capture at least a revision identity, parent content identity, revision number or equivalent sequence, content snapshot/change record, author, creation time, review evidence and publication event. Whether revisions are full immutable snapshots or a different audit model remains open.
+A ContentRevision captures revision identity, parent content identity, revision sequence, immutable published content snapshot, author, creation time, review evidence and publication event. Editing a draft never mutates the currently published revision; publishing creates a new immutable revision. Learner completion records retain the content revision completed.
 
 A simple updatedAt field is not a substitute for revision history. Exact retention, diffing, rollback and revision restoration policies require a later content-operations decision.
 
@@ -353,7 +352,7 @@ The repository contract should define:
 
 ### Mock-first implementation boundary
 
-For the initial implementation phase (only after approval):
+For M1, after its separate implementation authorization:
 - Mock fixtures conform to the approved domain contracts.
 - UI and application services call repository interfaces; they do not import fixture files directly.
 - Mock records include realistic relationships, ordering, optional sections, version context and publication states.
@@ -417,7 +416,7 @@ objectives:
   - Distinguish object mutation from parameter reassignment.
 versionContext:
   language: Java
-  baseline: pending-course-jdk-decision
+  baseline: "record the selected JDK baseline when relevant"
 sections:
   - type: richText
     heading: Short answer
@@ -460,39 +459,35 @@ completedAt: illustrative-timestamp
 contentRevisionId: optional-revision-reference
 ```
 
-These examples are intentionally incomplete. They show that canonical content, collection placement and personal progress are separate records. They must not be copied into application fixtures until the contract and field semantics are approved.
+These examples are intentionally incomplete. They show that canonical content, collection placement and personal progress are separate records. M1 fixtures must validate against this approved contract and must not treat illustrative values as production content.
 
 ## 16. Explicit non-decisions
 
 This document does not select:
-- JSON, TypeScript objects, Markdown/frontmatter, MDX or a structured block serialization format.
-- Zod, JSON Schema or another validation library.
-- PostgreSQL, Supabase or another database/provider.
-- REST, GraphQL or another API style.
-- Database tables, columns, indexes, constraints or migration tooling.
-- Next.js rendering/fetching strategy or cache ownership.
+- The specific runtime validation library and generated schema format.
+- Physical database tables, columns, indexes, constraints and migration tooling.
+- Exact HTTP endpoint inventory and request/response DTO shapes.
+- CMS/editor interface and authoring workflow implementation.
+- Final ID generation, slug scope and public route patterns.
+- The initial JDK baseline and version-specific curriculum support policy.
 - A CMS/editor or content authoring workflow implementation.
 - Final ID generation, slug scope or public route patterns.
-- Final Stage/Module hierarchy.
-- Final revision snapshot, diff, retention and rollback policy.
-- Search indexing, ranking or recommendations.
-- Anonymous progress and exact daily activity/streak semantics.
+- Revision diff presentation, retention periods, restoration and rollback operations.
+- Search indexing, ranking and recommendations.
 
 Each decision should be evaluated in its appropriate architecture, product or engineering standards document and recorded in an ADR when material.
 
-## 17. Decisions required for approval
+## 17. Approved contract decisions
 
-Review and resolve these points before the contract is treated as stable:
-
-1. **Content body format:** Should authoring use Markdown with validated frontmatter, a structured block model, or a hybrid? The UI still needs safe rich content and typed code/diagram blocks.
-2. **Question/lesson sections:** Does the proposed optional section model cover the teaching experience shown in the Java exemplars?
-3. **Stage and Module:** Keep both, or collapse to one curriculum grouping for the first Java release?
-4. **Difficulty scale:** Approve Beginner / Intermediate / Advanced, with documented definitions?
-5. **Time estimates:** Keep separate reading and hands-on minutes?
-6. **Relationships:** Approve the proposed typed relationship vocabulary, or identify which links are needed in the first release?
-7. **Revision behavior:** Should a published edit create a new immutable revision, and how should learner completion relate to revisions?
-8. **Content deletion:** Prefer archive/unpublish over hard deletion when references or learner state exist?
-9. **Version context:** Which minimum language/runtime/framework version metadata must be present for Java questions and lessons?
+- Authoring uses a structured document envelope with ordered typed content blocks; restricted Markdown is allowed only inside designated prose blocks. Arbitrary MDX, JSX, scripts, HTML and event handlers are not content.
+- Questions and practical lessons use separate editorial templates with optional sections omitted when they add no learning value.
+- The curriculum hierarchy is LearningPath → Stage → Lesson → Exercise; there is no Module entity.
+- Difficulty is Beginner, Intermediate or Advanced, based on knowledge and reasoning complexity.
+- Reading time and hands-on time are separate estimates.
+- Relationships use controlled types and ordered associations; prerequisite relationships must be acyclic.
+- Published revisions are immutable. Draft edits do not alter the current published revision, and learner completion is revision-aware.
+- Archive/unpublish is the default for referenced or previously published content. Hard deletion is limited to never-published, unreferenced content.
+- Version context is conditional on relevance; the course-wide JDK baseline is a separate curriculum decision.
 
 ## 18. Acceptance criteria for a future implementation
 
@@ -509,10 +504,10 @@ The mock-first content implementation is ready for review only when:
 
 ## 19. Review and approval
 
-This document is Proposed. Review it with:
+This document is Approved. Its related authoritative references are:
 - [Content taxonomy and relationships](content-taxonomy-and-relationships.md)
 - [Information architecture and user journeys](information-architecture-and-user-journeys.md)
 - [Learning content standards](../CONTENT_STANDARDS.md)
 - [Java content exemplars](../curriculum/java-content-exemplars.md)
 
-Approval establishes a logical content contract for subsequent design work. It does not approve a serialization format, database, API, CMS, application scaffolding or implementation. Application code remains blocked until the previously agreed approval gates are satisfied.
+This approval establishes the logical content contract and hybrid authoring model. It does not define the physical database schema, endpoint DTO inventory or CMS implementation. M0 engineering-foundation work is authorized; M1 content implementation requires its own explicit authorization.
