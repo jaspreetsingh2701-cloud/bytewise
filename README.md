@@ -21,7 +21,7 @@ The first substantial learning path is Java, Spring, databases, and distributed 
 
 ## Documentation-first workflow
 
-Product requirements, architecture decisions, data/content models, and delivery milestones are documented and approved. M0 engineering foundation has been merged and its main CI, browser-smoke, container-build, CodeQL and security-scan workflows passed on the merge commit. Remaining local/repository governance verification is tracked separately; M1 learning-product implementation remains gated.
+Product requirements, architecture decisions, data/content models, and delivery milestones are documented and approved. M0 engineering foundation has been merged and its main CI, browser-smoke, container-build, CodeQL and security-scan workflows passed on the merge commit. Remaining local/repository governance verification is tracked separately. M1 implementation is underway on the approved public Java question slice.
 
 ## Repository map
 
@@ -31,4 +31,4 @@ Product requirements, architecture decisions, data/content models, and delivery 
 
 ## Status
 
-Product, architecture, data, engineering and delivery planning gates are approved. M0 foundation is merged; the merge commit passed CI, browser smoke tests, container/Compose validation, CodeQL and security scans. Remaining operational verification is tracked in the implementation readiness audit. M1 product implementation remains gated; hosting is still unselected.
+Product, architecture, data, engineering and delivery planning gates are approved. M0 foundation is merged; the merge commit passed CI, browser smoke tests, container/Compose validation, CodeQL and security scans. Remaining operational verification is tracked in the implementation readiness audit. M1 public Java question experience is being implemented; hosting is still unselected.
