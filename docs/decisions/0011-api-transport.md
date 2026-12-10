@@ -9,7 +9,7 @@ related_adrs: [0003, 0005, 0006, 0007, 0010]
 
 # ADR 0011: API and transport boundary
 
-- **Status:** Accepted — owner approved
+- **Status:** Approved
 - **Date:** 2026-12-10
 
 ## Context
