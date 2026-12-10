@@ -29,27 +29,27 @@ This is a tooling and delivery proposal, not implementation authorization. It do
 - Separate CI validation from deployment permissions.
 - Avoid premature multi-region or microservice infrastructure.
 
-## 3. Proposed toolchain
+## 3. Approved toolchain direction
 
 | Area | Proposed choice | Status / notes |
 |---|---|---|
-| Runtime | Node.js supported LTS | Pin version per repository; compatible with selected Next.js. |
-| Package manager | npm + committed lockfile | Default unless workspace needs justify pnpm. |
-| Lint | ESLint with Next.js and TypeScript rules | Proposed. |
-| Formatter | Prettier | Proposed. |
-| Type check | TypeScript compiler | Required CI gate. |
-| Unit/component tests | Vitest + React Testing Library | Proposed in testing strategy. |
-| Browser E2E | Playwright | Proposed in testing strategy. |
-| Git hooks | Husky + lint-staged | Proposed; fast local checks only. |
-| Commit convention | Conventional Commits | Proposed. |
-| Containers | Docker multi-stage build + Compose | Docker is a confirmed engineering requirement. |
-| Local Supabase | Supabase CLI local stack | Preferred for Auth/PostgreSQL parity; Docker-backed. |
-| CI/CD | GitHub Actions | Proposed. |
-| Dependency updates | Dependabot | Proposed. |
-| Static application security | CodeQL | Proposed, subject to availability. |
-| Secret scanning | GitHub secret scanning where available; otherwise Gitleaks | Plan/visibility capabilities vary. |
-| Container scanning | Trivy | Proposed. |
-| Versioning | Semantic Versioning (SemVer) | Proposed. |
+| Runtime | Node.js 24 LTS policy | Confirm exact supported patch and Next.js/native dependency compatibility at implementation. |
+| Package manager | npm + committed lockfile | Approved default; use one lockfile and npm ci in CI. Revisit only if workspace needs justify it. |
+| Lint | ESLint with Next.js and TypeScript rules | Approved direction; exact flat config/rules finalized in M0. |
+| Formatter | Prettier | Approved; exact formatting options finalized in M0. |
+| Type check | TypeScript compiler, strict mode | Required CI gate. |
+| Unit/component tests | Vitest + React Testing Library | Approved test stack; exact versions/config finalized in M0. |
+| Browser E2E | Playwright | Approved test stack; PR/release execution policy finalized in M0. |
+| Git hooks | Husky + lint-staged | Approved direction; local hooks remain convenience checks, CI is authoritative. |
+| Commit convention | Conventional Commits | Approved convention. |
+| Containers | Docker multi-stage build + Compose | Approved engineering requirement; exact image and local topology finalized in M0. |
+| Local Supabase | Supabase CLI local stack | Approved local development direction; validate current CLI workflow in M0. |
+| CI/CD | GitHub Actions | Approved CI/CD platform direction; workflow files and required checks are M0 implementation. |
+| Dependency updates | Dependabot | Approved direction, subject to repository/plan support. |
+| Static application security | CodeQL | Approved direction, subject to repository/plan support and configuration. |
+| Secret scanning | GitHub secret scanning where available; otherwise Gitleaks | Approved control objective; choose supported implementation based on repository plan. |
+| Container scanning | Trivy | Approved direction; configure scope and severity policy in M0. |
+| Versioning | Semantic Versioning (SemVer) | Approved release versioning policy; initial cadence and automation remain open. |
 | Release automation | GitHub Releases + curated changelog; evaluate Release Please | Keep initial flow simple. |
 
 Pin tool versions and validate compatibility at implementation time. Do not install latest versions dynamically in CI.
@@ -66,7 +66,7 @@ Pin tool versions and validate compatibility at implementation time. Do not inst
 
 ### 4.2 Package manager
 
-**Proposed default: npm.**
+**Approved default: npm.**
 
 - Commit exactly one lockfile and use npm ci in CI.
 - Do not mix npm, pnpm and Yarn lockfiles.
@@ -127,7 +127,7 @@ Examples:
 - docs(architecture): clarify module boundaries
 - chore(deps): update Next.js
 
-Proposed types: feat, fix, docs, test, refactor, perf, build, ci, chore and revert. Breaking changes must be clearly marked and documented. Commit conventions do not replace PR descriptions.
+Approved types: feat, fix, docs, test, refactor, perf, build, ci, chore and revert. Breaking changes must be clearly marked and documented. Commit conventions do not replace PR descriptions.
 
 ## 7. Docker and local development
 
@@ -145,7 +145,7 @@ Proposed types: feat, fix, docs, test, refactor, perf, build, ci, chore and reve
 
 Compose should make local dependencies reproducible without creating duplicate infrastructure.
 
-Proposed local model:
+Approved local development direction:
 - Next.js application service for containerized local validation.
 - Supabase CLI local stack for Auth and PostgreSQL, using its supported local workflow.
 - Optional supporting services only when the product needs them.
@@ -163,7 +163,7 @@ Document prerequisites, supported Node/Docker versions, first-time setup, enviro
 
 ### 8.1 Pull request workflow
 
-Proposed checks for every PR targeting main:
+Required PR check categories (exact workflow/job configuration is an M0 implementation detail):
 
 1. Checkout the exact PR commit.
 2. Set up the pinned Node.js version.
@@ -238,7 +238,7 @@ Review direct and transitive dependency licenses before adoption. Define an allo
 
 ## 10. Environments and secrets
 
-Proposed environments:
+Environment direction (provider selection remains open):
 - **Local:** developer machine, synthetic data and local Supabase.
 - **CI/preview:** isolated test configuration and synthetic users/data; no production secrets.
 - **Staging:** production-like configuration with separate Supabase project and credentials.
@@ -278,7 +278,7 @@ Maintain CHANGELOG.md with Added, Changed, Deprecated, Removed, Fixed and Securi
 
 ### 11.3 Release flow
 
-Proposed initial flow:
+Approved release-flow direction:
 1. Merge reviewed PRs into protected main.
 2. Prepare a release candidate from a known green commit.
 3. Run complete required tests, migration checks and security scans.
@@ -360,32 +360,32 @@ Monitor / rollback if needed
 - Avoid paid observability, security or release services until need is demonstrated.
 - Do not promise zero-cost hosting or unlimited CI capacity without validating current provider limits and pricing.
 
-## 15. Decisions still required
+## 15. Remaining implementation-time decisions
 
-1. Node.js version and package manager.
-2. ESLint configuration and Prettier conventions.
-3. Husky/lint-staged hook behavior and commit message enforcement.
-4. Docker production image strategy and local Supabase/Compose responsibilities.
-5. GitHub Actions workflow layout, PR E2E policy and required checks.
-6. Main branch protection/ruleset settings and reviewer policy.
-7. CodeQL, secret scanning, Gitleaks and Trivy configuration/severity policy.
-8. Environment and hosting provider selection.
-9. Deployment strategy, approval gates and rollback expectations.
-10. SemVer starting policy, changelog ownership and release automation.
-11. AGENTS.md, CODEOWNERS, PR templates and contribution/security files.
-12. Backup, restore, monitoring and incident-response objectives (expanded in operations milestone).
+The toolchain direction is approved. These details are intentionally left for M0 or a later operational milestone; they do not reopen Gate C:
 
-## 16. Approval checklist
+1. Exact Node.js 24 LTS patch and compatible dependency versions.
+2. ESLint flat configuration, Prettier options and precise lint/type/test scripts.
+3. Husky/lint-staged commands and whether commit-message enforcement is needed.
+4. Docker image details, Compose service topology and local Supabase CLI compatibility.
+5. GitHub Actions job layout, caching, artifacts and exact PR E2E policy.
+6. Repository ruleset settings, required-check names and reviewer policy; configure only after verifying plan support.
+7. CodeQL, secret scanning/Gitleaks and Trivy configuration, scope and severity policy.
+8. Hosting provider, deployment environments, production secrets and approval gates.
+9. Release cadence, changelog ownership and whether/when to automate releases.
+10. Backup/restore objectives, monitoring, alerting and incident-response procedures.
 
-- [ ] Toolchain choices are compatible and appropriately minimal.
-- [ ] Node.js and package manager policy is accepted.
-- [ ] ESLint, Prettier, type-check and hook responsibilities are accepted.
-- [ ] Docker and local Supabase development model is accepted.
-- [ ] GitHub Actions PR checks and release pipeline are accepted.
-- [ ] Main branch protection and review requirements are accepted.
-- [ ] Dependency, code, secret and container scanning policy is accepted.
-- [ ] Environment and secrets boundaries are accepted.
-- [ ] SemVer, changelog and release process are accepted.
-- [ ] Deferred hosting and operations decisions are correctly separated.
+## 16. Approved delivery-direction checklist
+
+- [x] Node.js 24 LTS policy and npm default.
+- [x] ESLint, Prettier, strict TypeScript and Husky/lint-staged direction.
+- [x] Vitest, React Testing Library, Playwright and accessibility testing direction.
+- [x] Docker multi-stage image, Compose and Supabase CLI local development direction.
+- [x] GitHub Actions CI/CD direction and PR quality-gate categories.
+- [x] Protected main, PR review and required-check governance direction, subject to GitHub plan support.
+- [x] Dependency, code, secret and container scanning direction, subject to availability.
+- [x] Environment/secrets separation and no-secret-in-source policy.
+- [x] SemVer, curated changelog and owner-approved release direction.
+- [x] Hosting and deeper operations correctly deferred.
 
 Approval establishes the delivery/tooling direction only. Actual workflow files, Docker assets, scripts, secrets, environments and deployment resources require separate implementation-readiness approval.
