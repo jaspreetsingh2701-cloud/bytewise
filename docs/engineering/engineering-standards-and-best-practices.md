@@ -13,11 +13,11 @@ related_adrs: [0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
 
 This document defines the engineering principles and implementation conventions expected across Bytewise. It is the authoritative starting point for code quality, modularity, frontend/backend boundaries, data access, security, accessibility, performance, documentation and review.
 
-The standards apply to the approved Next.js, React, TypeScript, Tailwind CSS, TanStack Query, Supabase Auth, PostgreSQL and Drizzle direction. Proposed decisions remain subject to their ADRs; this document does not silently approve them.
+The standards apply to the approved Next.js, React, TypeScript, Tailwind CSS, TanStack Query, Supabase Auth, PostgreSQL and Drizzle direction. The approved ADRs are authoritative; unresolved implementation details remain explicit and are not silently treated as selected.
 
-**Lifecycle: Approved.** Apply these standards during implementation; any material exception requires a reviewed decision. Tool-specific choices for linting, formatting, validation, testing, CI/CD and deployment belong in subsequent focused decisions.
+**Lifecycle: Approved.** Apply these standards during implementation; any material exception requires a reviewed decision. Tool direction for linting, formatting, testing and CI/CD is approved in the engineering-delivery baseline; exact versions and configuration are finalized in M0. Hosting and production deployment remain deferred.
 
-No application code, scaffolding, package installation, database schema or infrastructure is authorized by this document.
+This document does not itself authorize implementation. The owner has separately authorized M0 engineering-foundation work; product features and database-backed milestones remain separately gated.
 
 ## 2. How to interpret the standards
 
@@ -61,7 +61,7 @@ A deviation from a Required rule must be discussed and documented before merge. 
 
 ### 3.4 Modular monolith as the default
 
-The proposed MVP architecture is a modular application, not a collection of independently deployed microservices.
+The approved MVP architecture is a modular monolith, not a collection of independently deployed microservices.
 
 Keep domain capabilities explicit, initially including:
 
@@ -209,7 +209,7 @@ Do not copy the same server data into multiple state systems without a clear syn
 
 ### 6.5 Component library ownership
 
-The current proposal is shadcn/ui components backed by Base UI primitives, with Bytewise-owned copied source and semantic design tokens. ADR 0008 remains Proposed until approved.
+The approved UI strategy is shadcn/ui component source backed by Base UI primitives, with Bytewise-owned source and semantic design tokens (ADR 0008).
 
 - Use accessible primitives for complex interaction behavior.
 - Keep Bytewise tokens and design-system rules authoritative for visual styling.
@@ -222,7 +222,7 @@ The current proposal is shadcn/ui components backed by Base UI primitives, with 
 ### 7.1 Data fetching
 
 - Server Components should call server-only application query services directly; do not make an HTTP request from the server to the same application's own Route Handler without a concrete reason.
-- Browser-driven requests and mutations use the Route Handler boundary proposed in ADR 0011.
+- Browser-driven requests and mutations use the approved Route Handler boundary in ADR 0011.
 - Server Actions may be used selectively for form-oriented interactions, calling the same application use cases as other transports.
 - Do not duplicate business logic between Route Handlers and Server Actions.
 - Keep external service and database access in server-only adapters.
@@ -238,7 +238,7 @@ The current proposal is shadcn/ui components backed by Base UI primitives, with 
 
 ### 7.3 HTTP/API conventions
 
-ADR 0011 proposes a hybrid server-first boundary and remains Proposed. If approved, API contracts should follow these conventions:
+ADR 0011 approves a hybrid server-first boundary. API contracts should follow these conventions:
 
 - Use resource-oriented paths and appropriate HTTP methods.
 - Validate path, query and body input at the transport boundary.
@@ -319,7 +319,7 @@ Security review is required for every feature that handles identity, learner dat
 
 ### 9.3 Threat modeling
 
-Before implementation approval, document trust boundaries, assets, actors, abuse cases and mitigations for:
+Before M1 product-feature implementation and before any production deployment, document trust boundaries, assets, actors, abuse cases and mitigations for:
 - Authentication, account linking and session lifecycle.
 - Learner-specific bookmarks, completion and activity.
 - Admin content authoring, preview, publishing and role assignment.
