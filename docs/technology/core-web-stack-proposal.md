@@ -78,7 +78,7 @@ Supabase Auth is the selected authentication provider under ADR 0007.
 - Bytewise maps the verified identity to its own application principal and owns learner/admin role assignment.
 - Admin permissions are explicitly granted and checked server-side; OAuth provider identity or email address alone never grants admin rights.
 - Keep privileged credentials server-side.
-- If Supabase PostgreSQL is later selected for application persistence, row-level security should add a database-level ownership boundary and be tested independently.
+- If operational validation confirms Supabase PostgreSQL for application persistence, row-level security should add a database-level ownership boundary and be tested independently.
 
 ## 6. Why this combination
 
@@ -108,12 +108,12 @@ The following must be addressed in subsequent technology/data/API/security work:
 - Finalize API/transport details under ADR 0011: route inventory, DTOs, validation and cache/security conventions.
 - Exact Supabase SDK integration and session/cookie strategy for Next.js.
 - OAuth callback configuration, email verification, password recovery and account-linking policy.
-- Component primitive library and rich editor approach for structured content authoring.
-- API transport boundaries and error contract.
+- Exact component inventory, variants and rich editor/authoring interface for structured content.
+- Exact API route inventory, DTO schemas and validation/error serialization details.
 - Validation and form libraries.
 - Search implementation and ranking.
 - Asset storage, image processing and CDN.
-- Testing framework choices, linting, formatting, type-checking and CI quality gates.
+- Exact package versions, tool configuration, CI job layout and coverage-provider selection.
 - Hosting, observability, secrets, backups, recovery and production deployment.
 
 These are not implied by the approved core stack.
