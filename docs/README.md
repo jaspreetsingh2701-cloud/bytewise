@@ -19,7 +19,7 @@
 | [Product requirements](PRODUCT_REQUIREMENTS.md) | Product vision, target learners, scope, MVP and reference-product analysis | Proposed |
 | [Content standards](CONTENT_STANDARDS.md) | Lesson structure, exercises, interview content and quality expectations | Proposed |
 | [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) | Navigation, screen inventory, role access and key learner/admin journeys | Proposed |
-| [Content data contract](design/content-data-contract.md) | Mock-first content contracts and future database migration expectations | Proposed |
+| [Content data contract](design/content-data-contract.md) | Logical content entities, rich blocks, relationships, learner-state boundaries, validation and mock-first migration strategy | Proposed |
 | [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Proposed taxonomy, entity definitions and logical relationship cardinalities | Proposed |
 | [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Low-fidelity layouts and interaction requirements for core learner/admin screens | Proposed |
 | [Design system](design/design-system.md) | Design-token architecture, typography, themes, layout, component and accessibility rules | Proposed |
