@@ -13,7 +13,7 @@ related_adrs: []
 
 This document records the approved product and domain rules that should sit on top of the storage-independent logical content contract. It is intended to close the remaining content-model questions before implementation planning.
 
-The decisions in this document were explicitly approved by the product owner. They do not select a database, API, serialization library or CMS implementation. They do not select a database, API, serialization library or CMS implementation. No application code or scaffolding is authorized by this document.
+The decisions in this document were explicitly approved by the product owner. They do not select a database, API, serialization library or CMS implementation. No application code or scaffolding is authorized by this document.
 
 ## 1. Authoring and rendering format
 
