@@ -34,7 +34,8 @@
 | [ADR 0003 — Next.js application framework](decisions/0003-nextjs-application-framework.md) | Proposed web application framework | Proposed |
 | [ADR 0004 — Tailwind CSS styling approach](decisions/0004-tailwind-css.md) | Proposed styling and design-token integration approach | Proposed |
 | [ADR 0005 — TanStack Query for server state](decisions/0005-tanstack-query-server-state.md) | Proposed client-side server-state and cache strategy | Proposed |
-| [ADR 0006 — Modular application boundary](decisions/0006-modular-application-boundary.md) | Proposed modular application boundary instead of premature microservices | Proposed |\n| [ADR 0007 — Supabase Auth](decisions/0007-supabase-auth.md) | Supabase Auth selected for social and email/password authentication; Bytewise retains authorization ownership | Approved |
+| [ADR 0006 — Modular application boundary](decisions/0006-modular-application-boundary.md) | Proposed modular application boundary instead of premature microservices | Proposed |
+| [ADR 0007 — Supabase Auth](decisions/0007-supabase-auth.md) | Supabase Auth selected for social and email/password authentication; Bytewise retains authorization ownership | Approved |
 
 ## Planned documentation map
 
