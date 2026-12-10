@@ -1,6 +1,6 @@
 ---
 title: Bytewise engineering standards and best practices
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -15,7 +15,7 @@ This document defines the engineering principles and implementation conventions 
 
 The standards apply to the approved Next.js, React, TypeScript, Tailwind CSS, TanStack Query, Supabase Auth, PostgreSQL and Drizzle direction. Proposed decisions remain subject to their ADRs; this document does not silently approve them.
 
-**Lifecycle: Proposed.** Review and approve before implementation. Tool-specific choices for linting, formatting, validation, testing, CI/CD and deployment belong in subsequent focused decisions.
+**Lifecycle: Approved.** Apply these standards during implementation; any material exception requires a reviewed decision. Tool-specific choices for linting, formatting, validation, testing, CI/CD and deployment belong in subsequent focused decisions.
 
 No application code, scaffolding, package installation, database schema or infrastructure is authorized by this document.
 
