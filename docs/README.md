@@ -17,6 +17,7 @@
 | Document | Purpose | Lifecycle |
 |---|---|---|
 | [Product requirements](PRODUCT_REQUIREMENTS.md) | Product vision, target learners, scope, MVP and reference-product analysis | Proposed |
+| [Product and content closure recommendations](product/product-and-content-closure-recommendations.md) | Proposed Gate A resolutions for launch scope, UX open questions, metadata, Java content rollout and editorial quality | Proposed |
 | [Learner and admin product decisions](product/learner-and-admin-product-decision-proposals.md) | Approved anonymous access, learner progress, activity, plans, search, admin roles and MVP boundaries | Approved |
 | [Content standards](CONTENT_STANDARDS.md) | Lesson structure, exercises, interview content and quality expectations | Proposed |
 | [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) | Navigation, screen inventory, role access and key learner/admin journeys | Proposed |
