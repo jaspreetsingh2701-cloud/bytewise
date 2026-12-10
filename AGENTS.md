@@ -11,7 +11,7 @@ Build Bytewise as a high-quality, structured software-engineering learning platf
 3. For a material decision not already recorded, write a decision proposal with context, options, trade-offs, recommendation, cost/licensing implications, and consequences. Do not silently turn a proposal into an accepted decision.
 4. Update relevant documentation when implementation changes product behavior, architecture, data contracts, content structure, or operational procedures.
 5. Keep changes small, coherent, and reviewable. Explain assumptions and identify unresolved questions.
-6. M0 engineering-foundation work is currently authorized. Keep it within the approved M0 milestone; do not begin M1 product features or later milestones without separate explicit owner authorization.
+6. M0 engineering-foundation work is merged. The owner explicitly authorized M1 public Java question-slice implementation on 2026-12-10. Keep implementation within the approved M1 acceptance criteria; M2 and later milestones still require separate explicit owner authorization.
 7. All work uses a feature branch and pull request targeting `main`. The owner reviews and merges PRs; never merge on the owner's behalf without an explicit request.
 
 ## Product boundaries
