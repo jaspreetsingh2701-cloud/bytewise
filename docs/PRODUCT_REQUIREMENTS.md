@@ -1,6 +1,15 @@
-# Bytewise — Product Requirements (Draft)
+---
+title: Bytewise product requirements
+status: Approved
+version: 1.0
+last_updated: 2026-12-10
+source_of_truth: true
+related_adrs: []
+---
 
-**Status:** Proposed for product review  
+# Bytewise — Product Requirements
+
+**Status:** Approved for the Java-first product scope  
 **Scope:** Product definition and initial release direction
 
 ## 1. Product vision
@@ -86,15 +95,15 @@ An account adds personal features and synchronizes learner activity.
 
 Candidate capabilities:
 - Personal dashboard.
-- Progress across technologies, roadmaps, plans, modules, topics and questions, where applicable.
+- Progress across technologies, roadmaps, plans, stages, lessons, exercises and questions, where applicable.
 - Mark questions or lessons as completed and revisit their state.
-- Daily activity history, activity heatmap and learning streak.
+- Daily activity history, a rolling 12-month activity heatmap and recent meaningful learning events.
 - Bookmarks for questions, lessons and resources.
 - Resume recently visited or in-progress learning.
 - Personal learning plans and plan progress.
 - Profile and account preferences, including theme preference.
 
-The phrase "day stream" in the initial product discussion is interpreted here as a daily activity stream/history, potentially represented by an activity heatmap and streak. The exact presentation and rules remain to be designed.
+The phrase "day stream" is interpreted as a daily activity stream/history. The MVP uses a rolling 12-month activity heatmap and the 20 most recent qualifying activity events. Streaks are deferred.
 
 Progress must be tied to a signed-in learner. Anonymous visitors can read content, but personal progress and bookmarks should not be promised to persist across devices or sessions unless a separate design explicitly supports it.
 
@@ -149,7 +158,7 @@ Not every question requires every section. Content should be appropriate to the 
 
 The practical track should support:
 - Learning paths and roadmaps.
-- Ordered stages/modules/topics/lessons.
+- Learning Path → Stage → Lesson → Exercise, with reusable topic associations.
 - Prerequisites and measurable learning outcomes.
 - Theory, diagrams, code examples and exercises.
 - Assignments with explicit requirements and acceptance criteria.
@@ -187,7 +196,7 @@ The product should provide or plan for the following connected surfaces:
 - Search and content discovery.
 - Learner dashboard and progress.
 - Bookmarks.
-- Daily activity history, heatmap and streak.
+- Daily activity history and heatmap; streaks are deferred.
 - Light and dark themes.
 
 The exact release phase for each surface will be determined through MVP prioritization. A feature being listed here does not automatically mean it is required in the first release.
@@ -232,7 +241,7 @@ The exact field names, required/optional rules and data relationships will be fi
 - Administrators can access content-management functions according to their assigned permissions.
 - Authorization must be enforced server-side, not merely by hiding admin navigation in the UI.
 - Administrative actions should be auditable.
-- Deletion behavior must account for references, learner progress and bookmarks. Whether deletion is soft-delete/archive or permanent deletion is an open design decision.
+- Unpublish/archive is the default and preserves learner history and references. Permanent deletion is restricted to never-published, unreferenced content under the approved content contract.
 
 The admin area should be designed as a content-management workflow, not as a publicly accessible form or an unrestricted CRUD API.
 
@@ -264,7 +273,7 @@ The MVP should prove the core learning loop and the content operations required 
 - Additional technology courses such as Python, Angular and React.
 - AI tutoring, subscriptions, social features and other expansion ideas.
 
-The final MVP boundary will be approved after user journeys, priorities, implementation effort and dependencies are reviewed.
+The Java-first MVP boundary is approved. Screen-level behavior and acceptance criteria are defined in the approved MVP UX specification.
 
 ## 13. Explicit exclusions for the initial release
 
@@ -312,16 +321,11 @@ Potential measures include:
 
 Targets and event definitions should be specified before implementation and should avoid collecting unnecessary personal data.
 
-## 17. Open product decisions
+## 17. Product decisions and remaining work
 
-Approved decisions for anonymous access, learner progress, daily activity, study plans, search, admin roles and MVP prioritization are recorded in [Learner and admin product decisions](product/learner-and-admin-product-decision-proposals.md). Screen-level behavior and testable MVP acceptance criteria are being consolidated in the [MVP UX and functional specification](design/mvp-ux-functional-specification.md).
+The Java-first product boundary, public versus signed-in capabilities, learner progress/activity rules, study-plan scope, search scope, admin role model, UX behavior, metadata minimums and editorial expectations are approved in the linked source-of-truth documents.
 
-- Final definitions and relationships for technology, subject, category, topic, lesson and question.
-- Exact Java question-based curriculum and practical curriculum, including their cross-links.
-- Which capabilities are in MVP versus the next release.
-- Rich-text/Markdown authoring format and content storage strategy.
-- Authentication and hosting choices that meet cost, privacy and licensing goals.
-- Theme preference persistence for anonymous and signed-in visitors.
+The detailed Java syllabus and release sequencing remain in the [Java flagship curriculum](curriculum/java-flagship-curriculum.md). Technical choices such as database implementation, hosting, theme persistence mechanism and content serialization are handled by architecture and technology decisions, not by this product requirements document.
 
 ## 18. Reference product: InterviewLane
 

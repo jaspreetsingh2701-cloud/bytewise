@@ -1,6 +1,6 @@
 ---
 title: Bytewise product and content closure recommendations
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -11,9 +11,9 @@ related_adrs: []
 
 ## 1. Purpose and status
 
-This document proposes concrete resolutions for the launch-critical open questions in the product requirements, MVP UX specification, content standards and Java curriculum.
+This document records approved resolutions for the launch-critical open questions in the product requirements, MVP UX specification, content standards and Java curriculum.
 
-**Lifecycle: Proposed.** These recommendations require product-owner approval. They do not approve architecture, engineering tooling, infrastructure or application implementation.
+**Lifecycle: Approved.** The product owner approved these recommendations through PR #28. They do not approve architecture, engineering tooling, infrastructure or application implementation.
 
 The existing PRD, UX specification, content standards, taxonomy and curriculum remain authoritative for their respective subjects. This document records recommended decisions to close Gate A without duplicating those documents.
 
@@ -129,7 +129,7 @@ Before publication, every question, lesson and exercise must pass the relevant e
 
 Gate A can be marked complete when the owner approves:
 
-- [ ] The product boundary and first-release exclusions in Section 2.
+- [x] The product boundary and first-release exclusions in Section 2.
 - [ ] The UX recommendations in Section 3, including any explicitly changed choices.
 - [ ] The minimum metadata and validation rules in Section 4.
 - [ ] The phased Java curriculum release strategy in Section 5.

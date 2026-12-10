@@ -1,6 +1,6 @@
 ---
 title: Bytewise content taxonomy and relationships
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -11,7 +11,7 @@ related_adrs: []
 
 ## 1. Purpose and status
 
-This document proposes a logical content taxonomy and relationship model for Bytewise. It resolves the most important vocabulary and navigation questions raised in the product requirements and information architecture.
+This document defines the approved logical content taxonomy and relationship model for Bytewise. It resolves the most important vocabulary and navigation questions raised in the product requirements and information architecture.
 
 It is a conceptual model, not a database schema, API contract or implementation instruction. Relationship cardinalities and examples are proposed for product review. Database normalization, indexes, field types, API shapes and technology choices belong to later architecture work.
 
@@ -27,7 +27,7 @@ The model should:
 - Allow administrators to manage content and taxonomy without requiring application code changes for ordinary content updates.
 - Remain understandable for a small initial course rather than introducing an over-generalized content-management framework.
 
-## 3. Proposed vocabulary
+## 3. Approved vocabulary
 
 | Concept | Definition | Example |
 |---|---|---|
@@ -39,7 +39,7 @@ The model should:
 | Learning path | An ordered practical curriculum with a learning outcome | Java to production microservices |
 | Stage | A major milestone in a learning path | Java foundations |
 | Module | A cohesive unit within a stage | Collections and generics |
-| Lesson | An instructional unit within a module | Choosing the right collection |
+| Lesson | A focused instructional unit within a stage | Choosing the right collection |
 | Exercise/assignment | A practical task with requirements and acceptance criteria | Implement a transaction-safe transfer service |
 | Resource | A curated reference or external learning resource | Official Java Collections documentation |
 | Learning collection | An explicitly ordered set of questions or other learning items | Java Collections interview set |
@@ -97,7 +97,7 @@ Technology
 - A Question belongs to one Technology and has one primary Topic.
 - A Question may reference additional Topics where genuinely useful.
 - A Lesson belongs to one Technology and may cover multiple Topics.
-- An Exercise belongs to a Lesson or practical module and may reference relevant Topics.
+- An Exercise belongs to a Lesson and may reference relevant Topics.
 
 ### 4.2 Curated discovery
 
@@ -119,8 +119,8 @@ Technology
 - A Category contains an explicitly ordered set of content entries.
 - A content item may appear in multiple Categories.
 - A Learning Path belongs to one Technology.
-- Stages, Modules and Lessons have explicit order within their parent.
-- A Lesson may be referenced from more than one learning path/module if the curriculum needs reuse; the relationship carries its own order and contextual notes.
+- Stages and Lessons have explicit order within their parent.
+- A Lesson may be referenced from more than one learning path/stage if the curriculum needs reuse; the relationship carries its own order and contextual notes.
 - Categories do not own or duplicate the underlying content.
 
 ### 4.3 Cross-links between learning modes
@@ -223,7 +223,7 @@ Shared content and personal learner data must remain separate.
 Examples:
 - Technologies, subjects, topics and categories.
 - Questions, lessons and exercises.
-- Learning paths, stages, modules and ordered entries.
+- Learning paths, stages, lessons and ordered entries.
 - Resources and typed content relationships.
 - Publication status and content revision metadata.
 
@@ -272,7 +272,7 @@ The future content contract and persistence layer should validate at least:
 - Every Question references an existing Technology and primary Topic within that Technology.
 - Every Category contains only valid content entries belonging to its Technology.
 - Category entries have deterministic, unique ordering within that Category.
-- Learning path stages, modules and lessons have valid parents and deterministic order.
+- Learning path stages and lessons have valid parents and deterministic order.
 - Cross-links reference existing content and use supported relationship types.
 - Public routes and search expose only Published content.
 - Draft preview requires authorized access.
@@ -290,7 +290,7 @@ Validation should report the offending record and relationship rather than silen
 - API protocol, endpoint shapes or GraphQL schema.
 - Exact URL patterns and slug uniqueness scope.
 - Final Java syllabus, question inventory or category ordering.
-- Whether Stage and Module are both needed.
+- The detailed Java curriculum and content inventory.
 - Detailed content revision storage and learner-progress migration policy.
 - Search indexing or recommendation algorithms.
 
@@ -298,19 +298,19 @@ These decisions require subsequent design and technology evaluation.
 
 ## 12. Review questions
 
-Please review these proposed product-level choices:
+The following product-level choices are approved:
 
 1. **Category vs Topic:** Is it correct that Topic represents the canonical concept, while Category is a curated, ordered collection that can include multiple topics and questions?
 2. **Subject:** Should Subject remain optional rather than a mandatory hierarchy level?
 3. **Question ownership:** Should each question have exactly one primary Topic, with optional secondary Topic associations?
 4. **Question collections:** Should a question be allowed to appear in multiple categories with a different order in each?
-5. **Practical curriculum:** Is the proposed Stage → Module → Lesson → Exercise hierarchy appropriate, or should Stage and Module be collapsed?
+5. **Practical curriculum:** Use Learning Path → Stage → Lesson → Exercise; no separate Module level is used in the initial model.
 6. **Cross-linking:** Should questions and lessons link to each other using typed relationships such as prerequisite, practical application and follow-up?
 
-These are the decisions to settle before turning the logical model into a detailed content contract or mock data.
+These decisions are approved and form the basis for the logical content contract. Database mapping and API representations remain separate architecture decisions.
 
 ## 13. Review and approval
 
-This model is Proposed. After review, update the information architecture and content standards to use the approved terminology. Only then should the logical model be translated into typed contracts and representative mock records.
+This model is Approved. The information architecture and content standards use the same terminology. Only then should the logical model be translated into typed contracts and representative mock records.
 
 Approval of this document does not authorize application implementation, database selection or API design.
