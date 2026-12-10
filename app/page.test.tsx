@@ -7,6 +7,9 @@ describe('Bytewise home page', () => {
     render(<HomePage />);
 
     expect(screen.getByRole('heading', { name: 'Bytewise' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Start learning Java' })).toHaveAttribute('href', '/java');
+    expect(screen.getByRole('link', { name: 'Start learning Java' })).toHaveAttribute(
+      'href',
+      '/java',
+    );
   });
 });
