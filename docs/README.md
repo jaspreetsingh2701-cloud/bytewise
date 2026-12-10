@@ -22,8 +22,12 @@
 | [Content data contract](design/content-data-contract.md) | Mock-first content contracts and future database migration expectations | Proposed |
 | [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Proposed taxonomy, entity definitions and logical relationship cardinalities | Proposed |
 | [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Low-fidelity layouts and interaction requirements for core learner/admin screens | Proposed |
+| [Design system](design/design-system.md) | Design-token architecture, typography, themes, layout, component and accessibility rules | Proposed |
 | [ADR 0001 — Product boundaries](decisions/0001-product-boundaries.md) | Separation of Bytewise and Paynex responsibilities | Accepted |
 | [ADR 0002 — MVP scope](decisions/0002-mvp-scope.md) | Initial product-scope constraints | Accepted |
+| [ADR 0003 — Next.js application framework](decisions/0003-nextjs-application-framework.md) | Proposed web application framework | Proposed |
+| [ADR 0004 — Tailwind CSS styling approach](decisions/0004-tailwind-css.md) | Proposed styling and design-token integration approach | Proposed |
+| [ADR 0005 — TanStack Query for server state](decisions/0005-tanstack-query-server-state.md) | Proposed client-side server-state and cache strategy | Proposed |
 
 ## Planned documentation map
 
@@ -47,7 +51,7 @@ Documents will be added as the relevant decisions are explored and approved. We 
 1. [Product requirements](PRODUCT_REQUIREMENTS.md) and [content standards](CONTENT_STANDARDS.md).
 2. Product decisions in [decisions](decisions/README.md).
 3. [Information architecture and user journeys](design/information-architecture-and-user-journeys.md), [content data contract](design/content-data-contract.md) and [content taxonomy and relationships](design/content-taxonomy-and-relationships.md).
-4. [Learner and admin wireframes](design/learner-and-admin-wireframes.md).
+4. [Learner and admin wireframes](design/learner-and-admin-wireframes.md) and [design system](design/design-system.md).
 5. Java curriculum and representative content design.
 6. Architecture and technology decisions.
 7. Data model and API contracts.
