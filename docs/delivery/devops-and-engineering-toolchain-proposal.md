@@ -1,7 +1,7 @@
 ---
 title: Bytewise DevOps and engineering toolchain proposal
 status: Approved
-version: 0.1
+version: 0.2
 last_updated: 2026-12-10
 source_of_truth: true
 related_adrs: [0003, 0004, 0005, 0007, 0009, 0010, 0011]
@@ -13,9 +13,9 @@ related_adrs: [0003, 0004, 0005, 0007, 0009, 0010, 0011]
 
 This document proposes repository tooling, local development, CI quality gates, container strategy, security automation, versioning and release workflow for Bytewise.
 
-**Lifecycle: Approved.** This is the approved delivery/tooling direction. Nothing described here is installed or configured; exact versions and repository settings require implementation-time verification.
+**Lifecycle: Approved.** This is the approved delivery/tooling source of truth. M0 implementation is in progress on `feat/m0-engineering-foundation`; the repository files are the implementation record. Exact dependency resolution, lockfile generation, local execution and CI verification remain outstanding until M0 checks pass.
 
-This is a tooling and delivery proposal, not implementation authorization. It does not create application code, package manifests, Dockerfiles, Compose files, GitHub Actions workflows, secrets, cloud resources, databases or deployments.
+M0 authorization is limited to engineering-foundation assets. It does not authorize M1 product features, hosted database provisioning, production secrets, hosting selection or deployment.
 
 ## 2. Design goals
 
@@ -362,20 +362,39 @@ Monitor / rollback if needed
 
 ## 15. Remaining implementation-time decisions
 
-The toolchain direction is approved. These details are intentionally left for M0 or a later operational milestone; they do not reopen Gate C:
+The toolchain direction is approved. M0 implementation has established an initial configuration baseline. The remaining work is verification and repository-level configuration, not a reopening of Gate C:
 
-1. Exact Node.js 24 LTS patch and compatible dependency versions.
-2. ESLint flat configuration, Prettier options and precise lint/type/test scripts.
-3. Husky/lint-staged commands and whether commit-message enforcement is needed.
-4. Docker image details, Compose service topology and local Supabase CLI compatibility.
-5. GitHub Actions job layout, caching, artifacts and exact PR E2E policy.
-6. Repository ruleset settings, required-check names and reviewer policy; configure only after verifying plan support.
-7. CodeQL, secret scanning/Gitleaks and Trivy configuration, scope and severity policy.
-8. Hosting provider, deployment environments, production secrets and approval gates.
-9. Release cadence, changelog ownership and whether/when to automate releases.
-10. Backup/restore objectives, monitoring, alerting and incident-response procedures.
+1. Generate and commit package-lock.json with npm; validate the exact dependency graph and peer compatibility using npm ci.
+2. Run formatting, ESLint, TypeScript, Vitest/coverage, Playwright and production build locally and in GitHub Actions.
+3. Build the production Docker image and validate the Compose configuration.
+4. Validate the Supabase CLI local stack against supabase/config.toml; no hosted project is provisioned.
+5. Verify CodeQL, Gitleaks, Trivy and Dependabot behavior and resolve actionable findings.
+6. Verify repository ruleset/branch-protection support, then configure required checks and reviewer policy where available.
+7. Hosting provider, deployment environments, production secrets and approval gates remain deferred.
+8. Release cadence, changelog ownership and automated release tooling remain deferred.
+9. Backup/restore objectives, monitoring, alerting and incident-response procedures remain operational follow-up work.
 
-## 16. Approved delivery-direction checklist
+## 16. M0 initial version pins and verification status
+
+The initial manifest pins the following versions. These are implementation pins, not claims of successful installation; compatibility becomes verified only after npm generates the lockfile and the complete checks pass.
+
+| Concern | Initial pin |
+|---|---|
+| Node.js runtime | 24.24.0 |
+| Next.js | 16.5.1 |
+| React / React DOM | 19.3.1 |
+| TypeScript | 6.0.2 |
+| Tailwind CSS / PostCSS integration | 4.3.5 |
+| ESLint / Next.js config | 10.16.0 / 16.5.1 |
+| Vitest / V8 coverage | 5.1.2 |
+| React Testing Library | 16.3.3 |
+| Playwright | 1.65.2 |
+| Prettier | 3.10.2 |
+| jsdom | 31.0.1 |
+
+**Current M0 verification state:** repository configuration and scaffold files are committed to the feature branch; npm lockfile generation and all runtime/CI/container checks are still pending. Do not mark M0 complete or merge the foundation until those checks have evidence.
+
+## 17. Approved delivery-direction checklist
 
 - [x] Node.js 24 LTS policy and npm default.
 - [x] ESLint, Prettier, strict TypeScript and Husky/lint-staged direction.
@@ -388,4 +407,4 @@ The toolchain direction is approved. These details are intentionally left for M0
 - [x] SemVer, curated changelog and owner-approved release direction.
 - [x] Hosting and deeper operations correctly deferred.
 
-Approval establishes the delivery/tooling direction only. Actual workflow files, Docker assets, scripts, secrets, environments and deployment resources require separate implementation-readiness approval.
+Gate C approved the delivery/tooling direction. M0 implementation is authorized and is being delivered through the current feature branch and PR. Production secrets, hosted environments and deployments remain outside M0.

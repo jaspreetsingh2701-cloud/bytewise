@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}

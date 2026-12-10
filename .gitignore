@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+playwright-report/
+test-results/
+.nyc_output/
+.vercel/
+.turbo/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+supabase/.temp/
+.DS_Store
+Thumbs.db
+
+# Supabase local state
+supabase/.branches/
