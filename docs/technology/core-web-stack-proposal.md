@@ -26,9 +26,9 @@ The core technology choices below are approved through ADRs 0003–0005. This ap
 | Authentication | Supabase Auth | Selected — ADR 0007 | Google/GitHub OAuth and email/password support; Bytewise owns application roles and server-side authorization. |
 | Local UI state | React state and Context where appropriate | Working principle | Keep ephemeral state local; introduce a dedicated state library only when a concrete cross-component use case justifies it. |
 | Component primitives | Not selected | Open | Evaluate accessible primitives and composition/maintenance trade-offs before choosing Radix-based components, shadcn/ui or custom components. |
-| Application database | PostgreSQL proposed; Supabase PostgreSQL preferred provider subject to region/cost/recovery validation | Proposed — ADR 0009 | Supabase Auth did not automatically select Supabase PostgreSQL; this is a separate proposed decision. Neon remains the fallback provider. |
-| Data access / ORM | Drizzle ORM proposed | Proposed — ADR 0010 | Keep Drizzle inside persistence adapters; map database records to domain contracts through repository ports. |
-| API / transport boundary | Not selected | Open | Define repository contracts and compare server-side data access, Route Handlers and Server Actions against the product's read/write needs. |
+| Application database | PostgreSQL approved; Supabase PostgreSQL preferred initial provider subject to operational validation | Approved — ADR 0009 | Supabase Auth did not automatically select Supabase PostgreSQL; this is a separate decision. Neon remains the fallback provider. |
+| Data access / ORM | Drizzle ORM | Approved — ADR 0010 | Keep Drizzle inside persistence adapters; map database records to domain contracts through repository ports. |
+| API / transport boundary | Hybrid server-first model proposed | Proposed — ADR 0011 | Server Components call application services directly; Route Handlers are the primary browser HTTP boundary; Server Actions are selective. |
 
 ## 3. Rendering and data-flow principles
 
@@ -104,8 +104,8 @@ React and TypeScript provide a shared component and contract language. Tailwind 
 
 The following must be addressed in subsequent technology/data/API/security work:
 
-- Final approval and operational validation of PostgreSQL provider selection (ADR 0009).
-- Final approval of Drizzle and the migration workflow (ADR 0010).
+- Operational validation of the selected Supabase PostgreSQL provider: region, cost, pooling, backup and recovery (ADR 0009).
+- Finalize API/transport details under ADR 0011: route inventory, DTOs, validation and cache/security conventions.
 - Exact Supabase SDK integration and session/cookie strategy for Next.js.
 - OAuth callback configuration, email verification, password recovery and account-linking policy.
 - Component primitive library and rich editor approach for structured content authoring.
@@ -126,9 +126,9 @@ These are not implied by the proposed core stack.
 - [x] Confirmed: server-first public content rendering and intentional client boundaries.
 - [x] Confirmed: React state/Context is the default for local UI state; no global state library is added prematurely.
 - [x] Supabase Auth remains the selected authentication provider (ADR 0007).
-- [ ] PostgreSQL and Supabase PostgreSQL provider proposal reviewed (ADR 0009).
-- [ ] Drizzle ORM and migration workflow proposal reviewed (ADR 0010).
-- [ ] API boundary and deployment model remain open pending focused evaluations.
+- [x] PostgreSQL and Supabase PostgreSQL preferred-provider direction approved, subject to operational validation (ADR 0009).
+- [x] Drizzle ORM and reviewed migration workflow approved (ADR 0010).
+- [ ] API/transport proposal pending review (ADR 0011); deployment model remains open.
 
 ## 10. Scope boundary
 
