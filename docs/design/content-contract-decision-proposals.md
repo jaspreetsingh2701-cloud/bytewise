@@ -1,23 +1,23 @@
 ---
-title: Content contract decision proposals
-status: Proposed
+title: Content contract decisions
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
 related_adrs: []
 ---
 
-# Content contract decision proposals
+# Content contract decisions
 
 ## Purpose
 
-This document proposes the product and domain rules that should sit on top of the storage-independent logical content contract. It is intended to close the remaining content-model questions before implementation planning.
+This document records the approved product and domain rules that should sit on top of the storage-independent logical content contract. It is intended to close the remaining content-model questions before implementation planning.
 
-These are proposals, not approved architecture decisions. They do not select a database, API, serialization library or CMS implementation. No application code or scaffolding is authorized by this document.
+The decisions in this document were explicitly approved by the product owner. They do not select a database, API, serialization library or CMS implementation. They do not select a database, API, serialization library or CMS implementation. No application code or scaffolding is authorized by this document.
 
 ## 1. Authoring and rendering format
 
-**Proposal:** Use a structured document envelope containing an ordered sequence of typed content blocks. Permit a restricted Markdown subset only inside prose/rich-text blocks.
+**Approved decision:** Use a structured document envelope containing an ordered sequence of typed content blocks. Permit a restricted Markdown subset only inside prose/rich-text blocks.
 
 This hybrid approach supports a predictable authoring experience and future structured admin editor while retaining convenient prose authoring.
 
@@ -47,7 +47,7 @@ The exact block catalogue may evolve through documented review. The first releas
 
 ## 2. Question and lesson templates
 
-**Proposal:** Questions and lessons use the same underlying typed block system, with distinct editorial templates and metadata.
+**Approved decision:** Questions and lessons use the same underlying typed block system, with distinct editorial templates and metadata.
 
 - A question template may include problem/context, short answer or mental model, detailed explanation, examples, internal workings, testing/validation, common mistakes, best practices, follow-up questions, real-world relevance and references.
 - A lesson template may include learning objectives, prerequisites, concepts, worked examples, practical steps, tests/expected results, common mistakes, best practices, exercise links and references.
@@ -56,7 +56,7 @@ The exact block catalogue may evolve through documented review. The first releas
 
 ## 3. Java curriculum hierarchy
 
-**Proposal for the first release:**
+**Approved hierarchy for the first release:**
 
 Technology → Learning Path → Stage → Lesson → Exercise
 
@@ -70,7 +70,7 @@ This does not remove the ability to group or order lessons within a stage.
 
 ## 4. Difficulty levels
 
-**Proposal:** Use three controlled values:
+**Approved decision:** Use three controlled values:
 
 - Beginner
 - Intermediate
@@ -78,7 +78,7 @@ This does not remove the ability to group or order lessons within a stage.
 
 Difficulty should describe the knowledge and reasoning required, not the estimated time, learner seniority or job title.
 
-Suggested editorial rubric:
+Approved editorial rubric:
 
 | Level | Guidance |
 |---|---|
@@ -90,7 +90,7 @@ Authors should be able to explain the chosen level during review. Avoid numeric 
 
 ## 5. Time estimates
 
-**Proposal:** Keep reading and hands-on estimates separate.
+**Approved decision:** Keep reading and hands-on estimates separate.
 
 - `estimatedReadingMinutes`: approximate time to read and understand the published content.
 - `estimatedHandsOnMinutes`: approximate time to complete the associated practical work.
@@ -99,9 +99,9 @@ Either value may be absent when it is not meaningful. Estimates are guidance, no
 
 ## 6. Relationships and ordering
 
-**Proposal:** Use controlled, typed relationships rather than arbitrary free-form links.
+**Approved decision:** Use controlled, typed relationships rather than arbitrary free-form links.
 
-Candidate relationship types:
+Approved relationship types:
 
 - `prerequisiteFor`
 - `follows`
@@ -117,7 +117,7 @@ Validation should check that referenced content exists, relationship directions 
 
 ## 7. Publication revisions and learner progress
 
-**Proposal:** Published revisions are immutable.
+**Approved decision:** Published revisions are immutable.
 
 - Editing published content creates a new draft revision; it does not mutate the currently published revision.
 - Publishing a revision makes it the current published version while preserving prior revisions for authorized comparison and rollback.
@@ -130,7 +130,7 @@ This separates stable content identity from the revision a learner actually comp
 
 ## 8. Unpublishing, archiving and deletion
 
-**Proposal:** Unpublish or archive by default; restrict permanent deletion.
+**Approved decision:** Unpublish or archive by default; restrict permanent deletion.
 
 - Published content should normally be unpublished or archived, preserving references and historical learner records.
 - Permanent deletion should be permitted only for content that has never been published and has no inbound references, category/path membership, bookmarks, progress or other dependent records.
@@ -140,7 +140,7 @@ This separates stable content identity from the revision a learner actually comp
 
 ## 9. Technology and version context
 
-**Proposal:** Version context is conditional, but required whenever the behavior, syntax or example is version-sensitive.
+**Approved decision:** Version context is conditional, but required whenever the behavior, syntax or example is version-sensitive.
 
 - State a minimum or target version when a code example relies on a version-specific feature or behavior.
 - Distinguish verified behavior from illustrative pseudocode.
@@ -163,7 +163,7 @@ The following remain open and should be addressed in their appropriate design wo
 
 ## 11. Review and acceptance checklist
 
-Before treating these proposals as approved, review that:
+Approval review completed. The approved rules are:
 
 - The block model can represent the Java question and lesson exemplars without arbitrary executable content.
 - The same logical contract can be represented by mock fixtures and later mapped from persistent storage.
@@ -176,4 +176,4 @@ Before treating these proposals as approved, review that:
 - Archive/unpublish defaults preserve references and learner history.
 - Version-sensitive examples can be reviewed and maintained.
 
-Approval of this document would approve the domain proposals only. It would not authorize application implementation; the product, architecture, technology and engineering/DevOps approval gates remain in force.
+Approval of this document approves the domain rules only. It would not authorize application implementation; the product, architecture, technology and engineering/DevOps approval gates remain in force.
