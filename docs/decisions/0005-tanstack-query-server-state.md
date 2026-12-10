@@ -1,6 +1,6 @@
 ---
 title: ADR 0005 — TanStack Query for server state
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -9,7 +9,7 @@ related_adrs: [0003]
 
 # ADR 0005: TanStack Query for server state
 
-- **Status:** Proposed — pending review
+- **Status:** Approved
 - **Date:** 2026-12-10
 
 ## Context
@@ -25,7 +25,7 @@ The application needs a consistent strategy for asynchronous server state, cachi
 3. **Framework-native fetching only:** use Next.js server-side data loading and caching, adding client-side state handling only when required.
 4. **Apollo Client:** useful when the backend exposes GraphQL and normalized GraphQL caching is a core requirement; it adds GraphQL-specific concepts that are not currently required.
 
-## Proposed decision
+## Decision
 
 Use **TanStack Query** for client-managed server state where interactive client experiences need query caching, background refetching, mutation lifecycle, pagination or invalidation.
 

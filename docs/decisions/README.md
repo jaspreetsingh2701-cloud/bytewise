@@ -17,8 +17,8 @@ This directory contains numbered Architecture Decision Records (ADRs) and materi
 |---|---|---|
 | [0001 — Product boundaries](0001-product-boundaries.md) | Bytewise and Paynex are separate products with a defined educational integration | Accepted |
 | [0002 — MVP scope](0002-mvp-scope.md) | Initial Bytewise scope and exclusions | Accepted |
-| [0003 — Next.js application framework](0003-nextjs-application-framework.md) | Proposed web application framework | Proposed |
-| [0004 — Tailwind CSS styling approach](0004-tailwind-css.md) | Proposed styling and design-token integration approach | Proposed |
-| [0005 — TanStack Query for server state](0005-tanstack-query-server-state.md) | Proposed client-side server-state and cache strategy | Proposed |
+| [0003 — Next.js application framework](0003-nextjs-application-framework.md) | Next.js with React and TypeScript | Approved |
+| [0004 — Tailwind CSS styling approach](0004-tailwind-css.md) | Tailwind CSS with semantic design tokens | Approved |
+| [0005 — TanStack Query for server state](0005-tanstack-query-server-state.md) | TanStack Query for selected client-managed server state | Approved |
 | [0006 — Modular application boundary](0006-modular-application-boundary.md) | Proposed modular application boundary instead of premature microservices | Proposed |
 | [0007 — Supabase Auth](0007-supabase-auth.md) | Supabase Auth selected for Bytewise identity; application roles remain Bytewise-owned | Approved |
