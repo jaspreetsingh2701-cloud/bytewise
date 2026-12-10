@@ -3,7 +3,8 @@ export type ContentBlock =
   | { id: string; type: 'heading'; text: string }
   | { id: string; type: 'codeExample'; language: 'java'; filename?: string; code: string; output?: string }
   | { id: string; type: 'callout'; variant: 'note' | 'tip'; title: string; text: string }
-  | { id: string; type: 'bulletList'; items: string[] };
+  | { id: string; type: 'bulletList'; items: string[] }
+  | { id: string; type: 'referenceList'; items: { label: string; url: string }[] };
 
 export type QuestionSection = {
   id: string;
@@ -141,7 +142,7 @@ export const javaQuestion: JavaQuestion = {
           type: 'codeExample',
           language: 'java',
           filename: 'ReferenceReassignment.java',
-          code: 'static void replaceProfile(Profile profile) {\n    profile = new Profile("Mumbai");\n}\n\nProfile user = new Profile("Pune");\nreplaceProfile(user);\nSystem.out.println(user.city); // Pune',
+          code: 'class Profile {\n    String city;\n\n    Profile(String city) {\n        this.city = city;\n    }\n}\n\nclass ReferenceReassignment {\n    static void replaceProfile(Profile profile) {\n        profile = new Profile("Mumbai");\n    }\n\n    public static void main(String[] args) {\n        Profile user = new Profile("Pune");\n        replaceProfile(user);\n        System.out.println(user.city); // Pune\n    }\n}',
           output: 'Pune',
         },
       ],
@@ -243,10 +244,16 @@ export const javaQuestion: JavaQuestion = {
       blocks: [
         {
           id: 'reference-list',
-          type: 'bulletList',
+          type: 'referenceList',
           items: [
-            'Java Language Specification, Java SE 21 Edition — Chapter 15.12, Method Invocation Expressions: https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.12',
-            'The Java Tutorials — Passing Information to a Method: https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html',
+            {
+              label: 'Java Language Specification, Java SE 21 — Method Invocation Expressions',
+              url: 'https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.12',
+            },
+            {
+              label: 'The Java Tutorials — Passing Information to a Method',
+              url: 'https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html',
+            },
           ],
         },
       ],
