@@ -47,7 +47,7 @@
 | [Engineering standards and best practices](engineering/engineering-standards-and-best-practices.md) | Authoritative engineering principles, TypeScript/React/Next.js boundaries, security, accessibility, performance, review and AI-assisted development expectations | Proposed |
 | [Testing strategy and quality assurance](quality/testing-strategy.md) | Test layers, proposed TypeScript/React/browser/database tools, Bytewise invariants, accessibility/security testing and CI quality gates | Proposed |
 | [DevOps and engineering toolchain proposal](delivery/devops-and-engineering-toolchain-proposal.md) | Proposed Node/package policy, lint/format/hooks, Docker/Compose, GitHub Actions, security scanning, environments, versioning and release workflow | Proposed |
-| [Implementation readiness audit](delivery/implementation-readiness-audit.md) | Consolidated approval status, implementation blockers, deferred scope, closure gates and implementation-readiness checklist | Proposed |
+| [Engineering and delivery closure recommendations](delivery/engineering-delivery-closure-recommendations.md) | Proposed Gate C resolutions for coding standards, testing, Docker, CI/CD, security, governance and releases | Proposed |\n| [Implementation readiness audit](delivery/implementation-readiness-audit.md) | Consolidated approval status, implementation blockers, deferred scope, closure gates and implementation-readiness checklist | Proposed |
 | [ADR 0011 — API and transport boundary](decisions/0011-api-transport.md) | Proposed hybrid server-first transport using server application services, Route Handlers and selective Server Actions | Proposed |
 
 ## Planned documentation map
