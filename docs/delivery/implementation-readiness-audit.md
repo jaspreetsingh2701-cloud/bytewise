@@ -1,7 +1,7 @@
 ---
 title: Bytewise implementation readiness audit
 status: Approved
-version: 0.3
+version: 0.4
 last_updated: 2026-12-10
 source_of_truth: true
 related_adrs: [0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
