@@ -11,7 +11,7 @@ related_adrs: [0009, 0010]
 
 ## 1. Purpose and boundary
 
-Translate the approved logical content contract into the approved conceptual PostgreSQL relational model. This is a conceptual mapping, not executable DDL, a migration or a finalized schema. It assumes ADR 0009 (PostgreSQL) and ADR 0010 (Drizzle ORM); those choices must be approved before implementation.
+Translate the approved logical content contract into the approved conceptual PostgreSQL relational model. This is a conceptual mapping, not executable DDL, a migration or a finalized schema. It follows ADR 0009 (PostgreSQL) and ADR 0010 (Drizzle ORM), both approved; operational provider validation and executable schema design remain separate implementation tasks.
 
 ## 2. Modeling principles
 
