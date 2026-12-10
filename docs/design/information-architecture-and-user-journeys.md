@@ -1,6 +1,6 @@
 ---
 title: Bytewise information architecture and user journeys
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -11,7 +11,7 @@ related_adrs: []
 
 ## 1. Purpose and status
 
-This document translates the product requirements into a proposed navigation model, screen inventory and user journeys. It is a design baseline for review, not an approved UI specification or implementation plan.
+This document defines the approved navigation model, screen inventory and user journeys. It is an information-architecture baseline, not a pixel-perfect visual specification or implementation authorization.
 
 The product requirements remain authoritative for product intent. The content standards remain authoritative for learning-content quality.
 
@@ -27,7 +27,7 @@ The product requirements remain authoritative for product intent. The content st
 - Design responsive behavior deliberately; desktop navigation must have an accessible mobile equivalent.
 - Use semantic, keyboard-operable and screen-reader-friendly patterns.
 
-## 3. Proposed global information architecture
+## 3. Approved global information architecture
 
 ### 3.1 Primary navigation
 
@@ -49,9 +49,9 @@ The exact navigation labels, grouping and placement remain subject to wireframe 
 
 ### 3.2 Content discovery hierarchy
 
-The proposed logical definitions and cardinalities are maintained in [Content taxonomy and relationships](content-taxonomy-and-relationships.md).
+The approved logical definitions and cardinalities are maintained in [Content taxonomy and relationships](content-taxonomy-and-relationships.md).
 
-The proposed browse experience is:
+The approved browse experience is:
 
 Technology → optional Subject filter/grouping → Category (curated collection) → ordered Questions
 
@@ -98,7 +98,7 @@ This inventory is a candidate set, not a commitment that every screen ships in t
 
 ### 5.1 Question collection and detail
 
-On wide screens, the proposed learning workspace has two primary regions:
+On wide screens, the approved learning workspace has two primary regions:
 
 - Question navigation region: the ordered list of questions in the selected collection, with the current question clearly identified.
 - Main reading region: the selected question and its learning content.
@@ -288,6 +288,6 @@ These decisions can be resolved during design and content-model review without b
 11. Which content types are searchable in the first release, and what filters are essential?
 12. What draft preview and review workflow is needed for a single-admin MVP?
 
-## 10. Review and approval
+## 10. Approval status and boundary
 
-Review this document against the product requirements and content standards. Once approved, use it as the basis for wireframes and the detailed content model. Approval of this document does not authorize application implementation.
+This information architecture is Approved and is the source of truth for navigation, screen inventory and user journeys. Low-fidelity layouts are maintained in the wireframes; detailed visual styling is governed by the design system. Approval does not itself authorize product-feature implementation.

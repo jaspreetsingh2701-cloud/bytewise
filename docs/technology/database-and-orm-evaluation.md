@@ -1,6 +1,6 @@
 ---
 title: Bytewise database and ORM evaluation
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -13,7 +13,7 @@ related_adrs: [0009, 0010]
 
 Evaluate persistence choices for Bytewise's Java-first MVP while preserving the approved logical content contract and modular application boundaries.
 
-This evaluation recommends a relational database, a managed PostgreSQL provider and a TypeScript data-access approach. The recommendations remain Proposed until the ADRs are explicitly approved.
+This evaluation records the approved relational database, managed PostgreSQL provider direction and TypeScript data-access approach. Supabase provider operations still require validation before production provisioning.
 
 Supabase Auth is already approved (ADR 0007). That decision does not automatically select Supabase PostgreSQL. Database hosting and authentication are related operationally but remain separate decisions.
 
@@ -256,12 +256,12 @@ Transactions should be as short as practical. External network calls, file uploa
 
 | Decision area | Recommendation | Status |
 |---|---|---|
-| Primary database engine | PostgreSQL | Proposed — ADR 0009 |
-| Managed provider | Supabase PostgreSQL, subject to region/cost/recovery validation; Neon fallback | Proposed — ADR 0009 |
-| Data modeling | Relational core plus bounded validated JSONB for rich blocks | Proposed |
-| Data access | Drizzle ORM | Proposed — ADR 0010 |
-| Migrations | Version-controlled SQL migrations, reviewed and applied through controlled CI/CD | Proposed |
-| Application boundary | Repository ports and application-owned transaction boundaries | Existing architecture direction; detailed contracts pending |
+| Primary database engine | PostgreSQL | Approved — ADR 0009 |
+| Managed provider | Supabase PostgreSQL, subject to region/cost/recovery validation; Neon fallback | Approved direction — ADR 0009 |
+| Data modeling | Relational core plus bounded validated JSONB for rich blocks | Approved direction |
+| Data access | Drizzle ORM | Approved — ADR 0010 |
+| Migrations | Version-controlled SQL migrations, reviewed and applied through controlled CI/CD | Approved direction |
+| Application boundary | Repository ports and application-owned transaction boundaries | Approved architecture direction; detailed contracts are implementation work |
 
 ## 11. Open questions before implementation
 
@@ -294,4 +294,4 @@ These questions are implementation-readiness work, not reasons to block a provis
 
 ## 13. Scope boundary
 
-This document proposes technology direction only. It does not create a database, schema, ORM package, migration, seed, environment variable, provider account, secret, container or application code. ADRs 0009 and 0010 remain Proposed pending explicit review and approval.
+This document records approved technology direction and remaining operational validation. It does not create a database, schema, ORM package, migration, seed, environment variable, provider account, secret, container or application code. ADRs 0009 and 0010 are Approved.

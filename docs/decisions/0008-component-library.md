@@ -1,6 +1,6 @@
 ---
 title: ADR 0008 — UI component library strategy
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -9,7 +9,7 @@ related_adrs: [0003, 0004]
 
 # ADR 0008: UI component library strategy
 
-- **Status:** Accepted — owner approved
+- **Status:** Approved
 - **Date:** 2026-12-10
 
 ## Context

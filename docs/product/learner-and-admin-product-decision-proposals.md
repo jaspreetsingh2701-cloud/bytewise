@@ -202,6 +202,6 @@ These approved product behaviors and scope boundaries do not approve architectur
 ## 13. Related source-of-truth documents
 
 - [Product Requirements](../PRODUCT_REQUIREMENTS.md)
-- [Information Architecture and User Journeys](information-architecture-and-user-journeys.md)
-- [Content Contract Decisions](content-contract-decision-proposals.md)
-- [Content Data Contract](content-data-contract.md)
+- [Information Architecture and User Journeys](../design/information-architecture-and-user-journeys.md)
+- [Content Contract Decisions](../design/content-contract-decision-proposals.md)
+- [Content Data Contract](../design/content-data-contract.md)

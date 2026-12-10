@@ -22,7 +22,7 @@ This audit consolidates what Bytewise has approved, what remains open, and what 
 | A — Product and content | Java-first product, MVP UX, learner/admin behavior, content rules and editorial baseline | Approved |
 | B — Architecture and data | Modular monolith, component strategy, API boundary, physical data model and application architecture | Approved |
 | C — Engineering and delivery | Coding standards, test strategy, runtime/toolchain, Docker, CI/CD, security and release policy | Approved |
-| D — Implementation readiness | Traceability, initial vertical slice, detailed implementation backlog and explicit owner authorization | Plan approved; implementation authorization pending |
+| D — Implementation readiness | Traceability, initial vertical slice, detailed implementation backlog and explicit owner authorization | Plan approved; M0 authorized, later milestones gated |
 
 Approval means the direction is accepted; it does not mean any feature, tool, infrastructure or workflow has been implemented or verified.
 
@@ -123,7 +123,7 @@ The first migration set should be limited to the public content catalogue and mu
 - `content_revision`
 - `content_publication`
 - `content_topic`
-- `category_item)
+- `category_item`
 - `content_relationship` only if the first authored question actually needs typed cross-links
 
 Required integrity:
@@ -163,20 +163,20 @@ These are boundary responsibilities, not a demand to create every folder or abst
 
 ### 5.7 Gate D review checklist
 
-- [ ] Approve the M0–M6 sequence and the M1 mock-first/M2 PostgreSQL progression.
-- [ ] Approve the first slice content scope: Java landing, one category and the existing pass-by-value exemplar.
-- [ ] Approve the M2 initial database table scope and explicit exclusions.
-- [ ] Confirm hosting remains deferred until deployment requirements are known.
-- [ ] Explicitly authorize implementation, beginning with M0 engineering foundation.
+- [x] Approve the M0–M6 sequence and the M1 mock-first/M2 PostgreSQL progression.
+- [x] Approve the first slice content scope: Java landing, one category and the existing pass-by-value exemplar.
+- [x] Approve the M2 initial database table scope and explicit exclusions.
+- [x] Confirm hosting remains deferred until deployment requirements are known.
+- [x] Explicitly authorize M0 engineering-foundation implementation. M1 and later milestones remain separately gated.
 
-**Until these items are approved and the owner explicitly authorizes implementation, no application code, package installation, Docker/Compose assets, workflows, database resources, migrations or secrets may be created.**
+**The planning items above are approved, and the owner has explicitly authorized M0. M0 may create only the engineering-foundation assets listed in its milestone scope. M1 product implementation and later milestones remain blocked until separately authorized.**
 
 ## 6. Implementation authorization
 
 - All changes use feature branches and PRs targeting `main`; no direct commits to `main`.
 - The owner reviews and merges PRs. Do not merge on the owner's behalf without an explicit request.
-- Documentation approval is not implementation authorization.
-- No application code, package installation, Docker/Compose assets, CI workflows, database provisioning, migrations, secrets or deployments until the owner explicitly approves Gate D.
+- Documentation approval alone is not implementation authorization; the owner's explicit M0 authorization is recorded in this audit.
+- M0 may create the package/tooling configuration, Docker/Compose local-development assets and CI validation workflows described in the approved plan. It must not implement M1 product features, provision hosted databases, create production secrets or deploy. M2+ work requires separate milestone authorization.
 - Implementation status and verification evidence must be recorded separately from document approval.
 
 ## 7. Final readiness checklist
@@ -189,6 +189,6 @@ These are boundary responsibilities, not a demand to create every folder or abst
 - [x] Initial schema/migration scope approved as planning scope; executable schema and migrations remain implementation work.
 - [x] WCAG 2.2 Level AA accessibility test matrix and release evidence process included in implementation and CI planning (PR #34).
 - [x] Hosting and environment assumptions recorded as deferred.
-- [ ] Owner explicitly authorizes implementation.
+- [x] Owner explicitly authorizes M0 engineering-foundation implementation only.
 
-**Current decision: Gates A–D planning is approved. M0 implementation authorization is still pending. No application implementation is authorized yet.**
+**Current decision: Gates A–D planning is approved. M0 engineering-foundation implementation is authorized. M1 product implementation and all later milestones remain separately gated.**

@@ -1,6 +1,15 @@
+---
+title: ADR 0001 — Product boundaries and companion capstone
+status: Approved
+version: 1.0
+last_updated: 2026-12-10
+source_of_truth: true
+related_adrs: []
+---
+
 # ADR 0001: Product boundaries and companion capstone
 
-- **Status:** Accepted as project direction
+- **Status:** Approved
 - **Date:** 2026-12-10
 
 ## Context

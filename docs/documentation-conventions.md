@@ -1,6 +1,6 @@
 # Documentation conventions
 
-**Status:** Proposed baseline  
+**Status:** Approved baseline  
 **Applies to:** All Bytewise documentation
 
 ## General rules
@@ -63,7 +63,7 @@ Do not mark a feature Verified merely because its design or acceptance criteria 
 
 - Use numbered ADRs for material decisions.
 - Record context, considered options, decision, rationale, consequences and status.
-- Do not silently rewrite accepted decision history. Supersede an ADR when a decision changes.
+- Do not silently rewrite approved decision history. Supersede an ADR when a decision changes.
 - Treat technology comparisons as evaluations until a choice is explicitly approved.
 
 ## Content quality

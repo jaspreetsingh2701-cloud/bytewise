@@ -11,11 +11,11 @@ related_adrs: [0003, 0005, 0007, 0008, 0009, 0010, 0011]
 
 ## 1. Purpose and status
 
-This document defines the testing model, test layers, quality expectations and proposed toolchain for Bytewise. It is the authoritative testing strategy for the Java-first learning platform.
+This document defines the approved testing model, test layers, quality expectations and toolchain direction for Bytewise. It is the authoritative testing strategy for the Java-first learning platform.
 
 **Lifecycle: Approved.** Apply this testing model during implementation. Exact package versions remain subject to compatibility verification.
 
-This document does not authorize application code, test scaffolding, package installation, database creation, CI configuration or infrastructure work. Tool recommendations are proposals, not installed dependencies.
+This document does not itself authorize implementation. The owner has separately authorized M0 to establish the approved test tooling and CI checks; product-feature implementation remains separately gated.
 
 ## 2. Testing principles
 
@@ -30,9 +30,9 @@ This document does not authorize application code, test scaffolding, package ins
 9. Treat flaky tests as defects; do not normalize retries that hide instability.
 10. Every production bug should result in a regression test at the most appropriate layer.
 
-## 3. Proposed testing stack
+## 3. Approved testing stack and implementation-time validation
 
-| Concern | Proposed tool | Purpose / limitation |
+| Concern | Approved direction | Purpose / limitation |
 |---|---|---|
 | Unit and integration runner | Vitest | Fast TypeScript/JavaScript tests, mocks, coverage and component test execution. |
 | React component tests | React Testing Library | Verify user-visible behavior, semantics, interactions and accessible queries. |
@@ -40,8 +40,8 @@ This document does not authorize application code, test scaffolding, package ins
 | Accessibility automation | axe-core integration with component/browser tests | Detect common accessibility violations; does not replace manual assistive-technology testing. |
 | API and HTTP tests | Vitest with framework-compatible request/test utilities | Validate Route Handler inputs, outputs, status codes, auth and error behavior. |
 | Database integration | Vitest + disposable PostgreSQL | Validate Drizzle queries, SQL constraints, transactions, migrations and repository adapters against real PostgreSQL. |
-| Coverage | Vitest coverage provider (V8 or Istanbul, final choice pending) | Report coverage by package/module and changed code. |
-| Static quality | TypeScript compiler, lint and formatter (tools selected in DevOps milestone) | Catch type errors, unsafe patterns and inconsistent formatting before merge. |
+| Coverage | Vitest coverage provider; select V8 or Istanbul during M0 after compatibility and performance checks | Report coverage by package/module and changed code. |
+| Static quality | TypeScript compiler, ESLint and Prettier | Catch type errors, unsafe patterns and inconsistent formatting before merge. |
 
 ### 3.1 Why this combination
 
@@ -60,7 +60,7 @@ This document does not authorize application code, test scaffolding, package ins
 
 ### 3.3 Tool decision status
 
-These are proposed defaults. Before installation, validate compatibility with the selected Next.js/React/TypeScript versions, Node runtime, ESM configuration, coverage provider and CI environment. Do not add Jest alongside Vitest without a demonstrated compatibility need.
+The test tools are approved. During M0, validate exact package versions and compatibility with the selected Next.js/React/TypeScript versions, Node runtime, ESM configuration, coverage provider and CI environment. Do not add Jest alongside Vitest without a demonstrated compatibility need.
 
 ## 4. Test layers and responsibilities
 
@@ -323,7 +323,7 @@ Automated tests do not replace threat modeling, code review or independent secur
 
 Coverage is a diagnostic, not a quality score by itself.
 
-Proposed starting policy:
+Approved starting policy:
 - Collect line, statement, function and branch coverage for unit and service tests.
 - Report coverage by module and changed code, not only one repository-wide percentage.
 - Prioritize domain invariants, authorization, content lifecycle, learner-state isolation and transaction logic.
@@ -332,11 +332,11 @@ Proposed starting policy:
 - After baseline, introduce gradual thresholds and prevent material regressions; raise targets as critical modules mature.
 - Critical security and data-integrity branches require explicit tests regardless of overall percentage.
 
-**No numeric global coverage threshold is approved in this proposal.** A target should be set after the first representative implementation and reviewed against test quality and runtime.
+**No numeric global coverage threshold is approved.** Set a target after the first representative implementation and review it against test quality and runtime.
 
 ## 12. Pull request and CI quality gates
 
-### 12.1 Proposed pull request checks
+### 12.1 Approved pull request quality gates
 
 Required before merge once CI is implemented:
 
@@ -405,15 +405,15 @@ These belong in the tooling/DevOps and operational readiness milestones.
 
 ## 16. Approval checklist
 
-- [ ] Test pyramid and layer responsibilities are appropriate.
-- [ ] Vitest is accepted as the proposed primary TypeScript test runner.
-- [ ] React Testing Library is accepted for component behavior.
-- [ ] Playwright is accepted for browser E2E.
-- [ ] PostgreSQL integration tests use a real disposable PostgreSQL instance.
-- [ ] Bytewise-specific identity, authorization, content lifecycle and learner-state invariants are sufficient.
-- [ ] Accessibility and security test expectations are sufficient.
-- [ ] CI quality gates and failure policy are appropriate.
-- [ ] Coverage policy should start with a baseline rather than an arbitrary global threshold.
-- [ ] Deferred decisions are correctly assigned to the DevOps/tooling milestone.
+- [x] Test pyramid and layer responsibilities are approved.
+- [x] Vitest is the approved primary TypeScript test runner.
+- [x] React Testing Library is approved for component behavior.
+- [x] Playwright is approved for browser E2E.
+- [x] PostgreSQL integration tests use a real disposable PostgreSQL instance.
+- [x] Bytewise-specific identity, authorization, content lifecycle and learner-state invariants are included.
+- [x] Accessibility and security test expectations are approved.
+- [x] CI quality gates and failure policy are approved.
+- [x] Coverage policy starts with a baseline rather than an arbitrary global threshold.
+- [x] Deferred decisions are correctly assigned to the DevOps/tooling and operational milestones.
 
-Approval of this strategy establishes testing expectations only. It does not authorize test scaffolding or application implementation.
+Approval of this strategy establishes testing expectations. M0 implementation authorization is recorded in the implementation-readiness audit; M1 product implementation remains separately gated.

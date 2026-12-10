@@ -1,6 +1,6 @@
 ---
 title: Bytewise learner and admin low-fidelity wireframes
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -11,7 +11,7 @@ related_adrs: []
 
 ## 1. Purpose and status
 
-This document turns the approved product direction and proposed information architecture into low-fidelity screen structures and interaction requirements.
+This document turns the approved product direction and information architecture into low-fidelity screen structures and interaction requirements.
 
 These are structural wireframes, not visual designs. They define information hierarchy, key controls, responsive behavior and screen states. They do not select a frontend framework, component library, CSS system or implementation architecture.
 
@@ -276,7 +276,7 @@ Exercises are completed in the learner's own development environment. Bytewise p
 - Distinguish completed content from viewed content.
 - Empty states should guide a new learner toward Java fundamentals.
 - Activity history must use a documented event definition and avoid exposing private activity to other learners.
-- Streaks and heatmaps are not required until their semantics and value are approved.
+- A rolling 12-month activity heatmap and recent meaningful activity are in scope; streaks are deferred.
 
 ## 7. Admin content management
 
@@ -376,8 +376,8 @@ These are design requirements, not a selected design system:
 9. Final rich-content editor interaction and supported block types.
 10. Exact taxonomy reassignment/archive behavior.
 
-## 10. Review and approval
+## 10. Approval status and boundary
 
-Review the screen hierarchy and interactions against the product requirements, information architecture and content taxonomy. Once approved, the next design deliverables are the Java curriculum map and representative content examples.
+These low-fidelity wireframes are Approved as layout and interaction references. Final visual styling, typography, color, spacing and component variants are governed by the design system. Approval does not itself authorize product-feature implementation.
 
 These wireframes do not authorize application implementation or select a frontend technology, component library or visual design system. Screen-level acceptance criteria are consolidated in [MVP UX and functional specification](mvp-ux-functional-specification.md).

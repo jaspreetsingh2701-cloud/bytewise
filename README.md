@@ -31,4 +31,4 @@ No application implementation should begin until product requirements, architect
 
 ## Status
 
-Discovery and architecture definition. No technology stack or deployment target is considered final until its decision record is accepted.
+Product, architecture, data, engineering and delivery planning gates are approved. M0 engineering-foundation implementation is authorized to begin through feature branches and pull requests. Product implementation beyond M0 remains separately gated; hosting is still unselected.

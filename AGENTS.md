@@ -11,7 +11,8 @@ Build Bytewise as a high-quality, structured software-engineering learning platf
 3. For a material decision not already recorded, write a decision proposal with context, options, trade-offs, recommendation, cost/licensing implications, and consequences. Do not silently turn a proposal into an accepted decision.
 4. Update relevant documentation when implementation changes product behavior, architecture, data contracts, content structure, or operational procedures.
 5. Keep changes small, coherent, and reviewable. Explain assumptions and identify unresolved questions.
-6. Do not begin application scaffolding or production code while the project is in the documentation/discovery phase.
+6. M0 engineering-foundation work is currently authorized. Keep it within the approved M0 milestone; do not begin M1 product features or later milestones without separate explicit owner authorization.
+7. All work uses a feature branch and pull request targeting `main`. The owner reviews and merges PRs; never merge on the owner's behalf without an explicit request.
 
 ## Product boundaries
 
@@ -30,8 +31,11 @@ Build Bytewise as a high-quality, structured software-engineering learning platf
 - Interview material should progress from fundamentals to senior-level reasoning and follow-up questions.
 - Cite authoritative sources for external technical claims in content where practical; note source/version dates for fast-changing material.
 
-## Engineering expectations (to be finalized by ADRs)
+## Approved engineering expectations
 
+- Follow the approved modular-monolith architecture and ADRs; do not introduce new technology or architecture choices silently.
+- Use the approved Node.js 24 LTS policy with npm; verify exact runtime and dependency compatibility in M0.
+- Apply strict TypeScript, ESLint, Prettier, Vitest, React Testing Library and Playwright standards as the M0 foundation is established.
 - Prefer simple, maintainable designs over speculative complexity.
 - Prefer open-source/free options when they meet requirements; verify current licence, support, and operating costs.
 - Apply accessibility, security, privacy, and performance requirements from the design stage.
