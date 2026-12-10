@@ -13,7 +13,7 @@ related_adrs: []
 
 This document proposes the logical application architecture for the Java-first Bytewise MVP. It translates the approved product behavior, content contract and MVP UX specification into system responsibilities, boundaries, trust zones and data flows.
 
-It is a logical architecture proposal, not a final deployment topology or technology selection. It does not approve a framework, database, ORM, authentication provider, hosting platform, API style, cache, search engine or cloud vendor. Those are addressed in the technology-selection phase.
+It is a logical architecture proposal, not a final deployment topology. Framework, styling, client server-state, authentication, database and ORM decisions are recorded in approved ADRs. API transport is proposed separately in ADR 0011; hosting, search, asset delivery, caching vendors and cloud deployment remain open.
 
 No application code, scaffolding or infrastructure is authorized by this document.
 
@@ -140,9 +140,9 @@ Supabase Auth is the chosen identity provider for Bytewise. The initial sign-in 
 
 Supabase Auth is responsible for authentication and managed identity/session capabilities. Bytewise remains responsible for its application-owned authorization model, including the explicitly granted Administrator role. Provider identities and claims must be mapped to a stable Bytewise principal; OAuth provider login must never automatically grant administrative permissions.
 
-The Supabase Auth integration must be accessed through the appropriate server-side trust boundary. Protected operations must validate the session and enforce permissions server-side. Secrets and privileged service credentials must never be exposed to the browser. If Supabase database services are adopted later, row-level security policies should provide an additional data-access boundary rather than replacing application authorization checks.
+The Supabase Auth integration must be accessed through the appropriate server-side trust boundary. Protected operations must validate the session and enforce permissions server-side. Secrets and privileged service credentials must never be exposed to the browser. If Supabase PostgreSQL is used, row-level security policies should provide an additional data-access boundary rather than replacing application authorization checks.
 
-The selection of Supabase Auth does not, by itself, finalize the Bytewise application database, schema, ORM/data-access approach, hosting topology or deployment model. Separate proposals now recommend PostgreSQL with Supabase PostgreSQL as the initial managed provider (ADR 0009) and Drizzle ORM (ADR 0010); these remain Proposed until explicitly approved.
+The selection of Supabase Auth does not, by itself, select Supabase PostgreSQL. PostgreSQL is approved as the application database, Supabase PostgreSQL is the preferred initial managed provider subject to operational validation (ADR 0009), and Drizzle ORM is approved for TypeScript data access (ADR 0010). Hosting topology and deployment model remain open.
 
 ### 5.4 Administration and publishing
 
@@ -314,9 +314,9 @@ Docker is a confirmed engineering requirement. Local development/test container 
 | Application framework and rendering | Proposed Next.js/React/TypeScript ADR exists | Evaluate requirements, support, licensing, operational trade-offs and approve/reject ADR |
 | UI styling and primitives | Tailwind approach proposed; design system is conceptual | Evaluate component primitives, accessibility, theming and maintenance |
 | Server-state/cache strategy | TanStack Query proposed for client server-state; not a replacement for server rendering or local state | Define ownership, invalidation and actual client-side use cases |
-| Database and data access | PostgreSQL + Supabase PostgreSQL provider proposed (ADR 0009); Drizzle ORM proposed (ADR 0010) | Review proposals; validate region, cost, pooling, backup/recovery and approve/reject the ADRs before physical schema design |
+| Database and data access | PostgreSQL approved; Supabase PostgreSQL preferred initial provider subject to operational validation (ADR 0009); Drizzle ORM approved (ADR 0010) | Validate region, cost, pooling, backup/recovery and finalize physical schema before implementation |
 | Authentication and sessions | Supabase Auth selected; Google/GitHub OAuth and email/password are the intended methods | Define integration, account linking, session lifecycle, server-side role enforcement and security configuration |
-| API/transport | Not selected | Decide server actions, route handlers/API boundaries or other transport based on client/server needs |
+| API/transport | Hybrid server-first model proposed in ADR 0011 | Review direct server use cases, Route Handlers and selective Server Actions; finalize route inventory and DTOs before implementation |
 | Search | Logical search contract only | Evaluate catalogue size, relevance, filters, typo tolerance and cost |
 | Assets and diagrams | Logical asset boundary only | Select storage, image processing, access and delivery |
 | Caching and CDN | Requirements recorded, vendors not selected | Define cache matrix, invalidation and privacy boundaries |
@@ -343,9 +343,9 @@ Before this proposal is marked Approved, review and confirm:
 ## 13. Explicit non-goals
 
 This proposal does not:
-- Create or approve a database schema.
-- Define endpoint paths, HTTP methods or request/response DTOs.
-- Select a frontend/backend framework or authentication provider. Database and ORM directions are proposed in ADRs 0009 and 0010 but are not approved by this architecture document.
+- Create or approve an executable database schema or migrations; the conceptual model is documented separately.
+- Define exact endpoint paths, HTTP methods or request/response DTOs; the proposed transport boundary is recorded in ADR 0011.
+- Change the approved framework, authentication, database or ORM decisions recorded in their ADRs.
 - Specify production infrastructure, cloud vendor or orchestrator.
 - Authorize microservices, message brokers or event-driven infrastructure.
 - Define the final monorepo/package layout.
