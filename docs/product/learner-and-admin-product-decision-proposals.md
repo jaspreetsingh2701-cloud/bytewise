@@ -13,9 +13,9 @@ related_adrs: []
 
 This document records the approved product behavior for anonymous visitors, signed-in learners and administrators.
 
-The product owner explicitly approved the nine decisions recorded below. The decisions establish product behavior and initial scope; they do not select an authentication provider, database, API, frontend implementation or deployment platform. They do not select an authentication provider, database, API, frontend implementation or deployment platform. No application code or scaffolding is authorized.
+The product owner explicitly approved the nine decisions recorded below. The decisions establish product behavior and initial scope; they do not select an authentication provider, database, API, frontend implementation or deployment platform. No application code or scaffolding is authorized.
 
-## 2. Recommended product principles
+## 2. Approved product principles
 
 1. Reading published learning content should remain frictionless and not require an account.
 2. Personal learning state should belong to an authenticated learner and synchronize across their devices.
@@ -90,7 +90,7 @@ A learner's enrollment/progress must not mutate the shared roadmap or plan defin
 
 ## 7. Search scope and behavior
 
-**Recommendation for the initial catalogue:** Search published questions, lessons, topics, categories and curated resources. Include technology and content-type context in results.
+**Approved initial catalogue:** Search published questions, lessons, topics, categories and curated resources. Include technology and content-type context in results.
 
 Initial filters:
 - Technology.
@@ -197,7 +197,7 @@ The product owner approved these decisions:
 8. The MVP includes bookmarks, explicit completion and basic progress/resume, while advanced gamification and personalization are deferred.
 9. Archive/unpublish defaults preserve learner history and references, consistent with the approved content contract.
 
-These approved product behaviors and scope boundaries do not approve architecture, technology selections, engineering/DevOps foundations or application implementation. It would not approve architecture, technology selections, engineering/DevOps foundations or application implementation.
+These approved product behaviors and scope boundaries do not approve architecture, technology selections, engineering/DevOps foundations or application implementation.
 
 ## 13. Related source-of-truth documents
 
