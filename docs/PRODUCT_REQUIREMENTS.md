@@ -314,7 +314,7 @@ Targets and event definitions should be specified before implementation and shou
 
 ## 17. Open product decisions
 
-Approved decisions for anonymous access, learner progress, daily activity, study plans, search, admin roles and MVP prioritization are recorded in [Learner and admin product decisions](product/learner-and-admin-product-decision-proposals.md).
+Approved decisions for anonymous access, learner progress, daily activity, study plans, search, admin roles and MVP prioritization are recorded in [Learner and admin product decisions](product/learner-and-admin-product-decision-proposals.md). Screen-level behavior and testable MVP acceptance criteria are being consolidated in the [MVP UX and functional specification](design/mvp-ux-functional-specification.md).
 
 - Final definitions and relationships for technology, subject, category, topic, lesson and question.
 - Exact Java question-based curriculum and practical curriculum, including their cross-links.
