@@ -9,7 +9,7 @@ related_adrs: [0003, 0004]
 
 # ADR 0008: UI component library strategy
 
-- **Status:** Proposed — pending review
+- **Status:** Accepted — owner approved
 - **Date:** 2026-12-10
 
 ## Context
