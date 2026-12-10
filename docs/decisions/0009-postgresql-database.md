@@ -1,6 +1,6 @@
 ---
 title: ADR 0009 — PostgreSQL database and managed provider
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -9,7 +9,7 @@ related_adrs: [0007]
 
 # ADR 0009: PostgreSQL database and managed provider
 
-- **Status:** Proposed — pending review
+- **Status:** Approved
 - **Date:** 2026-12-10
 
 ## Context
@@ -35,7 +35,7 @@ Supabase Auth is already selected under ADR 0007. The database provider remains 
 4. MySQL as the relational alternative.
 5. A document database as the primary store.
 
-## Proposed decision
+## Decision
 
 Use **PostgreSQL** as Bytewise's primary application database.
 
