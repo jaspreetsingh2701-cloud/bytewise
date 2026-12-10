@@ -28,7 +28,7 @@ No application code, scaffolding or infrastructure is authorized by this documen
 7. Make search, caching, observability, security and operational controls explicit responsibilities.
 8. Keep the first release proportionate and avoid premature distributed-system complexity.
 
-## 3. Proposed high-level architecture
+## 3. Approved high-level architecture
 
 **Approved decision:** Start with a modular application (a modular monolith at the application/service boundary) rather than independently deployed microservices. Keep clear domain modules and repository interfaces so a module can be extracted later only if scale, team ownership or operational needs justify it.
 
@@ -292,7 +292,7 @@ Canonical content is the source of truth. Search indexes, dashboards and progres
 9. Apply secure session/cookie/token, CSRF, CORS, CSP, dependency and supply-chain controls according to the chosen stack.
 10. Define privacy notice, learner data export/deletion, retention and audit access policies before production launch.
 
-A detailed threat model and security control matrix are required before the architecture is approved for implementation.
+A detailed threat model and security control matrix remain required before production readiness. Their completion does not reopen the approved logical architecture.
 
 ## 10. Deployment and runtime topology — intentionally deferred
 
@@ -307,38 +307,40 @@ The logical design should be deployable initially as a small number of cohesive 
 
 Docker is a confirmed engineering requirement. Local development/test container topology, image strategy, secrets, persistent volumes, networking and production deployment are part of the Engineering & DevOps foundation phase.
 
-## 11. Architectural decisions required in subsequent phases
+## 11. Implementation-time validation and deferred decisions
 
-| Decision area | Current position | Required next work |
+The logical architecture and technology direction below are approved. The following work remains before the corresponding capabilities can be implemented or released; it is not a request to re-approve decisions already recorded in ADRs.
+
+| Area | Approved direction | Remaining work |
 |---|---|---|
-| Application framework and rendering | Proposed Next.js/React/TypeScript ADR exists | Evaluate requirements, support, licensing, operational trade-offs and approve/reject ADR |
-| UI styling and primitives | Tailwind approach proposed; design system is conceptual | Evaluate component primitives, accessibility, theming and maintenance |
-| Server-state/cache strategy | TanStack Query proposed for client server-state; not a replacement for server rendering or local state | Define ownership, invalidation and actual client-side use cases |
-| Database and data access | PostgreSQL approved; Supabase PostgreSQL preferred initial provider subject to operational validation (ADR 0009); Drizzle ORM approved (ADR 0010) | Validate region, cost, pooling, backup/recovery and finalize physical schema before implementation |
-| Authentication and sessions | Supabase Auth selected; Google/GitHub OAuth and email/password are the intended methods | Define integration, account linking, session lifecycle, server-side role enforcement and security configuration |
-| API/transport | Hybrid server-first model approved in ADR 0011 | Finalize the first route/use-case inventory and DTOs before implementation |
-| Search | Logical search contract only | Evaluate catalogue size, relevance, filters, typo tolerance and cost |
-| Assets and diagrams | Logical asset boundary only | Select storage, image processing, access and delivery |
-| Caching and CDN | Requirements recorded, vendors not selected | Define cache matrix, invalidation and privacy boundaries |
-| Observability | Requirements recorded | Select telemetry approach, retention and alerting |
-| Deployment topology | Deferred | Design Docker Compose local stack, CI/CD environments, hosting and rollback |
+| Framework and rendering | Next.js App Router, React, TypeScript; server-first rendering | Verify exact compatible versions and supported runtime at implementation |
+| Styling and UI primitives | Tailwind CSS, semantic tokens, shadcn/ui source backed by Base UI | Finalize Bytewise visual tokens; validate representative components against WCAG 2.2 AA |
+| Client server-state | TanStack Query only for demonstrated client-managed server state | Define query keys/invalidation for actual client use cases as they are implemented |
+| Database and data access | PostgreSQL, Supabase PostgreSQL preferred subject to operational validation, Drizzle ORM | Validate region, cost, pooling, backup/restore and recovery; derive reviewed migrations from the approved physical model |
+| Authentication | Supabase Auth; Bytewise owns application roles and authorization | Configure selected providers, account lifecycle, session handling and server-side authorization |
+| API/transport | Server Components call application services; Route Handlers and selective Server Actions are adapters | Finalize first use-case/DTO inventory as M0/M1 implementation planning requires |
+| Search | Application-owned search contract | Choose implementation based on catalogue size, relevance, filters and operational cost |
+| Assets and diagrams | Application-owned asset boundary | Choose storage, image processing, access control and delivery |
+| Caching and CDN | Explicit cache ownership and privacy boundaries | Define cache matrix, invalidation and provider only when deployment needs are known |
+| Observability | Logs, metrics and tracing are required operational capabilities | Select telemetry, retention, alerting and incident response |
+| Deployment | Docker and CI/CD direction approved; hosting intentionally deferred | Select hosting, environments, deployment approvals and rollback after requirements/cost review |
 
-## 12. Architecture approval checklist
+## 12. Approved architecture review
 
-Before this proposal is marked Approved, review and confirm:
+The following logical architecture decisions were reviewed and approved through the architecture gate and their related ADRs:
 
-- [ ] Modular application boundary and explicit domain modules are appropriate for the MVP.
-- [ ] Content catalogue and learner state remain separate domains and data ownership boundaries.
-- [ ] Application use cases and repository ports isolate storage and provider details.
-- [ ] Mock-first and future database-backed adapters preserve the logical content contract.
-- [ ] Public, learner and administrator trust boundaries are complete.
-- [ ] Public reading remains independent of optional learner-state capabilities.
-- [ ] Admin publishing and draft preview controls are adequately protected and audited.
-- [ ] Revision, canonical identity and learner-history rules are represented.
-- [ ] Search, asset, cache and observability boundaries are sufficient.
-- [ ] Security threat model and privacy requirements are ready for detailed design.
-- [ ] Technology decisions are recorded separately as ADRs and not silently implied by this proposal.
-- [ ] Product owner approves this logical architecture before detailed technology selection.
+- [x] Modular monolith with explicit domain modules and dependency boundaries.
+- [x] Separate content catalogue and learner-state ownership.
+- [x] Application use cases and repository ports isolate storage/provider details.
+- [x] Mock-first and database-backed adapters preserve the logical content contract.
+- [x] Public, learner and administrator trust boundaries are defined.
+- [x] Public reading is independent of optional learner-state capabilities.
+- [x] Admin publishing and draft preview are privileged and must be audited.
+- [x] Revision, canonical identity and learner-history rules are represented.
+- [x] Search, asset, cache and observability boundaries are established; implementation choices remain deferred where noted.
+- [x] Detailed technology decisions are recorded in their respective ADRs.
+
+This approval does not mean the threat model, privacy controls, deployment topology, endpoint inventory, schema migrations or infrastructure have been implemented or verified.
 
 ## 13. Explicit non-goals
 
