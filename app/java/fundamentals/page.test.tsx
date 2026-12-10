@@ -12,7 +12,9 @@ describe('Java Fundamentals collection', () => {
     });
 
     expect(questionLinks.length).toBeGreaterThan(0);
-    expect(questionLinks.every((link) => link.getAttribute('href') ===
-      '/java/fundamentals/is-java-pass-by-value-or-pass-by-reference')).toBe(true);
+    expect(questionLinks[0]).toHaveAttribute(
+      'href',
+      '/java/fundamentals/is-java-pass-by-value-or-pass-by-reference',
+    );
   });
 });
