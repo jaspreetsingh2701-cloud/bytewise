@@ -303,7 +303,7 @@ These decisions require subsequent design and technology evaluation.
 
 These decisions form the approved logical content contract. Database mapping is governed by the approved physical data model, and transport behavior by ADR 0011.
 
-## 13. Review and approval
+## 13. Approval status and boundary
 
 This model is Approved and uses the same terminology as the information architecture, content standards and logical content contract. Typed contracts and representative mock records may be implemented only within the separately authorized implementation milestones.
 
