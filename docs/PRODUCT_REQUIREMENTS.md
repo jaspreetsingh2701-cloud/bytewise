@@ -116,3 +116,88 @@ Paynex is a separate application and repository. It serves as the practical proj
 - Should progress be tracked at lesson, exercise, module, and path levels?
 - What search capability is sufficient for the first release?
 - What hosting and identity options meet the cost, privacy, and licensing goals?
+
+## 11. Reference product: InterviewLane
+
+Bytewise uses [InterviewLane](https://interviewlane.com/) and its public repository
+(https://github.com/The-Atul-Sharma/InterviewLane) as product and experience references.
+The intent is to learn from its information architecture and learning/practice flows,
+not to copy its source code, visual design, brand, or frontend-interview-specific content.
+
+### Reference capabilities to adapt
+
+- **Categories / topic surfaces:** browse focused learning domains and topic collections.
+- **Roadmaps:** staged progression with prerequisites, topic ordering, estimated effort,
+  learning outcomes, and completion visibility.
+- **Study plans:** selectable time horizons (for example, 7/30/60/90 days), daily
+  allocations, revision, and checkpoints. Bytewise plan durations should be based on
+  the actual curriculum and learner workload, not copied mechanically.
+- **Daily learning challenge:** a curated daily lesson, exercise, or question with a
+  clear completion action.
+- **Question / concept detail:** a strong, readable content page with structured
+  explanations, examples, code, trade-offs, common mistakes, and follow-ups.
+- **Dashboard:** progress summary, activity history/heatmap, streaks where useful,
+  recent activity, and bookmarks.
+- **Bookmarks:** save content for revision.
+- **Search:** find concepts, lessons, exercises, and interview questions.
+- **Resources:** curated external references and supplementary study tracks.
+- **Random practice / review round:** optional mixed-topic revision session.
+- **Content administration:** an author/review/publish workflow for maintaining
+  high-quality learning material.
+
+### Bytewise-specific adaptations
+
+Bytewise is a broader learning platform rather than a frontend-interview-only question bank.
+Its primary unit is a **lesson/topic within a learning path**. Interview questions are a
+supporting content type connected to lessons and skills, not the only content unit.
+
+The learning journey should support:
+- Foundational explanations before framework or tool usage.
+- Theory, diagrams, practical code examples, exercises, and assignments.
+- A progression from beginner to advanced/production-level material.
+- Alternative technology comparisons and architecture trade-offs.
+- Practical assignments that can be implemented in the learner's own environment.
+- Explicit links between selected lessons/assignments and the Paynex capstone.
+- Review and spaced-revision experiences, not only first-time completion.
+
+### Content model implications
+
+The information architecture should distinguish at least:
+- Learning path
+- Stage / module
+- Topic
+- Lesson
+- Concept / article
+- Code example
+- Diagram / media reference
+- Exercise / assignment
+- Quiz / assessment
+- Interview question and answer
+- Study plan and plan day
+- Resource
+- Learner progress event
+- Bookmark
+
+The eventual content schema and storage strategy must be designed to support relationships
+between these objects without making content authoring unnecessarily difficult.
+
+### UX and product principles learned from the reference
+
+- Make the next useful learning action obvious.
+- Show progress at multiple useful levels, without overwhelming the learner.
+- Make topic pages deep and structured, while allowing quick scanning through headings
+  and a table of contents.
+- Provide estimates and prerequisites so learners can plan realistically.
+- Ensure roadmaps, plans, categories, search, and questions/lessons connect to one another.
+- Treat search and navigation as first-class parts of the learning experience.
+- Keep core learning content readable and discoverable without requiring sign-in; reserve
+  account requirements for syncing personal progress, bookmarks, and plans where justified.
+
+### Scope caution
+
+The initial MVP should adopt the core surfaces selectively. Prioritize learning paths,
+topic/lesson pages, exercises, progress, bookmarks, and search. Daily challenges,
+personalized plans, random rounds, resource catalogues, and rich authoring tools can be
+phased according to implementation cost and learner value. The embedded code editor and
+arbitrary code execution remain excluded from the initial MVP.
+
