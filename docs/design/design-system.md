@@ -25,7 +25,7 @@ Principles:
 - **Semantic tokens:** components consume purpose-based tokens, not arbitrary palette values.
 - **Technology-neutral content:** the visual system must support prose, code, diagrams, tables, exercises and assessment feedback.
 
-This is a proposed design specification. It does not authorize UI implementation.
+The design-system structure and governing principles are established. Specific visual values and selected presentation details remain Proposed until reviewed and approved. This document does not authorize UI implementation.
 
 ## 2. Token architecture
 
@@ -171,7 +171,7 @@ Do not create a component solely to wrap another component without adding a mean
 
 ## 6. Accessibility and interaction
 
-Target WCAG 2.2 AA as the proposed baseline, subject to a formal accessibility ADR or compliance review.
+**Approved requirement:** The complete Bytewise portal targets WCAG 2.2 Level AA conformance, as approved in the product and engineering baseline. This applies to public, authentication, learner and administrator experiences. Applicable Level A and AA failures block release; automated scans supplement documented manual keyboard and assistive-technology evaluation. Level AAA criteria should be adopted where applicable and feasible, without claiming full AAA conformance. See the engineering standards and testing strategy for the authoritative conformance and verification policy.
 
 Requirements:
 
@@ -211,19 +211,19 @@ Code blocks should support horizontal overflow without breaking the page, preser
 - Do not add a one-off token for a single screen without documenting why a shared semantic token is insufficient.
 - Update this document in the same PR when an approved visual rule changes.
 
-## 9. Open decisions
+## 9. Open visual-system decisions
 
 - Final brand palette and exact token values.
 - Final font selection and font-hosting strategy.
 - Exact responsive breakpoints and content widths.
-- Component primitive strategy is proposed in ADR 0008; use the evaluation document until that ADR is approved.
+- Component primitive strategy is approved in ADR 0008: selected shadcn/ui component source backed by Base UI primitives, adapted to Bytewise-owned tokens and domain components.
 - Syntax-highlighting and diagram-rendering approach.
 - Formal accessibility target and audit process.
 - Whether design tokens will be maintained as CSS variables only or generated from a structured token source.
 
 ## 10. Component implementation direction
 
-The proposed component strategy is recorded in [ADR 0008 — UI component library strategy](../decisions/0008-component-library.md) and the [component library evaluation](../technology/component-library-evaluation.md). Until ADR 0008 is approved, no component library is selected. The design system remains authoritative for Bytewise tokens and visual behavior regardless of the eventual primitive choice.
+The approved component strategy is recorded in [ADR 0008 — UI component library strategy](../decisions/0008-component-library.md). The [component library evaluation](../technology/component-library-evaluation.md) is retained as historical options analysis; ADR 0008 is authoritative. The design system remains authoritative for Bytewise tokens and visual behavior. Selecting a component primitive does not establish that a composed page is accessible; every implementation must meet the portal-wide WCAG 2.2 Level AA requirement.
 
 ## 11. Related documents
 

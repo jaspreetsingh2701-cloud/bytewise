@@ -1,6 +1,6 @@
 ---
 title: Bytewise implementation readiness audit
-status: Proposed
+status: Approved
 version: 0.3
 last_updated: 2026-12-10
 source_of_truth: true
@@ -13,7 +13,7 @@ related_adrs: [0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
 
 This audit consolidates what Bytewise has approved, what remains open, and what must be completed before implementation.
 
-**Lifecycle: Proposed.** This audit does not authorize application code, scaffolding, package installation, database provisioning, migrations, containers, CI workflows, secrets or deployments.
+**Lifecycle: Approved planning document.** Gates A–D have been approved as documentation/planning gates. This audit does not itself authorize application code, scaffolding, package installation, database provisioning, migrations, containers, CI workflows, secrets or deployments.
 
 ## 2. Gate status
 
@@ -22,7 +22,7 @@ This audit consolidates what Bytewise has approved, what remains open, and what 
 | A — Product and content | Java-first product, MVP UX, learner/admin behavior, content rules and editorial baseline | Approved |
 | B — Architecture and data | Modular monolith, component strategy, API boundary, physical data model and application architecture | Approved |
 | C — Engineering and delivery | Coding standards, test strategy, runtime/toolchain, Docker, CI/CD, security and release policy | Approved |
-| D — Implementation readiness | Traceability, initial vertical slice, detailed implementation backlog and explicit owner authorization | In progress |
+| D — Implementation readiness | Traceability, initial vertical slice, detailed implementation backlog and explicit owner authorization | Plan approved; implementation authorization pending |
 
 Approval means the direction is accepted; it does not mean any feature, tool, infrastructure or workflow has been implemented or verified.
 
@@ -184,11 +184,11 @@ These are boundary responsibilities, not a demand to create every folder or abst
 - [x] Gate A — Product and content approved.
 - [x] Gate B — Architecture and data approved.
 - [x] Gate C — Engineering and delivery approved.
-- [ ] First-slice traceability and acceptance criteria reviewed.
-- [ ] Initial implementation milestone and dependency sequence approved.
-- [ ] Initial schema/migration scope approved.
-- [ ] WCAG 2.2 Level AA accessibility test matrix and release evidence process included in implementation and CI planning.
-- [ ] Hosting and environment assumptions recorded or explicitly deferred.
+- [x] First-slice traceability and acceptance criteria reviewed in the approved Gate D plan.
+- [x] Initial implementation milestone and dependency sequence approved in the approved Gate D plan.
+- [x] Initial schema/migration scope approved as planning scope; executable schema and migrations remain implementation work.
+- [x] WCAG 2.2 Level AA accessibility test matrix and release evidence process included in implementation and CI planning (PR #34).
+- [x] Hosting and environment assumptions recorded as deferred.
 - [ ] Owner explicitly authorizes implementation.
 
-**Current decision: Gates A–C are closed. Gate D remains open. No application implementation is authorized yet.**
+**Current decision: Gates A–D planning is approved. M0 implementation authorization is still pending. No application implementation is authorized yet.**

@@ -20,15 +20,15 @@
 | [Product and content closure recommendations](product/product-and-content-closure-recommendations.md) | Approved Gate A decisions for launch scope, UX, metadata, Java content rollout and editorial quality | Approved |
 | [Learner and admin product decisions](product/learner-and-admin-product-decision-proposals.md) | Approved anonymous access, learner progress, activity, plans, search, admin roles and MVP boundaries | Approved |
 | [Content standards](CONTENT_STANDARDS.md) | Approved lesson, exercise, question, interview content and editorial quality expectations | Approved |
-| [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) | Navigation, screen inventory, role access and key learner/admin journeys | Proposed |
-| [Content data contract](design/content-data-contract.md) | Logical content entities, rich blocks, relationships, learner-state boundaries, validation and mock-first migration strategy | Proposed |
+| [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) | Approved navigation, screen inventory, role access and key learner/admin journeys | Approved |
+| [Content data contract](design/content-data-contract.md) | Approved logical content entities, rich blocks, relationships, learner-state boundaries, validation and mock-first migration strategy | Approved |
 | [Content contract decisions](design/content-contract-decision-proposals.md) | Approved authoring format, templates, curriculum hierarchy, difficulty, estimates, relationships, revision and deletion rules | Approved |
 | [Content taxonomy and relationships](design/content-taxonomy-and-relationships.md) | Approved taxonomy, entity definitions and logical relationship cardinalities | Approved |
-| [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Low-fidelity layouts and interaction requirements for core learner/admin screens | Proposed |
+| [Learner and admin wireframes](design/learner-and-admin-wireframes.md) | Approved low-fidelity layouts and interaction requirements; final visual styling is governed by the design system | Approved |
 | [MVP UX and functional specification](design/mvp-ux-functional-specification.md) | Approved screen-level behavior, acceptance criteria and cross-screen rules for the Java-first MVP | Approved |
 | [Architecture closure recommendations](architecture/architecture-closure-recommendations.md) | Approved Gate B decisions for modular boundaries, UI primitives, API transport and physical data model | Approved |
 | [Application architecture proposal](architecture/application-architecture-proposal.md) | Approved logical modules, responsibilities, trust boundaries, request flows and data ownership | Approved |
-| [Design system](design/design-system.md) | Design-token architecture, typography, themes, layout, component and accessibility rules | Proposed |
+| [Design system](design/design-system.md) | Authoritative visual-system specification; approved accessibility/component constraints with visual tokens and presentation choices still open | Proposed |
 | [Java flagship curriculum](curriculum/java-flagship-curriculum.md) | Proposed beginner-to-production Java roadmap, question map, practical path and Paynex milestones | Proposed |
 | [Java content exemplars](curriculum/java-content-exemplars.md) | Representative deep-dive question, practical lesson, exercise and editorial review checklist | Proposed |
 | [ADR 0001 — Product boundaries](decisions/0001-product-boundaries.md) | Separation of Bytewise and Paynex responsibilities | Accepted |
@@ -39,7 +39,7 @@
 | [ADR 0006 — Modular application boundary](decisions/0006-modular-application-boundary.md) | Approved modular monolith and dependency boundaries | Approved |
 | [ADR 0007 — Supabase Auth](decisions/0007-supabase-auth.md) | Supabase Auth selected for social and email/password authentication; Bytewise retains authorization ownership | Approved |
 | [ADR 0008 — UI component library strategy](decisions/0008-component-library.md) | Approved shadcn/ui component source backed by Base UI primitives | Approved |
-| [Component library evaluation](technology/component-library-evaluation.md) | Options, trade-offs, recommended ownership model and future validation criteria | Proposed |
+| [Component library evaluation](technology/component-library-evaluation.md) | Historical options analysis; component-library decision is now governed by approved ADR 0008 | Superseded |
 | [Database and ORM evaluation](technology/database-and-orm-evaluation.md) | PostgreSQL/provider and TypeScript data-access options, migration controls and recommendations | Proposed |
 | [Physical data model](data/physical-data-model-proposal.md) | Approved relational mapping for content, revisions, taxonomy, curriculum, learner state and audit; executable schema remains an implementation task | Approved |
 | [API and transport evaluation](technology/api-boundary-evaluation.md) | Server Components, Route Handlers, Server Actions, DTOs, security and cache boundaries | Proposed |
@@ -47,12 +47,12 @@
 | [Engineering standards and best practices](engineering/engineering-standards-and-best-practices.md) | Approved engineering principles, TypeScript/React/Next.js boundaries, security, accessibility, performance, review and AI-assisted development expectations | Approved |
 | [Testing strategy and quality assurance](quality/testing-strategy.md) | Approved test layers, tools, Bytewise invariants, accessibility/security testing and CI quality gates | Approved |
 | [DevOps and engineering toolchain](delivery/devops-and-engineering-toolchain-proposal.md) | Approved Node/package policy, lint/format/hooks, Docker/Compose, GitHub Actions, security scanning, environments, versioning and release workflow | Approved |
-| [Engineering and delivery closure recommendations](delivery/engineering-delivery-closure-recommendations.md) | Approved Gate C decisions for coding standards, testing, Docker, CI/CD, security, governance and releases | Approved |\n| [Implementation readiness audit](delivery/implementation-readiness-audit.md) | Current gate status, remaining implementation-readiness work and explicit authorization checklist | Proposed |
+| [Engineering and delivery closure recommendations](delivery/engineering-delivery-closure-recommendations.md) | Approved Gate C decisions for coding standards, testing, Docker, CI/CD, security, governance and releases | Approved |\n| [Implementation readiness audit](delivery/implementation-readiness-audit.md) | Approved Gate D plan, current readiness status and explicit implementation authorization checklist | Approved |
 | [ADR 0011 — API and transport boundary](decisions/0011-api-transport.md) | Approved hybrid server-first transport using server application services, Route Handlers and selective Server Actions | Approved |
 
 ## Planned documentation map
 
-Documents will be added as the relevant decisions are explored and approved. We will not create empty placeholder files merely to fill a directory tree.
+Documents are added only when a real decision, implementation need or operational process requires them. Existing source-of-truth documents take precedence; avoid duplicate or empty placeholders.
 
 | Area | Planned authoritative documents |
 |---|---|
