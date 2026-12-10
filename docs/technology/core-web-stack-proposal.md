@@ -1,6 +1,6 @@
 ---
 title: Bytewise core web technology stack proposal
-status: Proposed
+status: Approved
 version: 0.1
 last_updated: 2026-12-10
 source_of_truth: true
@@ -11,18 +11,18 @@ related_adrs: [0003, 0004, 0005, 0007]
 
 ## 1. Purpose
 
-This document consolidates the proposed core web stack for the Bytewise MVP. It makes the relationships between framework rendering, styling, client-side server state and authentication explicit, while keeping unresolved decisions visible.
+This document records the approved core web stack for the Bytewise MVP and makes the relationships between framework rendering, styling, client-side server state and authentication explicit, while keeping unresolved decisions visible.
 
-This is a proposal for review, not approval to implement. Individual technology decisions remain governed by their ADRs.
+The core technology choices below are approved through ADRs 0003–0005. This approval settles the technology direction, not permission to begin application implementation; remaining architecture and engineering gates still apply.
 
-## 2. Proposed core stack
+## 2. Approved core stack
 
 | Concern | Proposed direction | Decision status | Notes |
 |---|---|---|---|
-| Web application | Next.js with React and TypeScript | Proposed — ADR 0003 | App Router and server-first rendering are the working direction; validate supported versions and runtime before implementation. |
-| Styling | Tailwind CSS with semantic design tokens | Proposed — ADR 0004 | Tailwind is the styling mechanism; the design system remains the source of truth for visual rules. |
-| Server-rendered public content | Next.js Server Components and framework data access | Proposed | Prefer server rendering/static generation for published questions, lessons and public catalogue pages where freshness rules allow. |
-| Interactive client server state | TanStack Query | Proposed — ADR 0005 | Use for learner/admin interactions, mutations, client search and pagination where client cache behavior is valuable. |
+| Web application | Next.js with React and TypeScript | Approved — ADR 0003 | App Router and server-first rendering are the working direction; validate supported versions and runtime before implementation. |
+| Styling | Tailwind CSS with semantic design tokens | Approved — ADR 0004 | Tailwind is the styling mechanism; the design system remains the source of truth for visual rules. |
+| Server-rendered public content | Next.js Server Components and framework data access | Approved direction | Prefer server rendering/static generation for published questions, lessons and public catalogue pages where freshness rules allow. |
+| Interactive client server state | TanStack Query | Approved — ADR 0005 | Use for learner/admin interactions, mutations, client search and pagination where client cache behavior is valuable. |
 | Authentication | Supabase Auth | Selected — ADR 0007 | Google/GitHub OAuth and email/password support; Bytewise owns application roles and server-side authorization. |
 | Local UI state | React state and Context where appropriate | Working principle | Keep ephemeral state local; introduce a dedicated state library only when a concrete cross-component use case justifies it. |
 | Component primitives | Not selected | Open | Evaluate accessible primitives and composition/maintenance trade-offs before choosing Radix-based components, shadcn/ui or custom components. |
@@ -117,15 +117,15 @@ The following must be addressed in subsequent technology/data/API/security work:
 
 These are not implied by the proposed core stack.
 
-## 9. Approval checklist
+## 9. Approval record
 
-- [ ] Approve or reject Next.js with React and TypeScript (ADR 0003).
-- [ ] Approve or reject Tailwind CSS with semantic design tokens (ADR 0004).
-- [ ] Approve or reject TanStack Query for selected client-managed server state (ADR 0005).
-- [ ] Confirm server-first public content rendering and intentional client boundaries.
-- [ ] Confirm React state/Context as the default for local UI state, without adding a global state library prematurely.
-- [ ] Confirm Supabase Auth remains the selected authentication provider (ADR 0007).
-- [ ] Keep the component primitive library, application database, API boundary and deployment model open until their focused evaluations are complete.
+- [x] Approved: Next.js with React and TypeScript (ADR 0003).
+- [x] Approved: Tailwind CSS with semantic design tokens (ADR 0004).
+- [x] Approved: TanStack Query for selected client-managed server state (ADR 0005).
+- [x] Confirmed: server-first public content rendering and intentional client boundaries.
+- [x] Confirmed: React state/Context is the default for local UI state; no global state library is added prematurely.
+- [x] Supabase Auth remains the selected authentication provider (ADR 0007).
+- [x] The component primitive library, application database, API boundary and deployment model remain open pending focused evaluations.
 
 ## 10. Scope boundary
 
