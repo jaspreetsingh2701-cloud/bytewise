@@ -10,6 +10,10 @@ describe('QuestionContent', () => {
     expect(screen.getByRole('heading', { name: 'Short answer' })).toBeInTheDocument();
     expect(screen.getByText(/class PrimitiveParameter/)).toBeInTheDocument();
     expect(screen.getByText('Delhi')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Java Language Specification/ })).toHaveAttribute(
+      'href',
+      'https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.12',
+    );
   });
 
   it('renders only the sections supplied by the content contract', () => {
