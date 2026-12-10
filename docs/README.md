@@ -36,6 +36,7 @@
 | [ADR 0005 — TanStack Query for server state](decisions/0005-tanstack-query-server-state.md) | Proposed client-side server-state and cache strategy | Proposed |
 | [ADR 0006 — Modular application boundary](decisions/0006-modular-application-boundary.md) | Proposed modular application boundary instead of premature microservices | Proposed |
 | [ADR 0007 — Supabase Auth](decisions/0007-supabase-auth.md) | Supabase Auth selected for social and email/password authentication; Bytewise retains authorization ownership | Approved |
+| [Core web technology stack proposal](technology/core-web-stack-proposal.md) | Consolidated proposal for the web framework, styling, rendering, client server state and authentication boundaries | Proposed |
 
 ## Planned documentation map
 
