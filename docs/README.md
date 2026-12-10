@@ -17,6 +17,7 @@
 | Document | Purpose | Lifecycle |
 |---|---|---|
 | [Product requirements](PRODUCT_REQUIREMENTS.md) | Product vision, target learners, scope, MVP and reference-product analysis | Proposed |
+| [Learner and admin product decision proposals](product/learner-and-admin-product-decision-proposals.md) | Proposed anonymous access, learner progress, activity, plans, search, admin roles and MVP boundaries | Proposed |
 | [Content standards](CONTENT_STANDARDS.md) | Lesson structure, exercises, interview content and quality expectations | Proposed |
 | [Information architecture and user journeys](design/information-architecture-and-user-journeys.md) | Navigation, screen inventory, role access and key learner/admin journeys | Proposed |
 | [Content data contract](design/content-data-contract.md) | Logical content entities, rich blocks, relationships, learner-state boundaries, validation and mock-first migration strategy | Proposed |
