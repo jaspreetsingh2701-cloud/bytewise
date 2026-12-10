@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { QuestionContent } from '../../../../components/question-content';
 import { QuestionNavigation } from '../../../../components/question-navigation';
+import { QuestionTitle } from '../../../../components/question-title';
 import {
   getJavaCollection,
   getPublishedJavaQuestion,
@@ -75,13 +76,7 @@ export default async function JavaQuestionPage({ params }: QuestionPageProps) {
                 {question.readingMinutes} min read
               </span>
             </div>
-            <h1
-              id="question-title"
-              tabIndex={-1}
-              className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl"
-            >
-              {question.title}
-            </h1>
+            <QuestionTitle title={question.title} />
             <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">
               {question.summary}
             </p>
