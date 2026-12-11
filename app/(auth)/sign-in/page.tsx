@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AuthSubmitButton } from '../../../components/auth-submit-button';
 import { signIn } from '../../auth/actions';
 
 type SignInPageProps = {
@@ -68,12 +69,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
             className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-950 outline-none focus-visible:border-sky-600 focus-visible:ring-2 focus-visible:ring-sky-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
-        <button
-          type="submit"
-          className="mt-1 min-h-11 rounded-lg bg-slate-950 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 dark:bg-white dark:text-slate-950"
-        >
-          Sign in
-        </button>
+        <AuthSubmitButton label="Sign in" pendingLabel="Signing in…" />
       </form>
 
       <p className="mt-6 text-sm text-slate-600 dark:text-slate-300">
