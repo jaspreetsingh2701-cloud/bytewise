@@ -83,7 +83,7 @@ export default function JavaPage() {
                 className="rounded-xl border border-slate-200 p-4 dark:border-slate-800"
               >
                 <Link
-                  href={\`/categories/stage-\${stage.number}\`}
+                  href={`/categories/stage-${stage.number}`}
                   className="group block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
                 >
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
