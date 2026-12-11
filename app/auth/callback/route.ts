@@ -25,26 +25,18 @@ export async function GET(request: NextRequest) {
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     authenticationError = error;
-  } else if (
-    tokenHash &&
-    otpType &&
-    allowedOtpTypes.includes(otpType as EmailOtpType)
-  ) {
+  } else if (tokenHash && otpType && allowedOtpTypes.includes(otpType as EmailOtpType)) {
     const { error } = await supabase.auth.verifyOtp({
       token_hash: tokenHash,
       type: otpType as EmailOtpType,
     });
     authenticationError = error;
   } else {
-    authenticationError = new Error(
-      'Missing or invalid confirmation parameters.',
-    );
+    authenticationError = new Error('Missing or invalid confirmation parameters.');
   }
 
   if (authenticationError) {
-    return NextResponse.redirect(
-      new URL('/sign-in?error=confirmation-failed', request.url),
-    );
+    return NextResponse.redirect(new URL('/sign-in?error=confirmation-failed', request.url));
   }
 
   return NextResponse.redirect(new URL(returnTo, request.url));
