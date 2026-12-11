@@ -1,4 +1,4 @@
-const DEFAULT_RETURN_TO = '/dashboard';
+const DEFAULT_RETURN_TO = '/java';
 
 export function getSafeReturnTo(value: FormDataEntryValue | string | null): string {
   if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) {
