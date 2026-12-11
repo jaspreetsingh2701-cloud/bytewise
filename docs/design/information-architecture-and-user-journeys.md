@@ -291,3 +291,26 @@ These decisions can be resolved during design and content-model review without b
 ## 10. Approval status and boundary
 
 This information architecture is Approved and is the source of truth for navigation, screen inventory and user journeys. Low-fidelity layouts are maintained in the wireframes; detailed visual styling is governed by the design system. Approval does not itself authorize product-feature implementation.
+
+
+## 11. Public discovery implementation alignment (December 2026)
+
+The public discovery experience is being delivered incrementally against the approved information architecture. The current public global navigation is:
+
+- Home
+- Technologies
+- Categories
+- Roadmaps
+- Plans
+- Resources
+- Search (available through the global search control and footer)
+
+The Java curriculum is the first fully populated technology. Categories currently map to its 16 published curriculum stages; this is an intentional presentation over the existing content catalogue, not a claim that the underlying taxonomy is already technology-neutral or many-to-many.
+
+Roadmaps communicate competency progression and link each Java stage to its questions. Study plans are transparent, generated schedules that distribute the current published Java question bank across 7, 30, 60 or 90 days. They do not persist learner completion, promise reminders, or create personal progress records. Those capabilities remain dependent on the separately scoped learner milestone.
+
+Resources currently prioritize official Java, Spring, build-tool, testing and database documentation. This curated list is maintained as code until a content-authoring workflow is approved.
+
+Practical learning remains a distinct product surface in the approved architecture, but its full curriculum and exercise experience is deferred to M5. It must not be presented as a fully available feature in the current public navigation. Learner dashboard, bookmarks, saved progress and admin authoring remain governed by their respective parked milestones.
+
+The public question workspace retains ordered stage navigation, and now adds in-page section links plus previous/next navigation across the full published Java catalogue. Public search must always query the complete published catalogue, not a single featured question.
