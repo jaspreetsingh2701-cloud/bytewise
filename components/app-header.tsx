@@ -51,17 +51,17 @@ async function AccountNavigation() {
 
   if (isSignedIn) {
     return (
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
         <Link
           href="/dashboard"
-          className="rounded text-sm font-medium text-slate-600 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 dark:text-slate-300 dark:hover:text-sky-400"
+          className="rounded text-xs font-medium text-slate-600 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 sm:text-sm dark:text-slate-300 dark:hover:text-sky-400"
         >
           Dashboard
         </Link>
         <form action={signOut}>
           <button
             type="submit"
-            className="min-h-10 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="min-h-9 rounded-lg border border-slate-300 px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:min-h-10 sm:px-3 sm:text-sm dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             Sign out
           </button>
@@ -71,16 +71,16 @@ async function AccountNavigation() {
   }
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2 sm:gap-3">
       <Link
         href="/sign-in"
-        className="rounded text-sm font-medium text-slate-600 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 dark:text-slate-300 dark:hover:text-sky-400"
+        className="rounded text-xs font-medium text-slate-600 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 sm:text-sm dark:text-slate-300 dark:hover:text-sky-400"
       >
         Sign in
       </Link>
       <Link
         href="/sign-up"
-        className="min-h-10 rounded-lg bg-slate-950 px-3 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:bg-white dark:text-slate-950"
+        className="min-h-9 rounded-lg bg-slate-950 px-2 py-2 text-xs font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:min-h-10 sm:px-3 sm:text-sm dark:bg-white dark:text-slate-950"
       >
         Create account
       </Link>
@@ -91,7 +91,7 @@ async function AccountNavigation() {
 export async function AppHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6">
         <Link
           href="/"
           aria-label="Bytewise home"
@@ -118,13 +118,12 @@ export async function AppHeader() {
         <div className="hidden min-w-0 flex-1 items-center justify-end gap-3 lg:flex">
           <SearchForm />
           <ThemeToggle />
-          <AccountNavigation />
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <details className="group relative">
-            <summary className="grid min-h-10 min-w-10 cursor-pointer list-none place-items-center rounded-lg border border-slate-200 text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-700 dark:text-slate-100">
+            <summary className="grid min-h-9 min-w-9 cursor-pointer list-none place-items-center rounded-lg border border-slate-200 text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:min-h-10 sm:min-w-10 dark:border-slate-700 dark:text-slate-100">
               <span className="sr-only">Open navigation menu</span>
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M4 6h16M4 12h16M4 18h16" />
@@ -143,11 +142,12 @@ export async function AppHeader() {
                 ))}
               </nav>
               <SearchForm compact />
-              <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-700">
-                <AccountNavigation />
-              </div>
             </div>
           </details>
+        </div>
+
+        <div className="shrink-0">
+          <AccountNavigation />
         </div>
       </div>
     </header>
