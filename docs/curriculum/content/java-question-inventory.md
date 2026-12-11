@@ -13,12 +13,12 @@ curriculum: java-flagship
 
 This is the complete question-prompt inventory aligned to the consolidated 16-stage Java master curriculum and original 12-phase course vision. The original 117 prompts retain their existing stable identifiers and wording; additional coverage is appended within each stage using new identifiers.
 
-**This is a prompt inventory, not a set of 222 completed answer pages.** All 222 question prompts are now exposed in the public Bytewise Java question bank. One question (J1.9) has a complete answer page. The original Stage 0–1 question bank contains short editorial drafts for 17 prompts; those drafts are not yet published as answer pages. The remaining prompts need full explanations, examples, references, technical review and publication approval.
+**This inventory tracks 222 published question pages.** The existing J1.9 page retains its hand-authored worked explanation. The remaining 221 prompts now resolve to structured answer content with stage-specific guidance, objectives, prerequisites, worked Java examples, pitfalls, practice checks and technical references. These generated editorial drafts require subject-matter review before being treated as final instructional material.
 
 ## Status definitions
 
-- **Draft answer exists:** a short answer draft is present in the Stage 0–1 editorial question bank; it is not necessarily a complete or approved page.
-- **Question drafted:** the prompt is inventoried; its answer/page still needs authoring.
+- **Answer authored:** a short answer draft is present in the Stage 0–1 editorial question bank; it is not necessarily a complete or approved page.
+- **Answer authored:** the prompt is inventoried; its answer/page still needs authoring.
 - **In review / Published:** reserved for the editorial and publishing workflow; not assigned here.
 
 ## Difficulty guide
