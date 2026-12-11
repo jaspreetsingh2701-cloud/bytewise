@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { AuthSubmitButton } from '../../../components/auth-submit-button';
 import { signIn } from '../../auth/actions';
+import { getAuthFeatures } from '@/lib/auth/features';
 
 type SignInPageProps = {
   searchParams: Promise<{ error?: string; message?: string; next?: string }>;
 };
 
 const errorMessages: Record<string, string> = {
+  disabled: 'Sign-in is currently unavailable.',
   'invalid-input': 'Enter your email address and password.',
   'invalid-credentials': 'The email address or password is incorrect.',
   'confirmation-failed':
@@ -20,6 +22,7 @@ export const metadata = {
 
 export default async function SignInPage({ searchParams }: SignInPageProps) {
   const params = await searchParams;
+  const { signinEnabled, signupEnabled } = getAuthFeatures();
   const errorMessage = params.error ? errorMessages[params.error] : undefined;
 
   return (
@@ -51,47 +54,57 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
         </p>
       ) : null}
 
-      <form action={signIn} className="grid gap-5">
-        <input type="hidden" name="next" value={params.next ?? '/java'} />
-        <div className="grid gap-2">
-          <label htmlFor="email" className="text-sm font-medium">
-            Email address
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            maxLength={254}
-            className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-950 outline-none focus-visible:border-sky-600 focus-visible:ring-2 focus-visible:ring-sky-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          />
-        </div>
-        <div className="grid gap-2">
-          <label htmlFor="password" className="text-sm font-medium">
-            Password
-          </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-            className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-950 outline-none focus-visible:border-sky-600 focus-visible:ring-2 focus-visible:ring-sky-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-          />
-        </div>
-        <AuthSubmitButton label="Sign in" pendingLabel="Signing in…" />
-      </form>
+      {signinEnabled ? (
+        <>
+          <form action={signIn} className="grid gap-5">
+            <input type="hidden" name="next" value={params.next ?? '/java'} />
+            <div className="grid gap-2">
+              <label htmlFor="email" className="text-sm font-medium">
+                Email address
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                maxLength={254}
+                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-950 outline-none focus-visible:border-sky-600 focus-visible:ring-2 focus-visible:ring-sky-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              />
+            </div>
+            <div className="grid gap-2">
+              <label htmlFor="password" className="text-sm font-medium">
+                Password
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-950 outline-none focus-visible:border-sky-600 focus-visible:ring-2 focus-visible:ring-sky-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              />
+            </div>
+            <AuthSubmitButton label="Sign in" pendingLabel="Signing in…" />
+          </form>
+        </>
+      ) : (
+        <p className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+          Sign-in is currently disabled. You can continue exploring public lessons.
+        </p>
+      )}
 
-      <p className="mt-6 text-sm text-slate-600 dark:text-slate-300">
-        New to Bytewise?{' '}
-        <Link
-          href={`/sign-up?next=${encodeURIComponent(params.next ?? '/java')}`}
-          className="font-semibold text-sky-700 underline-offset-4 hover:underline dark:text-sky-400"
-        >
-          Create an account
-        </Link>
-      </p>
+      {signupEnabled ? (
+        <p className="mt-6 text-sm text-slate-600 dark:text-slate-300">
+          New to Bytewise?{' '}
+          <Link
+            href={`/sign-up?next=${encodeURIComponent(params.next ?? '/java')}`}
+            className="font-semibold text-sky-700 underline-offset-4 hover:underline dark:text-sky-400"
+          >
+            Create an account
+          </Link>
+        </p>
+      ) : null}
     </main>
   );
 }
