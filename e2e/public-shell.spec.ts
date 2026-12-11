@@ -16,7 +16,7 @@ test('public shell supports global search and restores the persisted theme', asy
     .fill('pass-by-value');
   await page.getByRole('button', { name: 'Submit search' }).click();
 
-  await expect(page).toHaveURL(/\\/search\\?q=pass-by-value/);
+  await expect(page).toHaveURL(/\/search\?q=pass-by-value/);
   await expect(page.getByRole('heading', { name: 'Search learning content' })).toBeVisible();
   await expect(
     page.getByRole('link', { name: /Is Java pass-by-value or pass-by-reference/ }),
