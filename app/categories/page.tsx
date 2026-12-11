@@ -52,7 +52,7 @@ export default function CategoriesPage() {
               ))}
             </ul>
             <Link
-              href={\`/categories/\${category.slug}\`}
+              href={`/categories/${category.slug}`}
               className="mt-5 inline-flex items-center text-sm font-semibold text-sky-700 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300"
             >
               Explore category <span aria-hidden="true" className="ml-1">→</span>
