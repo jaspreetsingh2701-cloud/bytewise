@@ -1,5 +1,8 @@
 import Link from 'next/link';
-import { javaQuestionStages, JAVA_QUESTION_PROMPT_COUNT } from '../../src/modules/content/java-question-prompts';
+import {
+  javaQuestionStages,
+  JAVA_QUESTION_PROMPT_COUNT,
+} from '../../src/modules/content/java-question-prompts';
 
 export const metadata = {
   title: 'Learn Java | Bytewise',
@@ -10,8 +13,12 @@ export default function JavaPage() {
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-6 py-12 sm:py-16">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">Java</span>
       </nav>
       <div className="mt-10 max-w-3xl">
@@ -45,7 +52,9 @@ export default function JavaPage() {
         <ol className="mt-6 grid gap-3 sm:grid-cols-2">
           {javaQuestionStages.map((stage) => (
             <li key={stage.number} className="rounded-xl bg-slate-50 p-4 dark:bg-slate-900">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Stage {stage.number}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Stage {stage.number}
+              </p>
               <p className="mt-1 font-medium">{stage.title}</p>
               <p className="mt-1 text-sm text-slate-500">{stage.questionCount} questions</p>
             </li>
