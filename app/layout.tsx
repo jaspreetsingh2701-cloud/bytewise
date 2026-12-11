@@ -1,22 +1,28 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { AppHeader } from '../components/app-header';
+import { AppFooter } from '../components/app-footer';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Bytewise',
-  description: 'A structured software-engineering learning platform.',
+  title: {
+    default: 'Bytewise | Learn software engineering',
+    template: '%s | Bytewise',
+  },
+  description:
+    'Clear explanations, structured learning paths and practical examples for software engineers.',
 };
 
-const themeBootstrap = `(function () {
-  try {
-    var preference = localStorage.getItem('bytewise-theme');
-    var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var dark = preference === 'dark' || (preference !== 'light' && systemDark);
-    document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-  } catch (_) {}
-})();`;
+const themeBootstrap = [
+  '(function () {',
+  '  try {',
+  "    var saved = localStorage.getItem('bytewise-theme');",
+  "    var dark = saved === 'dark' || (!saved || saved === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches;",
+  "    document.documentElement.classList.toggle('dark', dark);",
+  "    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';",
+  '  } catch (_) {}',
+  '})();',
+].join('\n');
 
 export default function RootLayout({
   children,
@@ -31,6 +37,7 @@ export default function RootLayout({
         </Script>
         <AppHeader />
         {children}
+        <AppFooter />
       </body>
     </html>
   );

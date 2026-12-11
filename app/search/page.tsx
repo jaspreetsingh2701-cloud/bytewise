@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { javaQuestion } from '../../src/modules/content/java-catalogue';
+import { javaQuestions } from '../../src/modules/content/java-catalogue';
 import { searchPublishedQuestions } from '../../src/modules/search/search-published-content';
 
 type SearchPageProps = {
@@ -15,12 +15,15 @@ type SearchPageProps = {
 
 export const metadata = {
   title: 'Search | Bytewise',
-  description: 'Search published Bytewise learning content.',
+  description: 'Search the complete published Bytewise learning catalogue.',
 };
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
   const params = await searchParams;
   const query = params.q?.trim() ?? '';
+  const publishedQuestions = javaQuestions.filter((question) => question.status === 'published');
+  const categories = [...new Set(publishedQuestions.map((question) => question.category))].sort();
+  const topics = [...new Set(publishedQuestions.map((question) => question.topic))].sort();
   const filters = {
     query,
     technology: params.technology,
@@ -37,20 +40,29 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     params.topic ||
     params.difficulty,
   );
-  const results = searchPublishedQuestions([javaQuestion], filters);
+  const results = searchPublishedQuestions(publishedQuestions, filters);
 
   return (
-    <main className="mx-auto min-h-[calc(100vh-4rem)] max-w-6xl px-6 py-10 sm:py-14">
-      <header className="max-w-3xl">
+    <main className="mx-auto min-h-[70vh] max-w-6xl px-6 py-10 sm:py-14">
+      <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
+        <span aria-current="page">Search</span>
+      </nav>
+      <header className="mt-8 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
           Discover
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">Search learning content</h1>
         <p className="mt-4 text-base leading-7 text-slate-600 dark:text-slate-300">
-          Find published questions and explore their technology, category and topic context.
+          Search across every published Java question, including explanations, code examples,
+          objectives and references.
         </p>
       </header>
-
       <form
         action="/search"
         method="get"
@@ -66,10 +78,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           name="q"
           type="search"
           defaultValue={query}
-          placeholder="Try pass-by-value, methods or objects"
+          placeholder="Try HashMap, concurrency or defensive copies"
           className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-950 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
         />
-
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <label className="grid gap-1 text-sm">
             <span className="font-medium">Technology</span>
@@ -101,7 +112,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950"
             >
               <option value="">All categories</option>
-              <option value="Java Fundamentals">Java Fundamentals</option>
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
             </select>
           </label>
           <label className="grid gap-1 text-sm">
@@ -112,9 +127,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950"
             >
               <option value="">All topics</option>
-              <option value="Method invocation and parameter passing">
-                Method invocation and parameter passing
-              </option>
+              {topics.map((topic) => (
+                <option key={topic} value={topic}>
+                  {topic}
+                </option>
+              ))}
             </select>
           </label>
           <label className="grid gap-1 text-sm">
@@ -131,7 +148,6 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             </select>
           </label>
         </div>
-
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
             type="submit"
@@ -147,12 +163,12 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           </Link>
         </div>
       </form>
-
-      <section aria-live="polite" aria-busy="false" className="mt-10">
+      <section aria-live="polite" className="mt-10">
         {hasFilters ? (
           <>
             <p className="text-sm text-slate-500">
-              {results.length} {results.length === 1 ? 'result' : 'results'} found
+              {results.length} {results.length === 1 ? 'result' : 'results'} found across{' '}
+              {publishedQuestions.length} published questions
             </p>
             {results.length > 0 ? (
               <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
@@ -170,10 +186,10 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                       </span>
                       <span className="mt-3 flex flex-wrap gap-3 text-xs text-slate-500">
                         <span>{question.technology}</span>
-                        <span>Question</span>
                         <span>{question.category}</span>
                         <span>{question.topic}</span>
                         <span>{question.difficulty}</span>
+                        <span>{question.readingMinutes} min read</span>
                       </span>
                     </Link>
                   </li>

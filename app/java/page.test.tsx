@@ -7,11 +7,14 @@ describe('Java landing page', () => {
     render(<JavaPage />);
 
     expect(screen.getByRole('heading', { name: /Learn Java/ })).toBeInTheDocument();
-    expect(screen.getByText(/222 questions across 16 stages/)).toBeInTheDocument();
+    expect(screen.getByText(/222 published questions · 16 stages/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Browse all questions' })).toHaveAttribute(
       'href',
       '/java/fundamentals',
     );
-    expect(screen.getByText('Stage 15')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Stage 15/ })).toHaveAttribute(
+      'href',
+      '/categories/stage-15',
+    );
   });
 });

@@ -19,7 +19,7 @@ export default function JavaFundamentalsPage() {
   }));
 
   return (
-    <main className="mx-auto min-h-screen max-w-6xl px-6 py-10 sm:py-14">
+    <main className="mx-auto min-h-[70vh] max-w-6xl px-6 py-10 sm:py-14">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
         <Link href="/" className="hover:text-sky-700">
           Home
@@ -33,24 +33,38 @@ export default function JavaFundamentalsPage() {
         <span className="mx-2" aria-hidden="true">
           /
         </span>
-        <span aria-current="page">All Java questions</span>
+        <span aria-current="page">Question bank</span>
       </nav>
-
       <header className="mt-8 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
           Java · Complete question bank
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">All Java course questions</h1>
         <p className="mt-4 text-lg leading-8 text-slate-600 dark:text-slate-300">
-          Explore {questions.length} questions across {stages.length} stages, from Java setup and
-          language fundamentals to Spring, distributed systems and the Paynex capstone.
+          Explore {questions.length} published questions across {stages.length} stages, from Java
+          setup and language fundamentals to Spring, distributed systems and the Paynex capstone.
         </p>
-        <p className="mt-3 text-sm leading-6 text-slate-500">
-          Every question prompt is available. Detailed explanations and worked examples are shown
-          where published; other answers are clearly marked as in progress.
-        </p>
+        <div className="mt-5 flex flex-wrap gap-4 text-sm">
+          <Link
+            href="/categories"
+            className="font-semibold text-sky-700 hover:underline dark:text-sky-400"
+          >
+            Browse by category →
+          </Link>
+          <Link
+            href="/roadmaps/java"
+            className="font-semibold text-sky-700 hover:underline dark:text-sky-400"
+          >
+            View roadmap →
+          </Link>
+          <Link
+            href="/search"
+            className="font-semibold text-sky-700 hover:underline dark:text-sky-400"
+          >
+            Search all questions →
+          </Link>
+        </div>
       </header>
-
       <div className="mt-10 space-y-10">
         {stages.map((stage) => (
           <section key={stage.number} aria-labelledby={`stage-${stage.number}`}>
@@ -58,7 +72,12 @@ export default function JavaFundamentalsPage() {
               <h2 id={`stage-${stage.number}`} className="text-xl font-semibold">
                 Stage {stage.number} · {stage.title}
               </h2>
-              <span className="text-sm text-slate-500">{stage.questions.length} questions</span>
+              <Link
+                href={`/categories/stage-${stage.number}`}
+                className="text-sm text-sky-700 hover:underline dark:text-sky-400"
+              >
+                {stage.questions.length} questions · Explore category
+              </Link>
             </div>
             <ol className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
               {stage.questions.map((question) => (
@@ -77,11 +96,8 @@ export default function JavaFundamentalsPage() {
                     </span>
                     <span className="mt-2 flex flex-wrap gap-3 text-xs text-slate-500">
                       <span>{question.difficulty}</span>
-                      <span>
-                        {question.answerStatus === 'complete'
-                          ? 'Answer available'
-                          : 'Question available · answer in progress'}
-                      </span>
+                      <span>{question.readingMinutes} min read</span>
+                      <span>Answer available</span>
                     </span>
                   </Link>
                 </li>
