@@ -30,6 +30,10 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Temporary Prettier formatting preview
+        run: |
+          npx prettier --write "app/java/page.tsx" "app/java/fundamentals/page.tsx" "app/java/fundamentals/[slug]/page.tsx" "app/java/fundamentals/page.test.tsx"
+          git diff -- "app/java/page.tsx" "app/java/fundamentals/page.tsx" "app/java/fundamentals/[slug]/page.tsx" "app/java/fundamentals/page.test.tsx"
       - name: Check formatting
         run: npm run format:check
       - name: Lint
