@@ -1,79 +1,81 @@
 import Link from 'next/link';
-import { QuestionNavigation } from '../../../components/question-navigation';
 import {
   getJavaCollection,
   getPublishedQuestionsForCollection,
 } from '../../../src/modules/content/java-catalogue';
+import { javaQuestionStages } from '../../../src/modules/content/java-question-prompts';
 
 export const metadata = {
-  title: 'Java Fundamentals Questions | Bytewise',
-  description: 'Browse the Java Fundamentals question collection.',
+  title: 'Java Course Questions | Bytewise',
+  description: 'Browse all Java course questions across 16 structured learning stages.',
 };
 
 export default function JavaFundamentalsPage() {
   const collection = getJavaCollection('fundamentals');
   const questions = collection ? getPublishedQuestionsForCollection(collection) : [];
+  const stages = javaQuestionStages.map((stage) => ({
+    ...stage,
+    questions: questions.filter((question) => question.stageNumber === stage.number),
+  }));
 
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-6 py-10 sm:py-14">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">
-          Home
-        </Link>
-        <span className="mx-2" aria-hidden="true">
-          /
-        </span>
-        <Link href="/java" className="hover:text-sky-700">
-          Java
-        </Link>
-        <span className="mx-2" aria-hidden="true">
-          /
-        </span>
-        <span aria-current="page">Java Fundamentals</span>
+        <Link href="/" className="hover:text-sky-700">Home</Link>
+        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/java" className="hover:text-sky-700">Java</Link>
+        <span className="mx-2" aria-hidden="true">/</span>
+        <span aria-current="page">All Java questions</span>
       </nav>
+
       <header className="mt-8 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
-          Java · Question collection
+          Java · Complete question bank
         </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight">Java Fundamentals</h1>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight">All Java course questions</h1>
         <p className="mt-4 text-lg leading-8 text-slate-600 dark:text-slate-300">
-          {collection?.description ?? 'Foundational Java questions.'}
+          Explore {questions.length} questions across {stages.length} stages, from Java setup and
+          language fundamentals to Spring, distributed systems and the Paynex capstone.
+        </p>
+        <p className="mt-3 text-sm leading-6 text-slate-500">
+          Every question prompt is available. Detailed explanations and worked examples are shown
+          where published; other answers are clearly marked as in progress.
         </p>
       </header>
-      <section className="mt-10 grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
-        <QuestionNavigation questions={questions} />
-        <div>
-          <h2 className="text-xl font-semibold">Start learning</h2>
-          {questions.length > 0 ? (
-            <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
-              {questions.map((question) => (
-                <li key={question.slug} className="py-5">
+
+      <div className="mt-10 space-y-10">
+        {stages.map((stage) => (
+          <section key={stage.number} aria-labelledby={`stage-${stage.number}`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+              <h2 id={`stage-${stage.number}`} className="text-xl font-semibold">
+                Stage {stage.number} · {stage.title}
+              </h2>
+              <span className="text-sm text-slate-500">{stage.questions.length} questions</span>
+            </div>
+            <ol className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
+              {stage.questions.map((question, index) => (
+                <li key={question.questionId} className="py-4">
                   <Link
                     href={`/java/fundamentals/${question.slug}`}
                     className="group block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
                   >
-                    <span className="font-semibold group-hover:text-sky-700 dark:group-hover:text-sky-400">
-                      {question.title}
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-semibold text-slate-400">{question.questionId}</span>
+                      <span className="font-semibold group-hover:text-sky-700 dark:group-hover:text-sky-400">
+                        {question.title}
+                      </span>
                     </span>
-                    <span className="mt-2 block text-sm leading-6 text-slate-600 dark:text-slate-300">
-                      {question.summary}
-                    </span>
-                    <span className="mt-3 flex flex-wrap gap-3 text-xs text-slate-500">
+                    <span className="mt-2 flex flex-wrap gap-3 text-xs text-slate-500">
                       <span>{question.difficulty}</span>
-                      <span>{question.readingMinutes} min read</span>
-                      <span>{question.topic}</span>
+                      <span>{question.answerStatus === 'complete' ? 'Answer available' : 'Question available · answer in progress'}</span>
                     </span>
                   </Link>
                 </li>
               ))}
-            </ul>
-          ) : (
-            <p className="mt-4 rounded-xl border border-dashed border-slate-300 p-6 text-sm text-slate-600 dark:border-slate-700 dark:text-slate-300">
-              No published questions are available in this collection yet.
-            </p>
-          )}
-        </div>
-      </section>
+            </ol>
+          </section>
+        ))}
+      </div>
     </main>
   );
 }
