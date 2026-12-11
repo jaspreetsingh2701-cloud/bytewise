@@ -1,0 +1,26 @@
+import { expect, test } from '@playwright/test';
+
+test('public shell supports global search and persisted theme selection', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('banner')).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toBeVisible();
+
+  await page.getByRole('searchbox', { name: 'Search published learning content' }).fill('pass-by-value');
+  await page.getByRole('button', { name: 'Submit search' }).click();
+
+  await expect(page).toHaveURL(/\/search\?q=pass-by-value/);
+  await expect(page.getByRole('heading', { name: 'Search learning content' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Is Java pass-by-value or pass-by-reference/ })).toBeVisible();
+
+  await page.getByRole('combobox', { name: 'Theme preference' }).selectOption('dark');
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+});
+
+test('search provides a useful no-results state', async ({ page }) => {
+  await page.goto('/search?q=not-a-real-topic');
+
+  await expect(page.getByRole('heading', { name: 'No matching published content' })).toBeVisible();
+});
