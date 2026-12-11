@@ -1,18 +1,15 @@
-import type { EmailOtpType } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
+import { getAuthFeatures } from '@/lib/auth/features';
 import { getSafeReturnTo } from '@/lib/auth/redirect';
 import { createClient } from '@/lib/supabase/server';
 
-const allowedOtpTypes: EmailOtpType[] = [
-  'signup',
-  'invite',
-  'magiclink',
-  'recovery',
-  'email_change',
-  'email',
-];
-
 export async function GET(request: NextRequest) {
+  const { enabled, signupEnabled } = getAuthFeatures();
+
+  if (!enabled || !signupEnabled) {
+    return NextResponse.redirect(new URL('/sign-in?error=disabled', request.url));
+  }
+
   const searchParams = request.nextUrl.searchParams;
   const returnTo = getSafeReturnTo(searchParams.get('next'));
   const code = searchParams.get('code');
@@ -25,14 +22,14 @@ export async function GET(request: NextRequest) {
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     authenticationError = error;
-  } else if (tokenHash && otpType && allowedOtpTypes.includes(otpType as EmailOtpType)) {
+  } else if (tokenHash && otpType === 'signup') {
     const { error } = await supabase.auth.verifyOtp({
       token_hash: tokenHash,
-      type: otpType as EmailOtpType,
+      type: 'signup',
     });
     authenticationError = error;
   } else {
-    authenticationError = new Error('Missing or invalid confirmation parameters.');
+    authenticationError = new Error('Missing or invalid signup confirmation parameters.');
   }
 
   if (authenticationError) {
