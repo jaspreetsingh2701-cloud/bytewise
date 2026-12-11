@@ -1,4 +1,5 @@
 import { javaQuestionPrompts } from './java-question-prompts';
+import { buildJavaQuestionAnswer } from './java-question-answers';
 
 export type ContentBlock =
   | { id: string; type: 'paragraph'; text: string }
@@ -277,20 +278,15 @@ export const javaQuestions: JavaQuestion[] = [
       questionId: prompt.id,
       stageNumber: prompt.stageNumber,
       stageTitle: prompt.stageTitle,
-      answerStatus: 'prompt-only',
+      answerStatus: 'complete',
       slug: prompt.slug,
       title: prompt.title,
-      summary: 'This question is available in the Java course question bank. Its detailed explanation and worked examples are being prepared.',
+      ...buildJavaQuestionAnswer(prompt),
       technology: 'Java',
       category: prompt.stageTitle,
       topic: prompt.stageTitle,
       difficulty: prompt.difficulty,
-      readingMinutes: 2,
       status: 'published',
-      versionContext: 'Question prompt published; detailed answer content is not yet available.',
-      prerequisites: [],
-      objectives: [],
-      sections: [],
     }),
   ),
   javaQuestion,
