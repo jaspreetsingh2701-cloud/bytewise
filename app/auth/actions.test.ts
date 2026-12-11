@@ -31,7 +31,6 @@ describe('auth server-action feature gates', () => {
     process.env.BYTEWISE_SIGNUP_ENABLED = 'true';
     process.env.BYTEWISE_SIGNIN_ENABLED = 'true';
     process.env.BYTEWISE_SITE_URL = 'http://localhost:3000';
-    process.env.NODE_ENV = 'test';
   });
 
   it('rejects direct sign-in action calls when sign-in is disabled', async () => {
