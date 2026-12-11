@@ -2,7 +2,7 @@ import { javaQuestions } from './java-catalogue';
 import { javaQuestionStages } from './java-question-prompts';
 
 export function getJavaCategorySlug(stageNumber: number): string {
-  return \`stage-\${stageNumber}\`;
+  return `stage-${stageNumber}`;
 }
 
 export function getJavaCategoryBySlug(slug: string) {
