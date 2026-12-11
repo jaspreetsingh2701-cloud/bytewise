@@ -1,117 +1,107 @@
 ---
 title: Bytewise project scope and progress
 status: Active
-version: 1.0
-last_updated: 2026-12-10
+version: 1.1
+last_updated: 2026-12-11
 source_of_truth: true
 related_adrs: [0001, 0002, 0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
 ---
 
-# Bytewise project scope and progress
+# Bytewise — Project scope and progress
 
-## 1. Current project position
+## 1. Product direction
 
-Bytewise is a structured software-engineering learning platform. Its first substantial learning path is Java, Spring, databases and distributed systems, progressing from fundamentals toward production-oriented microservices. Paynex remains a separate educational banking/payment capstone used for selected practical exercises; it is not part of Bytewise's application domain.
+Bytewise is a structured software-engineering learning platform. Java is the first flagship learning path, progressing from language fundamentals toward production-minded backend engineering with Spring, databases and distributed systems. Paynex remains a separate educational banking/payment capstone used only where a learning exercise benefits from it.
 
-**Current delivery state:** M0 engineering foundation is merged. The owner explicitly authorized M1 on 2026-12-10. The public Java question slice was merged in PR #47 (`feat/m1-java-question-experience`); its automated CI, browser, container/Compose, CodeQL and security checks passed. Manual assistive-technology and WCAG 2.2 AA review remains before M1 can be declared fully accepted. M1.1 is implemented in open PR #48; CI #46, CodeQL #46 and Security #52 passed on the current PR head. Owner review/merge and manual screen-reader review remain.
+The product has two complementary learning tracks:
+- **Question-led learning:** focused explanations, mental models, examples, common mistakes, trade-offs and follow-up questions.
+- **Practical learning:** Learning Path → Stage → Lesson → Exercise, with explicit outcomes and testable acceptance criteria.
 
-## 2. Approved product scope
+Learning content must follow `docs/CONTENT_STANDARDS.md` and the approved logical content contract in `docs/design/content-data-contract.md`.
 
-### In scope for the initial product direction
+## 2. Current verified delivery position
 
-- Public, Java-first learning experience with question-led and practical learning tracks.
-- Structured content: technology, categories, topics, questions, lessons, exercises and curated learning paths.
-- Public reading and search; authentication is required for personal learner features.
-- Learner features in the approved roadmap: bookmarks, explicit completion, progress/resume and activity history.
-- Administrator-managed content authoring, revisioning, preview and publishing.
-- Responsive, accessible UX with WCAG 2.2 Level AA as the release target.
-- Server-first Next.js application using the approved modular-monolith, data and API boundaries.
-- Paynex links/integrations only where an approved learning exercise needs them; separate repositories and responsibilities.
-
-### Explicitly out of initial MVP scope
-
-- Embedded code editor, arbitrary code execution or hosted coding playground.
-- Absorbing Paynex banking/payment business logic into Bytewise.
-- Microservices or multiple independently deployed frontend applications.
-- Hosting-provider selection, production deployment, production secrets or hosted database provisioning as part of M0.
-- Unapproved frameworks, databases, state-management tools or architectural changes.
-
-Refer to Product Requirements, ADR 0002, the approved architecture documents and the implementation readiness audit for full acceptance criteria and constraints.
-
-## 3. Approved technical baseline
-
-- Next.js App Router, React and strict TypeScript.
-- Tailwind CSS with semantic design tokens; shadcn/ui component source backed by Base UI primitives.
-- Modular monolith and server-first/RSC read paths.
-- TanStack Query only for demonstrated client-managed server state.
-- Supabase Auth with Bytewise-owned application authorization.
-- PostgreSQL and Drizzle ORM with reviewed SQL migrations.
-- Node.js 24 LTS policy and npm with committed lockfile.
-- ESLint, Prettier, Vitest, React Testing Library and Playwright.
-- Docker multi-stage build, Compose and Supabase CLI local development.
-- GitHub Actions CI, CodeQL, secret scanning and filesystem/dependency scanning.
-- Feature branches and pull requests; the owner reviews and merges.
-
-## 4. Milestone status
-
-| Milestone | Scope | Status | Exit / authorization |
-|---|---|---|---|
-| Planning gates A–D | Product, UX/content, architecture/data, engineering and delivery decisions | Approved | Planning baseline closed; changes require documented decision control |
-| M0 — Engineering foundation | Repository scaffold, runtime/toolchain, quality checks, test setup, Docker/Compose, local Supabase configuration, CI/security workflows and governance | **Merged; core CI/security checks passed** | PR #37 merged. Local Supabase validation and actual GitHub repository settings remain follow-ups |
-| M1 — Public Java question slice | Java landing, one category, ordered question navigation, one rich question page, mock repository and responsive/accessibility states | **Merged in PR #47; automated checks passed** | Manual WCAG 2.2 AA assistive-technology review remains |
-| M1.1 — Global public experience | Shared responsive shell/navigation, public search over available published mock catalogue, initial filters and light/dark/system theme | **PR #48 open; CI, CodeQL and Security passed** | Owner review/merge and manual screen-reader review remain |
-| M2 — Public + authenticated learner experience | Complete public/private learner UI, Supabase Auth, protected learner routes, dashboard and basic identity-backed profile; typed mock content/state | **Authorized; documentation PR in review** | Implementation follows review/merge of the M2 scope PR and M1.1 integration; no application DB schema or migrations |
-| M3 — Persistent application data | PostgreSQL/Drizzle schema, migrations, deterministic content seeds, database repository adapter and durable learner state | Not started — gated | Requires separate milestone authorization; follows approved physical model and provider validation |
-| M4 — Admin authoring and publishing | Protected content management, preview, immutable revisions, publish/unpublish/archive and audit | Not started — gated | Requires separate milestone authorization |
-| M5 — Practical curriculum and expanded discovery | Broader Java Learning Path → Stage → Lesson → Exercise content, resources, and search coverage | Not started — gated | Requires separate milestone authorization and approved curriculum content |
-| M6 — Product expansion | Additional technologies and validated follow-on learning capabilities | Future | Prioritize after the Java-first learner journey is validated |
-
-M0 is foundation work, not delivery of the learner-facing product. PR #47 is the first public Java learning slice; its green CI is evidence for that PR head, not proof of manual accessibility acceptance or production readiness. M1.1 implements the shared public shell and the subset of search that can be backed by the currently available published mock catalogue. M2 completes the public/private learner-facing UI using typed mock content; M3 adds persistent application data; M5 expands the practical curriculum and search coverage.
-
-## 5. Verified M0 evidence
-
-Merged foundation commit: `6731a56ee826863246613c1d9f27f32e6b5eef4f` (PR #37).
-
-The GitHub Actions runs associated with that merge commit completed successfully:
-
-| Workflow | Verified jobs | Result |
+| Area | Current status | Evidence / note |
 |---|---|---|
-| CI | Quality gates; browser smoke tests; container build and Compose validation | Passed |
-| CodeQL | Analyze TypeScript and JavaScript | Passed |
-| Security | Filesystem and dependency scan; secret scanning | Passed |
+| M0 — Engineering foundation | Merged | Foundation, toolchain, quality gates, Docker/Compose and CI/security workflows delivered |
+| M1 — Public Java question experience | Merged | PR #47; one published Java question fixture |
+| M1.1 — Global public experience | Merged | PR #48; public shell, navigation, search over available catalogue and theme behavior |
+| M2 — Supabase session foundation | Merged | PR #50 |
+| M2 — Email/password authentication | Merged | PR #51; user has locally verified signup/signin flow |
+| M2 — Complete learner experience | Incomplete | Protected dashboard/profile and end-to-end learner experience still need implementation/verification |
+| Java curriculum definition | Draft/proposed | 16-stage course map; JDK baseline remains a decision to close before publication |
+| Java content standards and logical contract | Approved | Editorial and domain rules exist |
+| Published Java content | Very limited | One published question fixture currently exists |
+| Stage 0–1 content authoring | In review | Editorial Markdown drafts are being delivered in PR `content/java-stages-0-1`; these are not production fixtures |
+| M3 — Persistent application data | Not started / separately gated | PostgreSQL, Drizzle, migrations, durable learner state |
+| M4 — Admin authoring and publishing | Not started / separately gated | CMS, preview, immutable revisions and publishing workflow |
+| Hosting and production release | Deferred | Vercel is intentionally the final release step |
 
-The repository also contains a committed `package-lock.json`; the CI workflow uses `npm ci`.
+Merged PR history:
+- #47 — public Java question experience
+- #48 — global public experience
+- #49 — approved M2 scope
+- #50 — Supabase session foundation
+- #51 — email/password authentication
 
-These results are evidence for the merge commit only. They do not prove that every future PR is green, that repository branch protection is configured, or that production security/operations are complete.
+Merged code and green automated checks do not by themselves prove manual accessibility acceptance, production readiness or completion of the remaining milestone scope.
 
-## 6. Dependency-update policy
+## 3. Content delivery status
 
-Bytewise does not want automatic routine dependency-version upgrade PRs.
+The first content batch targets Stage 0 and Stage 1 from the approved Java flagship curriculum.
 
-- The routine Dependabot configuration file `.github/dependabot.yml` has been removed in PR #45.
-- Keep GitHub vulnerability alerts and Dependabot security updates enabled separately, where available.
-- Dependency upgrades should be intentional, reviewed changes with compatibility checks and passing CI.
-- Existing Dependabot PRs created before the configuration change are separate from future update scheduling; they require individual closure or review.
+| Deliverable | Status in current content PR |
+|---|---|
+| Stage 0 — developer setup and Java orientation | Draft authored |
+| Stage 1 — Java language foundations | Draft authored |
+| Stage 0–1 question bank | Draft authored |
+| Stage 0–1 practical exercises | Draft authored |
+| Severity scale and content backlog | Draft/approved baseline authored |
+| Technical/editorial review | Pending |
+| JDK baseline decision | Pending |
+| Mapping to executable content contract and application fixtures | Pending |
+| Public rendering and browser verification | Pending integration |
 
-Do not re-enable routine version updates without explicit owner approval.
+The Markdown files are editorial review artifacts only. The content serialization format and implementation-specific validation remain subject to the approved contract and engineering review. Do not expose these drafts through public routes or search.
 
-## 7. Remaining M0 follow-ups
+## 4. Severity and priority
 
-1. Validate the Supabase CLI local stack and documented reset/migration workflow on a developer machine.
-2. Verify actual GitHub branch protection/ruleset settings: PR requirement, required checks, reviewer policy, conversation resolution and force-push restrictions, subject to plan support.
-3. Verify repository security settings: vulnerability alerts, Dependabot security updates and available secret-scanning/push-protection controls.
-4. Confirm existing routine Dependabot PRs (#38–#43) are closed or otherwise intentionally resolved after PR #45 is merged.
-5. Keep the toolchain/security docs synchronized with actual repository settings; do not claim settings are enabled until verified.
+Use `docs/delivery/severity-and-content-backlog.md` as the source of truth.
 
-Hosting, hosted Supabase project, production secrets, deployment and release automation remain deferred.
+- **S0 Critical:** security/privacy compromise, material data integrity issue or product-wide outage.
+- **S1 High:** core learner journey blocked, serious accessibility barrier, or materially incorrect teaching.
+- **S2 Medium:** important capability/content gap with a reasonable workaround.
+- **S3 Low:** cosmetic or minor usability/editorial polish.
 
-## 8. Working agreement and change control
+Severity measures impact. Priority (P0–P3) measures scheduling. Do not conflate them.
 
-- M1 public Java question-slice implementation was explicitly authorized on 2026-12-10 and merged in PR #47.
-- M1.1 global public-experience implementation is explicitly authorized by the owner on 2026-12-10; its exact scope and acceptance criteria are in `m1-1-global-public-experience.md`.
-- M2 public/private learner experience and Supabase Auth were explicitly authorized by the owner on 2026-12-10; the scope is recorded in `m2-public-private-authenticated-experience.md`. Implementation follows review/merge of the documentation PR and the M1.1 integration prerequisite. M3 and later milestones require separate explicit owner authorization.
-- Work through a feature branch and PR targeting `main`; do not push directly to `main`.
-- The owner reviews and merges PRs. Never merge on the owner's behalf without an explicit request.
-- Keep product, architecture, data and security decisions documented before implementation.
-- Update the relevant source-of-truth documentation in the same PR as material changes.
-- Report checks actually run; distinguish merged code, passing automation, local verification and production readiness.
+## 5. Next delivery sequence
+
+1. Review and correct the Stage 0–1 content drafts; confirm technical accuracy, source quality and learner clarity.
+2. Decide and document the course JDK baseline and version-support policy.
+3. Map approved lesson, exercise and question content to the logical content contract; add validation and fixture coverage only after that mapping is reviewed.
+4. Integrate content through repository/application boundaries; never let UI components import raw fixture files.
+5. Complete the remaining M2 protected learner experience (dashboard, identity-backed profile, useful empty states and protected navigation).
+6. Complete M3 persistent application data under its own approved scope: PostgreSQL/Drizzle, migrations, content adapter and durable learner state.
+7. Complete M4 admin authoring, preview, revision and publishing workflows under its own approved scope.
+8. Continue Java content in batches through Stages 2–15; prioritize technical accuracy and practical outcomes over raw item count.
+9. Perform final release readiness, accessibility and security verification.
+10. Configure Vercel, production Supabase project and production authentication as the final deployment/release step.
+
+## 6. Scope boundaries
+
+- No online code execution or hosted coding sandbox.
+- No application database schema, migrations or durable learner state in M2.
+- No CMS or admin publishing implementation before M4.
+- No additional technology courses before the Java-first learner journey is validated.
+- No production hosting, Vercel environment changes or production Supabase configuration until the final release step.
+- No production signup activation until CAPTCHA/abuse controls, provider settings, redirect allowlists, authorization boundaries and operational checks are reviewed.
+
+## 7. Working agreement
+
+- Use feature branches and pull requests targeting `main`.
+- The owner reviews and merges; never merge on the owner's behalf without explicit approval.
+- Read committed repository files directly; ask for local-only/uncommitted files only when necessary.
+- Do not request or expose secrets. Never use Supabase service-role credentials in browser code.
+- Report verified checks separately from assumptions, editorial review and manual verification.
+- Update source-of-truth documentation alongside material scope or delivery changes.

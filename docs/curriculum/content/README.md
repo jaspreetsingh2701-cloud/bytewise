@@ -1,0 +1,27 @@
+---
+title: Java content drafts — Stages 0 and 1
+status: Draft
+content_batch: java-stages-0-1
+---
+
+# Java content drafts — Stages 0 and 1
+
+This directory contains editorial drafts for the first Java content batch. These Markdown documents are review artifacts, not published fixtures or a final serialization decision.
+
+## Files
+
+- [Stage 0 — Developer setup and Java orientation](stage-0-java-orientation.md)
+- [Stage 1 — Java language foundations](stage-1-java-language-foundations.md)
+- [Stage 0–1 question bank](stages-0-1-question-bank.md)
+- [Stage 0–1 practical exercises](stages-0-1-practical-exercises.md)
+
+## Review order
+
+1. Confirm the course JDK baseline and version policy.
+2. Review technical accuracy and examples against primary documentation.
+3. Review learner clarity, sequencing, prerequisites and estimated effort.
+4. Check that question pages complement rather than duplicate lesson explanations.
+5. Verify every exercise's acceptance criteria and suggested test cases.
+6. Map approved material to the logical content contract before fixture integration.
+
+The current content contract deliberately does not prescribe Markdown as the final full-document storage format. Do not build public routes or import these draft files directly into UI components.
