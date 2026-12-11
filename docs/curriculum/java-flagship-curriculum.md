@@ -1,766 +1,203 @@
 ---
-title: Bytewise Java flagship curriculum
+title: Bytewise Java master curriculum
 status: Proposed
-version: 0.1
-last_updated: 2026-12-10
+version: 2.0
+last_updated: 2026-12-11
 source_of_truth: true
 related_adrs: []
 ---
 
-# Bytewise Java flagship curriculum
+# Bytewise Java master curriculum
 
-## 1. Purpose and status
+## Purpose and status
 
-This document proposes the first end-to-end Java curriculum for Bytewise. It connects the question-led learning experience with a practical, ordered learning path and defines where the separate Paynex capstone can reinforce the material.
+This consolidated curriculum reconciles the original 12-phase backend-engineering vision with the 16-stage prerequisite sequence. The 12 phases describe broad outcomes; the 16 stages define the learner-facing order. They are two views of one course.
 
-The intended progression is from beginner Java knowledge to the ability to design, build, test and operate a production-minded backend application using Java and Spring Boot.
+**Status: Proposed.** This is a course map, not a claim that all material is authored or published. The course starts from first principles for learners who may be experienced developers but are new to Java/Spring. Exact JDK, Spring Boot and database versions remain open decisions.
 
-**Status:** Proposed for curriculum review. This is a course map, not a fixed calendar or a commitment that every topic ships in the first MVP.
+## Graduate outcomes
 
-The curriculum must remain suitable for a learner who has strong general software-development experience but is new to Java. It should not assume prior Java or Spring knowledge.
+Learners completing the full path should be able to:
+1. Write, debug and explain modern Java, including OOP, functional and concurrent code.
+2. Explain JVM execution, memory, garbage collection and performance diagnostics.
+3. Build maintainable applications with Maven and automated tests.
+4. Model relational data and reason about SQL, indexes, transactions, isolation and locking.
+5. Build REST APIs and backend applications with Spring Framework and Spring Boot.
+6. Use JDBC, JPA/Hibernate and Spring Data JPA intentionally.
+7. Apply authentication, authorization and secure coding.
+8. Choose appropriate service boundaries and synchronous/asynchronous communication.
+9. Design resilient systems with caching, retries, rate limits, idempotency and observability.
+10. Containerize, deliver and operate applications through CI/CD.
+11. Explain CQRS, event sourcing, Saga, multi-tenancy and scaling.
+12. Apply these concepts in Paynex, a separate educational simulation using synthetic data only.
 
-## 2. Learning outcomes
+## Original 12 phases mapped to 16 stages
 
-By the end of the full path, a learner should be able to:
-
-1. Read, write, debug and explain modern Java code.
-2. Apply object-oriented design, interfaces, composition, generics and collections appropriately.
-3. Understand exceptions, streams, functional interfaces, concurrency and JVM fundamentals.
-4. Build maintainable applications using Maven or an equivalent build lifecycle.
-5. Write meaningful unit, integration and API tests.
-6. Design relational schemas and work with SQL, JDBC, JPA and Hibernate.
-7. Build REST APIs using Spring Boot, with validation, error handling and API documentation.
-8. Apply authentication, authorization and secure coding practices.
-9. Reason about transactions, consistency, idempotency and concurrency.
-10. Explain when modular monoliths, service boundaries and asynchronous messaging are justified.
-11. Build resilient, observable and maintainable backend workflows.
-12. Containerize, automate, configure and deploy an application through a repeatable pipeline.
-13. Apply these concepts to a safely simulated banking/payment domain in Paynex.
-
-## 3. Curriculum structure
-
-The course is divided into progressive stages. Each stage should contain lessons, practical exercises, assessment questions and links to deeper question-led content.
-
-| Stage | Focus | Exit capability |
+| Original phase | Intended coverage | Stages |
 |---|---|---|
-| 0 | Developer setup and Java orientation | Run, build and debug a basic Java program |
-| 1 | Java language foundations | Write small programs using core language constructs |
-| 2 | Object-oriented programming and design | Model behavior with classes, interfaces and composition |
-| 3 | Core Java APIs and data handling | Use collections, generics, exceptions and common APIs safely |
-| 4 | Modern Java and functional programming | Use lambdas, streams, optionals and modern language features appropriately |
-| 5 | Concurrency and JVM foundations | Explain threads, synchronization, memory and runtime behavior |
-| 6 | Build tooling and engineering quality | Build repeatable projects and write automated tests |
-| 7 | SQL and persistence foundations | Model relational data and perform safe database operations |
-| 8 | Spring fundamentals and Spring Boot | Build a structured backend application |
-| 9 | REST API engineering | Deliver validated, documented and testable APIs |
-| 10 | Persistence with JDBC, JPA and Hibernate | Understand persistence choices, transactions and query behavior |
-| 11 | Security and application correctness | Protect endpoints and enforce business rules |
-| 12 | Distributed systems and messaging | Reason about service communication, events and eventual consistency |
-| 13 | Resilience, observability and performance | Diagnose failures and improve runtime behavior |
-| 14 | Containers, CI/CD and deployment | Build and operate a repeatable application delivery workflow |
-| 15 | Paynex capstone integration | Apply the complete learning path to a simulated financial domain |
+| 1. Java foundations | Core Java, OOP, SOLID, collections, generics, streams, exceptions, concurrency, CompletableFuture, JVM/GC and design patterns | 0–5 |
+| 2. Spring Framework | Spring Core, IoC/DI, bean lifecycle, AOP/proxies, Spring MVC/REST | 8–9 |
+| 3. Spring Boot | Auto-configuration, starters, profiles, layers, validation, filters/interceptors, Actuator | 8–9, 13 |
+| 4. Database and persistence | JDBC, JPA/Hibernate, Spring Data JPA, relationships, transactions, PostgreSQL and MongoDB comparison | 7, 10 |
+| 5. Microservices architecture | Monolith/modular monolith/microservices, DDD, service boundaries, database-per-service, gateway, discovery, config and load balancing | 12–13 |
+| 6. Inter-service communication | REST, OpenFeign, WebClient, gRPC, Kafka, RabbitMQ, ActiveMQ, Spring Cloud Stream, event-driven design, Saga and Outbox | 12 |
+| 7. Security | Spring Security, authn/authz, JWT, OAuth 2.0/OIDC, Keycloak, RBAC and service identity | 11–12 |
+| 8. Resilience and performance | Circuit breaker, retry/backoff, rate limiting, bulkhead, timeouts, Redis/distributed caching and idempotency | 12–13 |
+| 9. Testing | JUnit 5, Mockito, Spring Boot Test, MockMvc, Testcontainers, WireMock and contract tests | 6, 9–10, 12 |
+| 10. Production engineering | Docker/Compose, Kubernetes, CI/CD, GitHub Actions, logging, Prometheus/Grafana and OpenTelemetry | 13–14 |
+| 11. Advanced architecture | CQRS, event sourcing, Saga, API versioning, multi-tenancy, database/horizontal scaling and optimization | 12–13, 15 |
+| 12. Capstone | Multi-service business application, security, cache, resilience, tests, CI/CD, Docker and architecture docs | 15 |
 
-The stages are a proposed sequence. Some subjects recur at increasing depth; for example, testing begins with simple unit tests and develops into integration, contract and end-to-end strategies.
-
-## 4. Detailed stage outline
+## 16-stage learning path
 
 ### Stage 0 — Developer setup and Java orientation
-
-**Topics**
-- What Java is: language, compiler, bytecode and JVM.
-- JDK versus JRE versus JVM; modern JDK distribution choices.
-- Install and verify a supported JDK.
-- IDE/editor setup and command-line compilation.
-- Source files, packages, class names and the entry point.
-- Compile-time errors versus runtime errors.
-- First program and basic debugging.
-
-**Practical work**
-- Install a JDK and verify `java` and `javac`.
-- Compile and run a small program from the terminal and IDE.
-- Inspect a simple project structure.
-- Diagnose a deliberate compile error.
-
-**Exit criteria**
-- Learner can explain the compile/run path and create a working Java project.
-
-**Question-led coverage**
-- What is the difference between JDK, JRE and JVM?
-- How does Java source become executable bytecode?
-- What happens when a Java application starts?
-- Why can Java run on different operating systems?
+**Outcome:** Set up a supported JDK, compile/run Java, understand source → bytecode → JVM, and debug a basic program.
+**Coverage:** Java language/platform; JDK/JRE/JVM and distributions; source files, packages and entry point; javac/bytecode; classpath/module-path orientation; compile versus runtime errors; IDE/terminal workflow and debugger.
+**Practice:** Install/verify JDK; compile/run from terminal and IDE; inspect project structure; diagnose a compile error.
 
 ### Stage 1 — Java language foundations
-
-**Topics**
-- Variables, primitive types and reference types.
-- Type conversion, casting and numeric behavior.
-- Operators and expressions.
-- Conditional statements and loops.
-- Methods, parameters, return values and overloading.
-- Scope, lifetime and pass-by-value semantics.
-- Arrays and strings.
-- Basic input/output.
-- Debugging, stack traces and simple algorithmic reasoning.
-
-**Practical work**
-- Calculator and input-validation exercises.
-- String and array processing tasks.
-- Small command-line application with multiple methods.
-- Boundary-case tests for numeric and string inputs.
-
-**Exit criteria**
-- Learner can break a problem into methods and implement it with appropriate types and control flow.
-
-**Question-led coverage**
-- Primitive versus reference types.
-- Is Java pass-by-value or pass-by-reference?
-- String immutability and the string pool.
-- `==` versus `equals()`.
-- Method overloading and method signatures.
-- `static` versus instance members.
+**Outcome:** Write small programs using types, expressions, control flow, methods, arrays, strings and I/O.
+**Coverage:** Primitive/reference types; assignment/aliasing/null; conversions, overflow and numeric precision; operators; conditions/loops; methods, overloading and pass-by-value; scope/lifetime/static; arrays; String/StringBuilder, equality and string pool; I/O; debugging and boundary tests.
+**Practice:** Calculator, input validator, array/string processors and a CLI application.
 
 ### Stage 2 — Object-oriented programming and design
-
-**Topics**
-- Classes, objects, fields, methods and constructors.
-- Encapsulation and access modifiers.
-- Inheritance and composition.
-- Polymorphism and dynamic dispatch.
-- Abstract classes and interfaces.
-- Overriding versus overloading.
-- `this`, `super`, `final` and `static`.
-- Records and enums where appropriate.
-- Packages and visibility.
-- SOLID principles, cohesion, coupling and dependency inversion.
-- Basic UML/class relationship reading.
-
-**Practical work**
-- Model a simple account/customer domain using plain Java objects.
-- Refactor inheritance-heavy code toward composition where appropriate.
-- Define interfaces and multiple implementations.
-- Write tests for business behavior independently of frameworks.
-
-**Exit criteria**
-- Learner can design a small object model, explain trade-offs and avoid unnecessary inheritance.
-
-**Question-led coverage**
-- Interface versus abstract class.
-- Encapsulation versus abstraction.
-- Composition versus inheritance.
-- Compile-time versus runtime polymorphism.
-- Why favor composition over inheritance?
-- Explain SOLID with practical examples.
-- What makes a class immutable?
+**Outcome:** Model domains with cohesive classes and explain design trade-offs.
+**Coverage:** Classes/objects/constructors; encapsulation/access; inheritance/composition; polymorphism/dynamic dispatch; abstract classes/interfaces; overriding/overloading; this/super/final; records/enums; packages; SOLID, cohesion/coupling, UML and immutability; design patterns: Strategy, Factory, Builder, Adapter, Decorator, Observer and dependency injection.
+**Practice:** Model a synthetic account/customer domain; refactor inheritance-heavy code; apply patterns only where justified.
 
 ### Stage 3 — Core Java APIs and data handling
-
-**Topics**
-- Collections hierarchy and use cases.
-- List, Set, Map and Queue abstractions.
-- ArrayList versus LinkedList.
-- HashMap internals at an appropriate depth.
-- equals/hashCode contract.
-- Iteration, iterators and fail-fast behavior.
-- Generics, bounded types and wildcards.
-- Comparable and Comparator.
-- Exception hierarchy and custom exceptions.
-- try-with-resources.
-- Date/time API.
-- BigDecimal and precise decimal arithmetic.
-- Basic file and stream I/O.
-
-**Practical work**
-- Build an in-memory account registry and transaction lookup.
-- Choose collection types based on access patterns.
-- Implement sorting/filtering and duplicate detection.
-- Model monetary values using BigDecimal with explicit scale/rounding policy.
-- Parse and validate input files.
-
-**Exit criteria**
-- Learner can select standard library types intentionally and handle data/errors safely.
-
-**Question-led coverage**
-- How does HashMap work and handle collisions?
-- HashMap versus ConcurrentHashMap.
-- ArrayList versus LinkedList.
-- Why must equals and hashCode be consistent?
-- Checked versus unchecked exceptions.
-- When should exceptions not be used for control flow?
-- Why is BigDecimal preferred over floating point for money?
+**Outcome:** Select standard-library abstractions and handle data/failures safely.
+**Coverage:** Collections hierarchy; List/Set/Map/Queue; ArrayList/LinkedList; HashMap internals/collisions; equals/hashCode; iterators/fail-fast behavior; generics/bounds/wildcards; Comparable/Comparator; checked/unchecked/custom exceptions; try-with-resources; java.time; BigDecimal; file and stream I/O.
+**Practice:** In-memory account registry, transaction lookup, sorting/filtering, file parsing and monetary arithmetic.
 
 ### Stage 4 — Modern Java and functional programming
-
-**Topics**
-- Functional interfaces and lambda expressions.
-- Method references.
-- Stream pipeline: source, intermediate and terminal operations.
-- Lazy evaluation and short-circuiting.
-- map, flatMap, filter, reduce and collectors.
-- Optional and null-handling trade-offs.
-- Immutability and side-effect control.
-- Modern Java language features, including records, switch expressions and pattern matching as supported by the chosen JDK baseline.
-- Sequencing and compatibility awareness.
-
-**Practical work**
-- Transform transaction collections using streams.
-- Group and summarize transactions by account, date or type.
-- Refactor imperative code and compare readability/performance.
-- Use Optional only at appropriate API boundaries.
-
-**Exit criteria**
-- Learner can read and write functional-style Java without forcing streams into every problem.
-
-**Question-led coverage**
-- Stream versus Collection.
-- map versus flatMap.
-- Intermediate versus terminal operations.
-- findFirst versus findAny.
-- When should Optional be used or avoided?
-- Can a stream be reused?
-- What are the risks of parallel streams?
+**Outcome:** Use functional Java when it improves clarity.
+**Coverage:** Functional interfaces, lambdas, method references, Stream pipeline/laziness, map/flatMap/filter/reduce/collectors, Optional, immutability/side effects, records, switch expressions, pattern matching and version compatibility; parallel-stream trade-offs.
+**Practice:** Transform/group/summarize synthetic transactions; compare imperative and functional implementations.
 
 ### Stage 5 — Concurrency and JVM foundations
-
-**Topics**
-- Process versus thread.
-- Thread lifecycle and task execution.
-- Runnable, Callable, Future and ExecutorService.
-- Race conditions, visibility and atomicity.
-- synchronized, volatile, locks and atomic classes.
-- Deadlocks and thread safety.
-- Concurrent collections.
-- CompletableFuture fundamentals.
-- Heap, stack, metaspace and garbage collection concepts.
-- Class loading and runtime memory model at an introductory level.
-- Profiling and diagnosing basic memory/CPU issues.
-
-**Practical work**
-- Simulate concurrent account operations in an isolated exercise.
-- Reproduce a race condition and fix it.
-- Use an executor instead of creating unbounded threads.
-- Compose asynchronous tasks and handle failures.
-- Inspect a simple heap/thread diagnostic.
-
-**Exit criteria**
-- Learner can identify basic concurrency hazards and choose safer primitives for a bounded problem.
-
-**Question-led coverage**
-- Thread versus process.
-- synchronized versus volatile.
-- What is a race condition?
-- What is a deadlock and how can it be avoided?
-- How does ConcurrentHashMap differ from HashMap?
-- Heap versus stack.
-- How does garbage collection work at a high level?
-- Future versus CompletableFuture.
+**Outcome:** Identify concurrency hazards and explain runtime behavior.
+**Coverage:** Process/thread; Runnable/Callable/Future/ExecutorService; race conditions, visibility and atomicity; synchronized/volatile/locks/atomics; deadlocks; concurrent collections; CompletableFuture; heap/stack/metaspace; GC; class loading; Java Memory Model; profiling, thread and heap diagnostics.
+**Practice:** Reproduce/fix a race; use bounded executors; compose async tasks; inspect diagnostics.
 
 ### Stage 6 — Build tooling and engineering quality
-
-**Topics**
-- Maven project structure and lifecycle.
-- Dependencies, scopes and transitive dependencies.
-- Plugins, profiles and reproducible builds.
-- Gradle concepts as a comparison, not necessarily a second required build system.
-- Environment configuration and secrets hygiene.
-- Logging fundamentals and structured logs.
-- Unit testing with JUnit.
-- Assertions, test fixtures and test naming.
-- Mockito and test doubles.
-- Test boundaries: unit versus integration.
-- Static analysis, formatting and dependency hygiene.
-
-**Practical work**
-- Create a Maven-based Java project with clear package boundaries.
-- Add JUnit tests for core business logic.
-- Mock external collaborators where appropriate.
-- Configure repeatable test/build commands.
-- Introduce a failing test and debug it.
-
-**Exit criteria**
-- Learner can build and test a Java project from a clean checkout using documented commands.
-
-**Question-led coverage**
-- Maven lifecycle phases.
-- Dependency scope and transitive dependencies.
-- Unit versus integration tests.
-- Mock versus stub versus fake.
-- What should and should not be mocked?
-- How do you test exceptions?
-- What makes a test deterministic?
+**Outcome:** Build reproducible projects and useful automated tests.
+**Coverage:** Maven structure/lifecycle, scopes/transitive dependencies, plugins/profiles and reproducibility; Gradle comparison; config/secrets hygiene; structured logging; JUnit 5, Mockito, test doubles, unit/integration boundaries, static analysis and dependency hygiene.
+**Practice:** Maven project with clear boundaries, deterministic tests and clean-checkout commands.
 
 ### Stage 7 — SQL and persistence foundations
-
-**Topics**
-- Relational modeling, tables, keys and constraints.
-- Normalization and relationship cardinality.
-- SQL SELECT, INSERT, UPDATE and DELETE.
-- Joins, grouping, aggregation and subqueries.
-- Indexes and query plans.
-- Transactions and ACID.
-- Isolation levels and locking concepts.
-- Connection management and connection pools.
-- JDBC connections, statements, prepared statements and result sets.
-- SQL injection and parameterized queries.
-- Database migrations and schema evolution.
-
-**Practical work**
-- Model customers, accounts and transaction records in a relational database.
-- Write queries for balances/history in a deliberately simplified exercise.
-- Use JDBC with prepared statements.
-- Demonstrate transaction commit/rollback.
-- Inspect a query plan and add an appropriate index.
-
-**Exit criteria**
-- Learner can explain the database interaction lifecycle and write safe, understandable SQL.
-
-**Question-led coverage**
-- Primary key versus unique key.
-- Inner join versus left join.
-- What is an index and what are its trade-offs?
-- ACID properties.
-- Transaction isolation levels.
-- JDBC Statement versus PreparedStatement.
-- What is connection pooling?
-- How does SQL injection occur?
+**Outcome:** Model relational data and reason about correctness/performance.
+**Coverage:** Relational modelling/normalization; keys and constraints; SQL CRUD, joins, aggregation; indexes/query plans; ACID, isolation anomalies and locks; JDBC, PreparedStatement, transactions and connection pools; migration concepts. PostgreSQL is the primary teaching proposal; MySQL and MongoDB are comparisons.
+**Practice:** Synthetic account/transfer schema, query plans, constraints and transaction behavior.
 
 ### Stage 8 — Spring fundamentals and Spring Boot
-
-**Topics**
-- Why Spring exists and what problems it addresses.
-- Inversion of Control and Dependency Injection.
-- ApplicationContext and bean lifecycle.
-- Component scanning and configuration.
-- Stereotype annotations and bean registration.
-- Constructor injection and dependency boundaries.
-- Configuration properties and profiles.
-- Spring Boot auto-configuration and starters.
-- Application startup and configuration precedence.
-- Layering and package/module organization.
-- Dependency management and supported version compatibility.
-
-**Practical work**
-- Convert a plain Java service into a Spring-managed application.
-- Configure beans using constructor injection.
-- Externalize configuration.
-- Build a small Spring Boot application with a health endpoint.
-- Test application-context wiring.
-
-**Exit criteria**
-- Learner can explain how Spring creates and wires application objects and can structure a small Boot application.
-
-**Question-led coverage**
-- What is IoC and DI?
-- BeanFactory versus ApplicationContext.
-- What is a Spring bean lifecycle?
-- @Component versus @Service versus @Repository.
-- Constructor injection versus field injection.
-- How does Spring Boot auto-configuration work?
-- What are Spring profiles?
+**Outcome:** Explain the Spring container and build a structured Boot application.
+**Coverage:** Spring Core, IoC/DI, BeanFactory/ApplicationContext, bean scopes/lifecycle, component scanning, constructor injection, annotations, configuration properties/profiles, starters and conditional auto-configuration, AOP/proxies, application layers and Spring MVC foundations.
+**Practice:** Layered application; inspect bean wiring/auto-configuration; environment configuration; demonstrate AOP and proxy limitations.
 
 ### Stage 9 — REST API engineering
+**Outcome:** Deliver validated, documented and testable HTTP APIs.
+**Coverage:** Resource modelling; HTTP methods/status/headers; controllers/services/repositories; DTOs; validation and exception handling; filters/interceptors/argument resolvers; pagination/sorting; versioning; idempotency; OpenAPI/Swagger; Spring MVC lifecycle; Spring Boot Test and MockMvc.
+**Practice:** Synthetic account API with consistent errors, pagination, docs and integration tests.
 
-**Topics**
-- Resource-oriented API design.
-- HTTP methods, status codes and headers.
-- Request/response DTOs and domain models.
-- Controllers, services and repositories.
-- Validation and binding.
-- Centralized exception handling and consistent error responses.
-- Pagination, filtering and sorting.
-- API versioning and backward compatibility.
-- OpenAPI documentation.
-- Idempotent HTTP operations and safe retries.
-- Integration testing of web endpoints.
-
-**Practical work**
-- Build a CRUD API for a non-financial practice domain first.
-- Add validation and centralized error handling.
-- Add pagination and sorting.
-- Document endpoints with OpenAPI.
-- Test success, validation, not-found and conflict responses.
-
-**Exit criteria**
-- Learner can design and test a predictable REST API with clear contracts.
-
-**Question-led coverage**
-- PUT versus PATCH.
-- POST versus PUT idempotency.
-- Common HTTP status-code choices.
-- DTO versus entity.
-- How does validation work in Spring?
-- ControllerAdvice and exception handling.
-- Offset versus cursor pagination.
-- How should APIs evolve without breaking clients?
-
-### Stage 10 — Persistence with JDBC, JPA and Hibernate
-
-**Topics**
-- JDBC revisited and abstraction trade-offs.
-- ORM concepts and object-relational impedance mismatch.
-- JPA specification versus Hibernate implementation.
-- Entity lifecycle and persistence context.
-- Entity mapping and relationships.
-- Fetch types and N+1 query problem.
-- Cascades and orphan removal.
-- JPQL and native queries.
-- Dirty checking and flush behavior.
-- Transaction boundaries and propagation.
-- Optimistic and pessimistic locking.
-- Repository abstractions.
-- Database migrations and test database strategy.
-
-**Practical work**
-- Persist the practice domain using JPA/Hibernate.
-- Compare a JDBC query with an ORM-based implementation.
-- Detect and fix an N+1 query.
-- Add transaction boundaries and rollback tests.
-- Reproduce and handle a concurrent-update conflict.
-
-**Exit criteria**
-- Learner can explain what the ORM is doing and recognize when direct SQL or JDBC may be more appropriate.
-
-**Question-led coverage**
-- JPA versus Hibernate.
-- Entity states: transient, managed, detached and removed.
-- Lazy versus eager loading.
-- What is the N+1 problem?
-- save versus saveAndFlush.
-- @Transactional behavior and proxy limitations.
-- Optimistic versus pessimistic locking.
-- First-level versus second-level cache.
+### Stage 10 — JDBC, JPA, Hibernate and persistence patterns
+**Outcome:** Understand persistence context, ORM trade-offs and transaction correctness.
+**Coverage:** JDBC versus ORM; JPA versus Hibernate; Spring Data JPA; entity lifecycle; relationships; lazy/eager fetching and N+1; JPQL/native SQL; dirty checking/flush; transaction boundaries/propagation; optimistic/pessimistic locking; batching; migrations; query tuning; MongoDB document modelling and consistency comparison.
+**Practice:** Persist synthetic domain; detect/fix N+1; compare repository, JPQL and JDBC; test locks and transaction boundaries.
 
 ### Stage 11 — Security and application correctness
+**Outcome:** Protect resources and enforce authorization at trusted boundaries.
+**Coverage:** Threat modelling; authn/authz; Spring Security filter chain; password hashing; sessions/tokens/JWT validation; OAuth 2.0/OIDC; Keycloak as a possible provider; roles/authorities/RBAC; request/method authorization; CORS/CSRF; input validation/encoding; secrets; service identity and audit logs.
+**Practice:** Secure API routes, test role boundaries and document trust assumptions.
 
-**Topics**
-- Security principles and threat modeling basics.
-- Authentication versus authorization.
-- Password hashing and credential handling.
-- Session and token-based authentication concepts.
-- Spring Security filter chain.
-- Roles, authorities and method/route protection.
-- Input validation and output encoding.
-- CORS and CSRF concepts.
-- Secrets and configuration management.
-- Least privilege and service-to-service identity.
-- Audit logging and sensitive-data handling.
-- Secure error responses and dependency updates.
-
-**Practical work**
-- Secure selected API routes.
-- Implement role-based authorization.
-- Add negative tests for unauthenticated and unauthorized requests.
-- Store configuration outside source control.
-- Review logs for accidental sensitive-data exposure.
-
-**Exit criteria**
-- Learner can describe and test a basic security boundary rather than relying on frontend visibility.
-
-**Question-led coverage**
-- Authentication versus authorization.
-- How does Spring Security filter chain work?
-- Role versus authority.
-- JWT trade-offs and validation.
-- CORS versus CSRF.
-- Why hash passwords instead of encrypting them?
-- Why is authorization required on the server?
-
-### Stage 12 — Distributed systems and messaging
-
-**Topics**
-- Modular monolith versus microservices.
-- Domain boundaries and bounded contexts.
-- Synchronous HTTP communication and failure modes.
-- Message brokers and asynchronous event handling.
-- Event schema and compatibility.
-- At-least-once delivery and duplicate messages.
-- Idempotent consumers.
-- Retry, timeout, backoff and dead-letter handling.
-- Transactional outbox pattern.
-- Sagas and compensating actions.
-- Eventual consistency and read projections.
-- Service discovery and configuration concepts.
-- Avoiding distributed monoliths and premature service splitting.
-
-**Practical work**
-- Begin with a modular monolith and explicit module boundaries.
-- Add an asynchronous notification workflow.
-- Demonstrate duplicate event delivery and idempotent handling.
-- Add an outbox-based publication exercise only after transactional fundamentals are understood.
-- Model a failure and recovery path.
-
-**Exit criteria**
-- Learner can explain why and when asynchronous communication is useful and reason about duplicate delivery and partial failure.
-
-**Question-led coverage**
-- Monolith versus microservices.
-- Synchronous versus asynchronous communication.
-- What is eventual consistency?
-- At-most-once versus at-least-once delivery.
-- Why must consumers be idempotent?
-- What problem does the transactional outbox solve?
-- What is a saga?
-- Retry versus compensation.
+### Stage 12 — Distributed systems, microservices and messaging
+**Outcome:** Choose boundaries and communication patterns based on failure, consistency and operational costs.
+**Coverage:** Monolith/modular monolith/microservices; DDD/bounded contexts; database-per-service; API Gateway; discovery/config/load balancing; REST/OpenFeign/WebClient/gRPC; Kafka/RabbitMQ/ActiveMQ; Spring Cloud Stream; sync/async; event-driven design; delivery semantics/schema compatibility; idempotent consumers; retries/timeouts/DLQ; Outbox; Saga orchestration/choreography; distributed transactions and eventual consistency.
+**Practice:** Begin with modular boundaries; add async workflows only when a concrete requirement justifies them. Compare alternatives without deploying all of them.
 
 ### Stage 13 — Resilience, observability and performance
-
-**Topics**
-- Timeouts, retries, exponential backoff and jitter.
-- Circuit breakers and bulkheads.
-- Rate limiting and backpressure concepts.
-- Health, readiness and liveness.
-- Structured logs and correlation/trace identifiers.
-- Metrics, traces and service-level indicators.
-- Distributed tracing fundamentals.
-- JVM/application profiling.
-- Database query performance and connection pool monitoring.
-- Cache fundamentals and invalidation risks.
-- Capacity, bottleneck and load-testing basics.
-- Incident diagnosis and runbooks.
-
-**Practical work**
-- Introduce a controlled downstream failure and observe recovery behavior.
-- Add request correlation across service boundaries.
-- Add health checks and useful metrics.
-- Profile a deliberately inefficient query or code path.
-- Write a short incident investigation and remediation note.
-
-**Exit criteria**
-- Learner can explain how to detect, diagnose and mitigate common application failures.
-
-**Question-led coverage**
-- Liveness versus readiness.
-- Why can retries amplify an outage?
-- What is a circuit breaker?
-- Logs versus metrics versus traces.
-- What is a correlation ID?
-- How do you find a slow SQL query?
-- What are cache invalidation trade-offs?
+**Outcome:** Diagnose partial failure, load and production behavior.
+**Coverage:** Timeouts, retry/backoff/jitter, circuit breakers, bulkheads, rate limiting, backpressure, idempotency, Resilience4j; Redis/distributed cache and Caffeine/local cache; cache-aside/invalidation; health/readiness/liveness; structured logs, metrics, Prometheus/Grafana, OpenTelemetry traces, correlation IDs; profiling, DB/pool monitoring, load/capacity tests and runbooks.
+**Practice:** Add bounded resilience, cache a read path, instrument a workflow and investigate a degraded dependency.
 
 ### Stage 14 — Containers, CI/CD and deployment
-
-**Topics**
-- Docker images, containers, layers and registries.
-- Dockerfile fundamentals and multi-stage builds.
-- Container security and non-root execution.
-- Docker Compose for local multi-service development.
-- Environment configuration and secret injection.
-- CI pipeline stages: build, test, static analysis and image validation.
-- Artifact versioning and immutable image tags.
-- CD, environment promotion and approval gates.
-- Deployment strategies and rollback.
-- Database migration safety.
-- Backups and recovery fundamentals.
-- Kubernetes concepts as an advanced extension, not a prerequisite for the first production-minded application.
-
-**Practical work**
-- Containerize the Spring Boot application.
-- Run the app and required dependencies locally with Docker Compose.
-- Build and test in CI.
-- Publish or retain a versioned image artifact in a controlled pipeline.
-- Document deployment, health verification and rollback steps.
-
-**Exit criteria**
-- Learner can reproduce a tested application environment and explain how a change moves safely from commit to deployment.
-
-**Question-led coverage**
-- Image versus container.
-- Docker layer caching.
-- Multi-stage Docker builds.
-- Docker Compose use cases.
-- CI versus CD.
-- Why immutable image tags?
-- Readiness checks and graceful shutdown.
-- How should database migrations be deployed safely?
+**Outcome:** Package, validate, release and operate repeatably.
+**Coverage:** Docker images/layers, multi-stage and non-root images, Compose, config/secrets, GitHub Actions CI, immutable artifacts, CD/environment promotion, migration safety, rollback, backups, deployment strategies, Kubernetes concepts and K3s comparison.
+**Practice:** Containerize app, run dependencies with Compose, automate tests/builds and document rollback. Kubernetes is an advanced extension, not a capstone prerequisite.
 
 ### Stage 15 — Paynex capstone integration
+**Outcome:** Apply the course to a coherent backend domain and explain its design/operational trade-offs.
+**Milestones:** P0 domain orientation; P1 modular app foundation; P2 relational persistence; P3 REST APIs; P4 financial correctness; P5 security; P6 async workflows; P7 resilience/observability; P8 delivery and architecture review.
+**Coverage:** Domain boundaries; synthetic customers/accounts/transfers/ledger; money/currency; invariants; concurrency/idempotency; audit/reconciliation; authorization; Outbox/events; testing; observability; deployment and architecture docs.
+**Safety boundary:** Paynex is a separate educational simulation. Use synthetic data only; never connect to real funds, payment rails, card data or real customer credentials. Do not represent it as a production banking system or compliant financial service. Paynex's repository is authoritative for its domain invariants and architecture decisions.
 
-Paynex is a separate educational simulation. It must never connect to real funds, real payment rails, real card data or real customer credentials, and must not claim production banking or regulatory compliance.
+## Technology stack proposal and decision status
 
-The capstone should apply concepts progressively rather than asking learners to build a large microservices system before they understand the underlying Java, persistence and transaction concepts.
+These are teaching reference proposals, not silently approved implementation mandates. See [Java technology decision matrix](java-technology-decision-matrix.md).
 
-**Proposed capstone milestones**
-
-| Milestone | Paynex learning outcome | Bytewise prerequisite |
+| Area | Primary proposal | Alternatives to understand |
 |---|---|---|
-| P0 — Domain orientation | Understand synthetic customers, accounts, transfers and financial invariants | OOP, modeling, collections |
-| P1 — Core application | Implement a modular Java application with clear domain/service boundaries | Java, OOP, testing |
-| P2 — Persistence | Persist domain data with relational constraints and transactions | SQL, JDBC, JPA |
-| P3 — API layer | Expose validated REST endpoints and consistent error contracts | Spring Boot, REST |
-| P4 — Financial correctness | Model exact money, balanced records, idempotency and concurrency safeguards | BigDecimal, transactions, locking, tests |
-| P5 — Security | Protect APIs and enforce server-side permissions | Spring Security |
-| P6 — Asynchronous workflows | Add notifications/events with duplicate handling and recovery | Messaging, outbox, idempotent consumers |
-| P7 — Operability | Add logs, metrics, health checks and resilience | Observability, resilience |
-| P8 — Delivery | Containerize, automate CI and document deployment/rollback | Docker, CI/CD |
+| Language/runtime | Java 21 LTS candidate | Java 25 LTS |
+| Framework | Spring Framework / Spring Boot | Quarkus, Micronaut |
+| Database | PostgreSQL | MySQL, MongoDB for document cases |
+| Persistence | Spring Data JPA / Hibernate | JDBC, jOOQ |
+| Cache | Redis | Caffeine, Hazelcast |
+| Search | Elasticsearch | OpenSearch |
+| Messaging | RabbitMQ | Kafka, ActiveMQ, cloud messaging |
+| API Gateway | Spring Cloud Gateway | Kong, NGINX |
+| Service discovery | Eureka | Consul, Kubernetes DNS |
+| Security/identity | Spring Security, Keycloak | Other OAuth/OIDC providers |
+| Resilience | Resilience4j | Explicit timeout/retry/bulkhead patterns |
+| Testing | JUnit 5, Mockito | Testcontainers, WireMock, contract testing |
+| Containers | Docker / Compose | Podman |
+| Orchestration | Kubernetes | K3s |
+| CI/CD | GitHub Actions | Jenkins |
+| Metrics/dashboard | Prometheus + Grafana | VictoriaMetrics |
+| Tracing | OpenTelemetry | Jaeger backend |
+| API docs | OpenAPI / Swagger | Spring REST Docs |
+| Build | Maven | Gradle |
+| Version control | Git + GitHub | GitLab |
 
-Milestones and service boundaries are intentionally provisional. Start with a modular monolith unless a specific learning objective justifies extracting a service. The capstone is not a reason to introduce distributed complexity prematurely.
+Open decisions: JDK baseline/support window; Spring Boot version; PostgreSQL version; build-tool policy; capstone messaging implementation; whether Keycloak is hands-on or comparative; deployment target. Resolve through ADRs before implementation.
 
-The Paynex repository remains authoritative for its domain model, invariants, architecture and technical decisions. Bytewise should link to those documents rather than duplicate them.
+## How alternatives must be taught
 
-## 5. Question-led learning track
+For each significant choice explain: what it is; the problem addressed; internal operation; why it exists; when to use/avoid; strengths, weaknesses, cost and failure modes; real-world fit; and why the primary capstone option was selected. Do not implement every alternative, but do not leave theory gaps.
 
-Question-led content is not a second, unrelated syllabus. It reinforces the practical curriculum and provides an interview-oriented route through the same concepts.
+## Learning-platform capabilities
 
-### 5.1 Organization
+- Topic-wise question banks and curated categories.
+- Roadmap with all 16 stages, prerequisites, outcomes and honest availability.
+- Reusable 7-, 30-, 60- and 90-day study plans.
+- Daily challenge: one question/exercise per day; streak history requires later learner-state persistence.
+- Curated resources with source/version/review metadata.
+- Practical path: Learning Path → Stage → Lesson → Exercise.
+- Learner dashboard, bookmarks and activity heatmap; these depend on identity and durable learner state and are deferred.
 
-Use the approved taxonomy definitions:
+These are product capabilities, not claims they are already implemented. Bytewise does not include hosted arbitrary code execution in the initial scope.
 
-- Technology: Java.
-- Subject: optional broad grouping, not a required hierarchy level.
-- Topic: canonical concept being taught.
-- Category: curated ordered question collection.
-- Question: one rich learning resource with one primary topic and optional secondary topics.
+## Question and lesson authoring standard
 
-Suggested Java categories (curated collections):
+Follow [Learning Content Standards](../CONTENT_STANDARDS.md) and the [logical content contract](../design/content-data-contract.md). A question page should include only useful sections: problem/short answer; objectives/prerequisites; mental model; internals/flow; diagram; code and expected output; testing; mistakes/edge cases; trade-offs; performance/security/operations; real-world example; explained follow-ups; summary/references/version notes. Exercises must state scenario, objective, prerequisites, requirements, constraints, acceptance criteria and validation.
 
-1. Java Basics
-2. Object-Oriented Programming
-3. Core Java and Collections
-4. Exceptions and Generics
-5. Modern Java and Streams
-6. Concurrency and JVM
-7. Build Tools and Testing
-8. SQL and JDBC
-9. Spring Core and Spring Boot
-10. REST API Development
-11. JPA and Hibernate
-12. Spring Security
-13. Transactions and Data Integrity
-14. Microservices and Messaging
-15. Resilience and Observability
-16. Docker and CI/CD
+## Content status and release policy
 
-These categories may overlap intentionally. A question can appear in multiple collections without duplicating its content.
+The curriculum and inventory are planning documents. Stage 0–1 answers remain drafts until reviewed. New prompts are not complete answers. Public content requires complete material, metadata, references, version context, technical/editorial review and explicit publication approval. The application catalogue is unchanged by this documentation work.
 
-### 5.2 Representative question coverage by topic
+## Authoring sequence
 
-| Topic | Representative questions |
-|---|---|
-| Java runtime | JDK/JRE/JVM; compilation and bytecode; class loading |
-| Types and semantics | Primitive/reference types; pass-by-value; String immutability |
-| OOP | Encapsulation; abstraction; inheritance/composition; polymorphism |
-| Object contracts | equals/hashCode; immutability; records |
-| Collections | List/Set/Map; HashMap internals; ConcurrentHashMap |
-| Generics | Bounds; wildcards; type erasure |
-| Exceptions | Checked/unchecked; custom exceptions; exception propagation |
-| Functional Java | Lambdas; functional interfaces; map/flatMap; Optional |
-| Concurrency | Thread safety; synchronization; volatile; deadlocks; executors |
-| JVM | Heap/stack; garbage collection; memory diagnostics |
-| Build/test | Maven lifecycle; JUnit; Mockito; unit/integration testing |
-| SQL/JDBC | ACID; isolation; indexes; PreparedStatement; connection pools |
-| Spring core | IoC; DI; bean lifecycle; auto-configuration |
-| REST | HTTP methods; status codes; DTOs; validation; pagination |
-| Persistence | JPA/Hibernate; entity lifecycle; N+1; locking; transactions |
-| Security | Filter chain; JWT; roles/authorities; CORS/CSRF |
-| Distributed systems | Idempotency; outbox; saga; eventual consistency |
-| Operations | Retries; circuit breaker; observability; Docker; CI/CD |
+1. Close version decisions and review Stage 0–1.
+2. Author Stages 2–5.
+3. Author Stages 6–7.
+4. Author Stages 8–11.
+5. Author Stages 12–14.
+6. Author Stage 15 with Paynex milestones.
+7. Validate examples/references and map approved content to application fixtures.
 
-Each representative question should be authored as a complete learning page, not just a short answer. The content standard applies: clear explanation, mental model, examples, testing/validation where relevant, common mistakes, best practices, follow-ups, real-world relevance and version context.
+## Related documents
 
-### 5.3 Difficulty progression
-
-Use difficulty as an indication of expected reasoning, not as a proxy for content length:
-
-- **Beginner:** identify, define, explain and apply a concept in a small example.
-- **Intermediate:** compare alternatives, trace behavior, debug issues and apply concepts in a realistic feature.
-- **Advanced:** reason about performance, concurrency, failure modes, trade-offs and production constraints.
-
-A question may have a beginner explanation and advanced follow-ups. Do not force every concept into exactly one difficulty band.
-
-## 6. Practical learning lesson template
-
-Each lesson should define:
-
-- Stage, module and canonical topic references.
-- Title and short purpose.
-- Learner level and prerequisites.
-- Measurable learning outcomes.
-- Estimated effort, distinguishing reading time from hands-on time.
-- Concept explanation and mental model.
-- Worked example(s).
-- Testing or validation approach.
-- Common mistakes and debugging guidance.
-- Exercise(s) with explicit requirements and acceptance criteria.
-- Extension challenge where useful.
-- Related question pages.
-- Paynex milestone link, if applicable.
-- References and applicable Java/Spring/database/tool versions.
-
-An exercise should be independently understandable and testable. Include expected behavior, constraints, edge cases and a suggested validation strategy. Do not require Paynex for every early Java exercise.
-
-## 7. Assessment and completion model
-
-Proposed assessment types:
-
-- Knowledge checks: short questions that verify understanding.
-- Code reading: predict output or identify behavior.
-- Debugging: diagnose and correct a broken example.
-- Implementation exercises: build a small, bounded feature.
-- Design reasoning: explain a trade-off or choose an appropriate abstraction.
-- Capstone acceptance: demonstrate a Paynex milestone against explicit criteria.
-
-Completion should be explicit and meaningful. Merely opening a question or lesson must not count as mastery. The product-level rules for completion, retries and assessment scoring remain subject to the learner-progress design.
-
-## 8. Course sequencing and workload
-
-This document defines sequence, not calendar duration.
-
-Do not publish a fixed number of weeks or hours until:
-- the depth of each lesson and exercise is estimated;
-- prerequisite relationships are checked;
-- the expected learner profile is confirmed;
-- the amount of Paynex work per milestone is known;
-- review and practice time are included, not just reading time.
-
-When scheduling is designed, distinguish estimated reading time, guided practice time and independent project time. A learner should be able to follow the path at a self-paced speed.
-
-## 9. Content quality and technical versioning
-
-- Start with a supported modern Java LTS baseline selected in a separate technology decision.
-- Pin Java, Spring Boot, Maven, database and major library versions in runnable examples.
-- Do not mix incompatible versions in a single lesson without clearly explaining the migration.
-- Prefer official Java, Spring, Maven, JUnit and database documentation as primary references.
-- Review security, concurrency, persistence and financial-correctness content especially carefully.
-- Label simplified examples and state what must change before production use.
-- Avoid teaching microservices, distributed transactions or Kubernetes as default solutions to simple problems.
-- Keep Paynex financial examples synthetic and educational.
-
-## 10. Dependencies and open decisions
-
-Before this curriculum is approved, resolve or explicitly defer:
-
-1. The target learner baseline: absolute programming beginner or developer new to Java. This proposal assumes a developer with general programming experience who is new to Java.
-2. The exact JDK LTS baseline and supported language features.
-3. Whether Maven is the single required build tool, with Gradle as optional comparison.
-4. The database and version used for SQL/JDBC/JPA exercises.
-5. The Spring Boot baseline and compatibility matrix.
-6. Whether Java certification-style questions are in scope or whether the focus remains practical engineering and interviews.
-7. Which stages and lessons are MVP versus later advanced material.
-8. How much of Paynex is required for course completion.
-9. Whether the learner can choose a question-led route independently or is guided through the practical path.
-10. Estimated course workload and optional weekly plans.
-11. Assessment and completion rules.
-12. Whether Kubernetes remains an optional advanced extension.
-
-## 11. Approval gates
-
-This curriculum can be approved in stages:
-
-- **Curriculum structure:** stage order, learning outcomes and beginner-to-production progression.
-- **Question map:** categories, topics, representative questions and cross-links.
-- **Practical path:** lessons, exercises, prerequisites and exit criteria.
-- **Paynex integration:** milestones, dependencies and simulation safety.
-- **Release scope:** MVP lessons/questions versus later expansion.
-- **Workload:** estimates and optional schedule after content depth is known.
-
-Approval of this curriculum does not approve application implementation. Content contracts, technology decisions, engineering standards, data/API design and implementation readiness remain separate gates.
-
-## 12. Related documents
-
-- [Product requirements](../PRODUCT_REQUIREMENTS.md)
+- [Java technology decision matrix](java-technology-decision-matrix.md)
+- [Complete Java question inventory](content/java-question-inventory.md)
 - [Learning content standards](../CONTENT_STANDARDS.md)
-- [Content taxonomy and relationships](../design/content-taxonomy-and-relationships.md)
-- [Content data contract](../design/content-data-contract.md)
-- [Information architecture and user journeys](../design/information-architecture-and-user-journeys.md)
-- Paynex [product requirements](https://github.com/jaspreetsingh2701-cloud/paynex/blob/main/docs/PRODUCT_REQUIREMENTS.md)
-- Paynex [domain model](https://github.com/jaspreetsingh2701-cloud/paynex/blob/main/docs/DOMAIN_MODEL.md)
+- [Logical content contract](../design/content-data-contract.md)
+- [Project scope and progress](../delivery/project-status-and-roadmap.md)
