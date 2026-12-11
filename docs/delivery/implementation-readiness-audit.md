@@ -13,7 +13,7 @@ related_adrs: [0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
 
 This audit consolidates approved decisions, implementation progress, remaining validation and milestone authorization boundaries.
 
-**Lifecycle: Approved source of truth.** Gates A–D planning is approved. M0 engineering foundation is merged. The owner explicitly authorized the M1 public Java question slice on 2026-12-10; it is implemented in PR #47 with automated CI green. Manual WCAG 2.2 AA assistive-technology review remains before final M1 acceptance; M2 and later milestones remain separately gated.
+**Lifecycle: Approved source of truth.** Gates A–D planning is approved. M0 engineering foundation is merged. The owner explicitly authorized the M1 public Java question slice on 2026-12-10; it is merged in PR #47 with automated CI green. Manual WCAG 2.2 AA assistive-technology review remains before final M1 acceptance. The owner has separately authorized M1.1 global public experience; M2 and later milestones remain gated.
 
 ## 2. Gate status
 
@@ -181,7 +181,7 @@ These are boundary responsibilities, not a demand to create every folder or abst
 - All changes use feature branches and PRs targeting `main`; no direct commits to `main`.
 - The owner reviews and merges PRs. Do not merge on the owner's behalf without an explicit request.
 - Documentation approval alone is not implementation authorization; the owner's explicit M1 authorization for the public Java question slice is recorded in this audit.
-- M1 may implement only the approved public Java question slice: Java landing, one Java Fundamentals collection, ordered question navigation, the existing pass-by-value exemplar, mock-first published-content reads and responsive/accessibility states. It must not introduce persistence, authentication, admin authoring, learner state, search infrastructure, Paynex integration, hosted services or code execution. M2+ work requires separate milestone authorization.
+- M1 may implement only the approved public Java question slice: Java landing, one Java Fundamentals collection, ordered question navigation, the existing pass-by-value exemplar, mock-first published-content reads and responsive/accessibility states. It must not introduce persistence, authentication, admin authoring, learner state, search infrastructure, Paynex integration, hosted services or code execution.\n- M1.1 is separately authorized for the shared public header/navigation, anonymous search over currently available published catalogue fixtures, basic approved filters, empty/no-results states and light/dark/system theme. It must not introduce database/search infrastructure, authentication, learner state, admin functionality, unpublished content, unavailable navigation destinations, Paynex integration, hosted services or code execution.\n- M2+ work requires separate milestone authorization.
 - Implementation status and verification evidence must be recorded separately from document approval.
 
 ## 8. Final readiness checklist
@@ -198,4 +198,5 @@ These are boundary responsibilities, not a demand to create every folder or abst
 - [x] Owner explicitly authorizes M1 public Java question-slice implementation on 2026-12-10; implementation is in PR #47 with automated CI green.
 - [ ] Complete manual WCAG 2.2 AA review with assistive technology before marking M1 fully accepted.
 
-**Current decision: Gates A–D planning is approved; M0 foundation is merged; M1 public Java question-slice implementation is explicitly authorized. M2 and later milestones remain separately gated.**
+**Current decision: Gates A–D planning is approved; M0 is merged; M1 is merged in PR #47 with manual WCAG 2.2 AA review outstanding; M1.1 global public experience is explicitly authorized and in progress. M2 and later milestones remain separately gated.**
+\n\n## 9. M1.1 authorization and traceability\n\nM1.1 is authorized by the product owner on 2026-12-10 to close the approved shared public-experience requirements that were outside the M1 question-content slice. Its scope, requirement traceability, boundaries and acceptance criteria are maintained in [M1.1 — Global public experience](m1-1-global-public-experience.md). M1.1 uses the existing mock catalogue and server-rendered search; it does not authorize M2 persistence, identity, learner state, admin CMS, search infrastructure or deployment.\n
