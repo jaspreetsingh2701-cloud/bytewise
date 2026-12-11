@@ -171,7 +171,19 @@ hello-bytewise/
   out/
 ```
 
-The exact layout depends on the build tool and project convention. In a simple command-line example, you can compile into `out`:
+The exact layout depends on the build tool and project convention. First create the output directory (the compiler does not create it for you):
+
+```bash
+mkdir -p out
+```
+
+In PowerShell, use:
+
+```powershell
+New-Item -ItemType Directory -Force out
+```
+
+Then compile and launch:
 
 ```bash
 javac -d out src/HelloBytewise.java
