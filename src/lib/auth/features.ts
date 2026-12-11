@@ -1,3 +1,11 @@
+type AuthEnvironment = {
+  BYTEWISE_AUTH_ENABLED?: string;
+  BYTEWISE_SIGNUP_ENABLED?: string;
+  BYTEWISE_SIGNIN_ENABLED?: string;
+  BYTEWISE_SITE_URL?: string;
+  NODE_ENV?: string;
+};
+
 export type AuthFeatures = {
   enabled: boolean;
   signupEnabled: boolean;
@@ -9,7 +17,7 @@ export type AuthFeatures = {
  * values fail closed, keeping public learning available by default.
  */
 export function getAuthFeatures(
-  env: NodeJS.ProcessEnv = process.env,
+  env: AuthEnvironment = process.env,
 ): AuthFeatures {
   const enabled = env.BYTEWISE_AUTH_ENABLED === 'true';
 
