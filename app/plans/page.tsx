@@ -52,7 +52,7 @@ export default function PlansPage() {
               {Math.ceil(total / plan.days)} questions/day on average
             </p>
             <Link
-              href={\`/plans/\${plan.slug}\`}
+              href={`/plans/${plan.slug}`}
               className="mt-6 inline-flex rounded-lg bg-slate-950 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:bg-white dark:text-slate-950"
             >
               View schedule
