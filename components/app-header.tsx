@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { signOut } from '@/app/auth/actions';
+import { signOut } from '../app/auth/actions';
 import { createClient } from '@/lib/supabase/server';
 import { ThemeToggle } from './theme-toggle';
 
