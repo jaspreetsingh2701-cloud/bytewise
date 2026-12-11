@@ -17,7 +17,7 @@ test('sign-up page exposes account creation fields and email confirmation guidan
 
   await expect(page.getByRole('heading', { name: 'Create your Bytewise account' })).toBeVisible();
   await expect(page.getByLabel('Email address')).toHaveAttribute('type', 'email');
-  await expect(page.getByLabel('Password')).toHaveAttribute('minlength', '8');
+  await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('minlength', '8');
   await expect(page.getByLabel('Confirm password')).toHaveAttribute('minlength', '8');
   await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
