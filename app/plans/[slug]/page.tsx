@@ -33,10 +33,18 @@ export default async function StudyPlanDetailPage({ params }: Props) {
   return (
     <main className="mx-auto min-h-[70vh] max-w-5xl px-6 py-10 sm:py-14">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
-        <Link href="/plans" className="hover:text-sky-700">Plans</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
+        <Link href="/plans" className="hover:text-sky-700">
+          Plans
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">{plan.name}</span>
       </nav>
       <header className="mt-8 max-w-3xl">
@@ -62,7 +70,9 @@ export default async function StudyPlanDetailPage({ params }: Props) {
               <span>Day {day.number}</span>
               <span className="text-sm font-normal text-slate-500">
                 {day.questions.length} questions{' '}
-                <span aria-hidden="true" className="ml-2 group-open:rotate-180">⌄</span>
+                <span aria-hidden="true" className="ml-2 group-open:rotate-180">
+                  ⌄
+                </span>
               </span>
             </summary>
             <ol className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">

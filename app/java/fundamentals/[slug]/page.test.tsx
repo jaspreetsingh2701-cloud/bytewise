@@ -10,7 +10,9 @@ afterEach(() => {
 describe('Java question page', () => {
   it('pre-renders every published question prompt', () => {
     expect(generateStaticParams()).toHaveLength(222);
-    expect(generateStaticParams()).toEqual(javaQuestions.map((question) => ({ slug: question.slug })));
+    expect(generateStaticParams()).toEqual(
+      javaQuestions.map((question) => ({ slug: question.slug })),
+    );
   });
 
   it('renders the complete pass-by-value exemplar and its in-page navigation', async () => {

@@ -4,7 +4,8 @@ import { javaQuestions } from '../../src/modules/content/java-catalogue';
 
 export const metadata = {
   title: 'Roadmaps | Bytewise',
-  description: 'Follow structured technology roadmaps from fundamentals to production-level engineering.',
+  description:
+    'Follow structured technology roadmaps from fundamentals to production-level engineering.',
 };
 
 export default function RoadmapsPage() {
@@ -13,8 +14,12 @@ export default function RoadmapsPage() {
   return (
     <main className="mx-auto min-h-[70vh] max-w-7xl px-6 py-12 sm:py-16">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">Roadmaps</span>
       </nav>
       <header className="mt-8 max-w-3xl">

@@ -11,10 +11,18 @@ export default function JavaRoadmapPage() {
   return (
     <main className="mx-auto min-h-[70vh] max-w-6xl px-6 py-10 sm:py-14">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
-        <Link href="/roadmaps" className="hover:text-sky-700">Roadmaps</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
+        <Link href="/roadmaps" className="hover:text-sky-700">
+          Roadmaps
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">Java</span>
       </nav>
       <header className="mt-8 max-w-3xl">
@@ -35,8 +43,7 @@ export default function JavaRoadmapPage() {
       <ol className="relative mt-10 space-y-4 border-l border-slate-200 pl-6 dark:border-slate-800">
         {javaQuestionStages.map((stage) => {
           const questions = javaQuestions.filter(
-            (question) =>
-              question.stageNumber === stage.number && question.status === 'published',
+            (question) => question.stageNumber === stage.number && question.status === 'published',
           );
           const first = questions[0];
 

@@ -84,15 +84,20 @@ const resourceGroups = [
 
 export const metadata = {
   title: 'Resources | Bytewise',
-  description: 'A curated library of official Java, Spring, testing, build and database documentation.',
+  description:
+    'A curated library of official Java, Spring, testing, build and database documentation.',
 };
 
 export default function ResourcesPage() {
   return (
     <main className="mx-auto min-h-[70vh] max-w-7xl px-6 py-12 sm:py-16">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">Resources</span>
       </nav>
       <header className="mt-8 max-w-3xl">
@@ -129,7 +134,9 @@ export default function ResourcesPage() {
                     className="font-semibold text-sky-700 underline-offset-4 hover:underline dark:text-sky-400"
                   >
                     {resource.label}
-                    <span className="ml-1" aria-hidden="true">↗</span>
+                    <span className="ml-1" aria-hidden="true">
+                      ↗
+                    </span>
                   </a>
                   <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                     {resource.detail}

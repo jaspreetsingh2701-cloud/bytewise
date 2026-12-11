@@ -13,8 +13,12 @@ export default function CategoriesPage() {
   return (
     <main className="mx-auto min-h-[70vh] max-w-7xl px-6 py-12 sm:py-16">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">Categories</span>
       </nav>
       <header className="mt-8 max-w-3xl">
@@ -48,14 +52,19 @@ export default function CategoriesPage() {
             <p className="mt-2 text-sm text-slate-500">{category.questions.length} questions</p>
             <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
               {category.questions.slice(0, 3).map((question) => (
-                <li key={question.slug} className="line-clamp-1">{question.title}</li>
+                <li key={question.slug} className="line-clamp-1">
+                  {question.title}
+                </li>
               ))}
             </ul>
             <Link
               href={`/categories/${category.slug}`}
               className="mt-5 inline-flex items-center text-sm font-semibold text-sky-700 hover:text-sky-900 dark:text-sky-400 dark:hover:text-sky-300"
             >
-              Explore category <span aria-hidden="true" className="ml-1">→</span>
+              Explore category{' '}
+              <span aria-hidden="true" className="ml-1">
+                →
+              </span>
             </Link>
           </article>
         ))}

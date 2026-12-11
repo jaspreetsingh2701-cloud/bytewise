@@ -31,10 +31,18 @@ export default async function CategoryDetailPage({ params }: Props) {
   return (
     <main className="mx-auto min-h-[70vh] max-w-6xl px-6 py-10 sm:py-14">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
-        <Link href="/categories" className="hover:text-sky-700">Categories</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
+        <Link href="/categories" className="hover:text-sky-700">
+          Categories
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">{category.title}</span>
       </nav>
       <header className="mt-8 max-w-3xl">
@@ -73,7 +81,10 @@ export default async function CategoryDetailPage({ params }: Props) {
         ))}
       </ol>
       <p className="mt-8">
-        <Link href="/categories" className="text-sm font-semibold text-sky-700 hover:underline dark:text-sky-400">
+        <Link
+          href="/categories"
+          className="text-sm font-semibold text-sky-700 hover:underline dark:text-sky-400"
+        >
           ← All categories
         </Link>
       </p>

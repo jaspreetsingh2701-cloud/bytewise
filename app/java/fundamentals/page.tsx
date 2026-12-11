@@ -21,10 +21,18 @@ export default function JavaFundamentalsPage() {
   return (
     <main className="mx-auto min-h-[70vh] max-w-6xl px-6 py-10 sm:py-14">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
-        <Link href="/java" className="hover:text-sky-700">Java</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
+        <Link href="/java" className="hover:text-sky-700">
+          Java
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">Question bank</span>
       </nav>
       <header className="mt-8 max-w-3xl">
@@ -37,13 +45,22 @@ export default function JavaFundamentalsPage() {
           setup and language fundamentals to Spring, distributed systems and the Paynex capstone.
         </p>
         <div className="mt-5 flex flex-wrap gap-4 text-sm">
-          <Link href="/categories" className="font-semibold text-sky-700 hover:underline dark:text-sky-400">
+          <Link
+            href="/categories"
+            className="font-semibold text-sky-700 hover:underline dark:text-sky-400"
+          >
             Browse by category →
           </Link>
-          <Link href="/roadmaps/java" className="font-semibold text-sky-700 hover:underline dark:text-sky-400">
+          <Link
+            href="/roadmaps/java"
+            className="font-semibold text-sky-700 hover:underline dark:text-sky-400"
+          >
             View roadmap →
           </Link>
-          <Link href="/search" className="font-semibold text-sky-700 hover:underline dark:text-sky-400">
+          <Link
+            href="/search"
+            className="font-semibold text-sky-700 hover:underline dark:text-sky-400"
+          >
             Search all questions →
           </Link>
         </div>

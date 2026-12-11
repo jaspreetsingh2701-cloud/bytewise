@@ -44,14 +44,24 @@ export default async function JavaQuestionPage({ params }: QuestionPageProps) {
   return (
     <main className="mx-auto min-h-[70vh] max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
-        <Link href="/java" className="hover:text-sky-700">Java</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
+        <Link href="/java" className="hover:text-sky-700">
+          Java
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <Link href="/java/fundamentals" className="hover:text-sky-700">
           {collection?.title ?? 'Java questions'}
         </Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">{question.questionId}</span>
       </nav>
 
@@ -115,7 +125,9 @@ export default async function JavaQuestionPage({ params }: QuestionPageProps) {
                     What you will learn
                   </h2>
                   <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                    {question.objectives.map((item) => <li key={item}>{item}</li>)}
+                    {question.objectives.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
                   </ul>
                 </>
               ) : null}

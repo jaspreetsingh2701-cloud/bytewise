@@ -22,9 +22,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   const params = await searchParams;
   const query = params.q?.trim() ?? '';
   const publishedQuestions = javaQuestions.filter((question) => question.status === 'published');
-  const categories = [
-    ...new Set(publishedQuestions.map((question) => question.category)),
-  ].sort();
+  const categories = [...new Set(publishedQuestions.map((question) => question.category))].sort();
   const topics = [...new Set(publishedQuestions.map((question) => question.topic))].sort();
   const filters = {
     query,
@@ -36,19 +34,23 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   };
   const hasFilters = Boolean(
     query ||
-      params.technology ||
-      params.type ||
-      params.category ||
-      params.topic ||
-      params.difficulty,
+    params.technology ||
+    params.type ||
+    params.category ||
+    params.topic ||
+    params.difficulty,
   );
   const results = searchPublishedQuestions(publishedQuestions, filters);
 
   return (
     <main className="mx-auto min-h-[70vh] max-w-6xl px-6 py-10 sm:py-14">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">Search</span>
       </nav>
       <header className="mt-8 max-w-3xl">
@@ -68,7 +70,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         aria-label="Search published content"
         className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
       >
-        <label htmlFor="search-query" className="text-sm font-semibold">Search terms</label>
+        <label htmlFor="search-query" className="text-sm font-semibold">
+          Search terms
+        </label>
         <input
           id="search-query"
           name="q"
@@ -109,7 +113,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             >
               <option value="">All categories</option>
               {categories.map((category) => (
-                <option key={category} value={category}>{category}</option>
+                <option key={category} value={category}>
+                  {category}
+                </option>
               ))}
             </select>
           </label>
@@ -121,7 +127,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950"
             >
               <option value="">All topics</option>
-              {topics.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
+              {topics.map((topic) => (
+                <option key={topic} value={topic}>
+                  {topic}
+                </option>
+              ))}
             </select>
           </label>
           <label className="grid gap-1 text-sm">
