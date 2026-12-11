@@ -60,7 +60,7 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
         <input
           type="hidden"
           name="next"
-          value={params.next ?? '/dashboard'}
+          value={params.next ?? '/java'}
         />
         <div className="grid gap-2">
           <label htmlFor="email" className="text-sm font-medium">
@@ -114,7 +114,7 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
       <p className="mt-6 text-sm text-slate-600 dark:text-slate-300">
         Already have an account?{' '}
         <Link
-          href={`/sign-in?next=${encodeURIComponent(params.next ?? '/dashboard')}`}
+          href={`/sign-in?next=${encodeURIComponent(params.next ?? '/java')}`}
           className="font-semibold text-sky-700 underline-offset-4 hover:underline dark:text-sky-400"
         >
           Sign in
