@@ -50,13 +50,13 @@ export default function JavaFundamentalsPage() {
       </header>
       <div className="mt-10 space-y-10">
         {stages.map((stage) => (
-          <section key={stage.number} aria-labelledby={\`stage-\${stage.number}\`}>
+          <section key={stage.number} aria-labelledby={`stage-${stage.number}`}>
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
-              <h2 id={\`stage-\${stage.number}\`} className="text-xl font-semibold">
+              <h2 id={`stage-${stage.number}`} className="text-xl font-semibold">
                 Stage {stage.number} · {stage.title}
               </h2>
               <Link
-                href={\`/categories/stage-\${stage.number}\`}
+                href={`/categories/stage-${stage.number}`}
                 className="text-sm text-sky-700 hover:underline dark:text-sky-400"
               >
                 {stage.questions.length} questions · Explore category
@@ -66,7 +66,7 @@ export default function JavaFundamentalsPage() {
               {stage.questions.map((question) => (
                 <li key={question.questionId} className="py-4">
                   <Link
-                    href={\`/java/fundamentals/\${question.slug}\`}
+                    href={`/java/fundamentals/${question.slug}`}
                     className="group block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
                   >
                     <span className="flex flex-wrap items-center gap-2">
