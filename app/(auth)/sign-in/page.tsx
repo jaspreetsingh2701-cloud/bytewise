@@ -9,7 +9,8 @@ type SignInPageProps = {
 const errorMessages: Record<string, string> = {
   'invalid-input': 'Enter your email address and password.',
   'invalid-credentials': 'The email address or password is incorrect.',
-  'confirmation-failed': 'This confirmation link is invalid or has expired. Request a new one and try again.',
+  'confirmation-failed':
+    'This confirmation link is invalid or has expired. Request a new one and try again.',
 };
 
 export const metadata = {
@@ -27,27 +28,41 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
         <p className="text-sm font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
           Welcome back
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">Sign in to Bytewise</h1>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+          Sign in to Bytewise
+        </h1>
         <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
           Continue learning with your Bytewise account.
         </p>
       </div>
 
       {errorMessage ? (
-        <p role="alert" className="mb-5 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
+        <p
+          role="alert"
+          className="mb-5 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
+        >
           {errorMessage}
         </p>
       ) : null}
       {params.message === 'signed-out' ? (
-        <p role="status" className="mb-5 rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
+        <p
+          role="status"
+          className="mb-5 rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200"
+        >
           You have been signed out.
         </p>
       ) : null}
 
       <form action={signIn} className="grid gap-5">
-        <input type="hidden" name="next" value={params.next ?? '/dashboard'} />
+        <input
+          type="hidden"
+          name="next"
+          value={params.next ?? '/dashboard'}
+        />
         <div className="grid gap-2">
-          <label htmlFor="email" className="text-sm font-medium">Email address</label>
+          <label htmlFor="email" className="text-sm font-medium">
+            Email address
+          </label>
           <input
             id="email"
             name="email"
@@ -59,7 +74,9 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
           />
         </div>
         <div className="grid gap-2">
-          <label htmlFor="password" className="text-sm font-medium">Password</label>
+          <label htmlFor="password" className="text-sm font-medium">
+            Password
+          </label>
           <input
             id="password"
             name="password"
@@ -74,7 +91,10 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
 
       <p className="mt-6 text-sm text-slate-600 dark:text-slate-300">
         New to Bytewise?{' '}
-        <Link href={`/sign-up?next=${encodeURIComponent(params.next ?? '/dashboard')}`} className="font-semibold text-sky-700 underline-offset-4 hover:underline dark:text-sky-400">
+        <Link
+          href={`/sign-up?next=${encodeURIComponent(params.next ?? '/dashboard')}`}
+          className="font-semibold text-sky-700 underline-offset-4 hover:underline dark:text-sky-400"
+        >
           Create an account
         </Link>
       </p>
