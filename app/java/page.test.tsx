@@ -12,6 +12,9 @@ describe('Java landing page', () => {
       'href',
       '/java/fundamentals',
     );
-    expect(screen.getByText('Stage 15')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Stage 15/ })).toHaveAttribute(
+      'href',
+      '/categories/stage-15',
+    );
   });
 });
