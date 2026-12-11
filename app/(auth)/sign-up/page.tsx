@@ -29,12 +29,18 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
       </div>
 
       {params.error === 'disabled' ? (
-        <p role="status" className="mb-5 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+        <p
+          role="status"
+          className="mb-5 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+        >
           Account creation is currently disabled. You can continue exploring public lessons.
         </p>
       ) : null}
       {params.error === 'configuration' ? (
-        <p role="alert" className="mb-5 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
+        <p
+          role="alert"
+          className="mb-5 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
+        >
           Account creation is temporarily unavailable. Please try again later.
         </p>
       ) : null}
