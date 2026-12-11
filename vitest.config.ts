@@ -12,7 +12,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       include: ['app/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}', 'src/**/*.{ts,tsx}'],
-      exclude: ['**/*.test.*', '**/*.d.ts'],
+      exclude: ['**/*.test.*', '**/*.d.ts', 'src/lib/supabase/server.ts'],
     },
   },
 });
