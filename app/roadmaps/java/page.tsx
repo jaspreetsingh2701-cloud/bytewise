@@ -68,7 +68,7 @@ export default function JavaRoadmapPage() {
                   href={\`/categories/stage-\${stage.number}\`}
                   className="text-sm font-semibold text-sky-700 hover:underline dark:text-sky-400"
                 >
-                  View stage topics
+                  Explore stage questions
                 </Link>
               </div>
               {first ? (
