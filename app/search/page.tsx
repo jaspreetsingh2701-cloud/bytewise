@@ -53,7 +53,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         aria-label="Search published content"
         className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
       >
-        <label htmlFor="search-query" className="text-sm font-semibold">Search terms</label>
+        <label htmlFor="search-query" className="text-sm font-semibold">
+          Search terms
+        </label>
         <input
           id="search-query"
           name="q"
@@ -66,35 +68,57 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <label className="grid gap-1 text-sm">
             <span className="font-medium">Technology</span>
-            <select name="technology" defaultValue={params.technology ?? ''} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950">
+            <select
+              name="technology"
+              defaultValue={params.technology ?? ''}
+              className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950"
+            >
               <option value="">All technologies</option>
               <option value="Java">Java</option>
             </select>
           </label>
           <label className="grid gap-1 text-sm">
             <span className="font-medium">Content type</span>
-            <select name="type" defaultValue={params.type ?? ''} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950">
+            <select
+              name="type"
+              defaultValue={params.type ?? ''}
+              className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950"
+            >
               <option value="">All content types</option>
               <option value="question">Questions</option>
             </select>
           </label>
           <label className="grid gap-1 text-sm">
             <span className="font-medium">Category</span>
-            <select name="category" defaultValue={params.category ?? ''} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950">
+            <select
+              name="category"
+              defaultValue={params.category ?? ''}
+              className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950"
+            >
               <option value="">All categories</option>
               <option value="Java Fundamentals">Java Fundamentals</option>
             </select>
           </label>
           <label className="grid gap-1 text-sm">
             <span className="font-medium">Topic</span>
-            <select name="topic" defaultValue={params.topic ?? ''} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950">
+            <select
+              name="topic"
+              defaultValue={params.topic ?? ''}
+              className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950"
+            >
               <option value="">All topics</option>
-              <option value="Method invocation and parameter passing">Method invocation and parameter passing</option>
+              <option value="Method invocation and parameter passing">
+                Method invocation and parameter passing
+              </option>
             </select>
           </label>
           <label className="grid gap-1 text-sm">
             <span className="font-medium">Difficulty</span>
-            <select name="difficulty" defaultValue={params.difficulty ?? ''} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950">
+            <select
+              name="difficulty"
+              defaultValue={params.difficulty ?? ''}
+              className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950"
+            >
               <option value="">Any difficulty</option>
               <option value="Beginner">Beginner</option>
               <option value="Intermediate">Intermediate</option>
@@ -104,10 +128,16 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <button type="submit" className="min-h-10 rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:bg-white dark:text-slate-950">
+          <button
+            type="submit"
+            className="min-h-10 rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:bg-white dark:text-slate-950"
+          >
             Search
           </button>
-          <Link href="/search" className="rounded px-2 py-2 text-sm font-medium text-slate-600 underline underline-offset-4 hover:text-sky-700 dark:text-slate-300 dark:hover:text-sky-400">
+          <Link
+            href="/search"
+            className="rounded px-2 py-2 text-sm font-medium text-slate-600 underline underline-offset-4 hover:text-sky-700 dark:text-slate-300 dark:hover:text-sky-400"
+          >
             Clear filters
           </Link>
         </div>
@@ -123,9 +153,16 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
                 {results.map((question) => (
                   <li key={question.slug} className="py-5">
-                    <Link href={`/java/fundamentals/${question.slug}`} className="group block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600">
-                      <span className="font-semibold group-hover:text-sky-700 dark:group-hover:text-sky-400">{question.title}</span>
-                      <span className="mt-2 block text-sm leading-6 text-slate-600 dark:text-slate-300">{question.summary}</span>
+                    <Link
+                      href={`/java/fundamentals/${question.slug}`}
+                      className="group block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
+                    >
+                      <span className="font-semibold group-hover:text-sky-700 dark:group-hover:text-sky-400">
+                        {question.title}
+                      </span>
+                      <span className="mt-2 block text-sm leading-6 text-slate-600 dark:text-slate-300">
+                        {question.summary}
+                      </span>
                       <span className="mt-3 flex flex-wrap gap-3 text-xs text-slate-500">
                         <span>{question.technology}</span>
                         <span>Question</span>
