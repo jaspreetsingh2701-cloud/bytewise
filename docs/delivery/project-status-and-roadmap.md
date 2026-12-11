@@ -13,7 +13,7 @@ related_adrs: [0001, 0002, 0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
 
 Bytewise is a structured software-engineering learning platform. Its first substantial learning path is Java, Spring, databases and distributed systems, progressing from fundamentals toward production-oriented microservices. Paynex remains a separate educational banking/payment capstone used for selected practical exercises; it is not part of Bytewise's application domain.
 
-**Current delivery state:** M0 engineering foundation is merged. The M0 merge commit passed the repository's CI quality gates, browser smoke tests, production container build and Compose validation, CodeQL, filesystem/dependency scanning and secret scanning. M1 product implementation has not been authorized and must not begin until the owner explicitly approves it.
+**Current delivery state:** M0 engineering foundation is merged. The owner explicitly authorized M1 on 2026-12-10. The public Java question slice is implemented in PR #47 (`feat/m1-java-question-experience`); CI quality gates, browser smoke tests, container/Compose validation, CodeQL and security scans passed on the current PR head. Manual assistive-technology and WCAG 2.2 AA review remains before M1 can be declared fully accepted.
 
 ## 2. Approved product scope
 
@@ -58,14 +58,14 @@ Refer to Product Requirements, ADR 0002, the approved architecture documents and
 |---|---|---|---|
 | Planning gates A–D | Product, UX/content, architecture/data, engineering and delivery decisions | Approved | Planning baseline closed; changes require documented decision control |
 | M0 — Engineering foundation | Repository scaffold, runtime/toolchain, quality checks, test setup, Docker/Compose, local Supabase configuration, CI/security workflows and governance | **Merged; core CI/security checks passed** | PR #37 merged. Local Supabase validation and actual GitHub repository settings remain follow-ups |
-| M1 — Public Java question slice | Java landing, one category, ordered question navigation, one rich question page, mock repository and responsive/accessibility states | **Not started — gated** | Requires explicit owner approval |
+| M1 — Public Java question slice | Java landing, one category, ordered question navigation, one rich question page, mock repository and responsive/accessibility states | **Implemented in PR #47; automated checks green** | Owner review/merge and manual WCAG 2.2 AA assistive-technology review remain |
 | M2 — Persistent content catalogue | PostgreSQL/Drizzle adapter, migrations, seed content and integration tests | Not started — dependent on M1 | Requires M1 acceptance and authorization |
 | M3 — Identity and administrator access | Supabase Auth, session validation, Bytewise roles and authorization | Not started — gated | Requires explicit milestone approval |
 | M4 — Admin authoring and publishing | Content editor, preview, immutable revisions, publish/unpublish and audit | Not started — gated | Requires explicit milestone approval |
 | M5 — Learner state | Bookmarks, explicit completion, dashboard/resume and activity | Not started — gated | Requires explicit milestone approval |
 | M6 — Practical Java path and search | Learning Path → Stage → Lesson → Exercise, study plans, resources and initial search | Not started — gated | Requires explicit milestone approval |
 
-M0 is foundation work, not delivery of the learner-facing product. A green foundation pipeline does not mean M1 features exist.
+M0 is foundation work, not delivery of the learner-facing product. PR #47 is the first public Java learning slice; its green CI is evidence for that PR head, not proof of manual accessibility acceptance or production readiness.
 
 ## 5. Verified M0 evidence
 
@@ -106,7 +106,7 @@ Hosting, hosted Supabase project, production secrets, deployment and release aut
 
 ## 8. Working agreement and change control
 
-- Do not start M1 or later milestones without explicit owner authorization.
+- M1 public Java question-slice implementation is explicitly authorized as of 2026-12-10 and implemented in PR #47; M2 and later milestones still require separate explicit owner authorization.
 - Work through a feature branch and PR targeting `main`; do not push directly to `main`.
 - The owner reviews and merges PRs. Never merge on the owner's behalf without an explicit request.
 - Keep product, architecture, data and security decisions documented before implementation.

@@ -13,7 +13,7 @@ related_adrs: [0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
 
 This audit consolidates approved decisions, implementation progress, remaining validation and milestone authorization boundaries.
 
-**Lifecycle: Approved source of truth.** Gates A–D planning is approved. The owner has separately authorized M0 engineering-foundation implementation; M1 product features and later milestones remain separately gated. This document records the boundary but does not itself grant additional authorization.
+**Lifecycle: Approved source of truth.** Gates A–D planning is approved. M0 engineering foundation is merged. The owner explicitly authorized the M1 public Java question slice on 2026-12-10; it is implemented in PR #47 with automated CI green. Manual WCAG 2.2 AA assistive-technology review remains before final M1 acceptance; M2 and later milestones remain separately gated.
 
 ## 2. Gate status
 
@@ -22,7 +22,7 @@ This audit consolidates approved decisions, implementation progress, remaining v
 | A — Product and content | Java-first product, MVP UX, learner/admin behavior, content rules and editorial baseline | Approved |
 | B — Architecture and data | Modular monolith, component strategy, API boundary, physical data model and application architecture | Approved |
 | C — Engineering and delivery | Coding standards, test strategy, runtime/toolchain, Docker, CI/CD, security and release policy | Approved |
-| D — Implementation readiness | Traceability, initial vertical slice, detailed implementation backlog and explicit owner authorization | Plan approved; M0 authorized, later milestones gated |
+| D — Implementation readiness | Traceability, initial vertical slice, detailed implementation backlog and explicit owner authorization | Plan approved; M1 explicitly authorized on 2026-12-10; M2+ gated |
 
 Approval means the direction is accepted; it does not mean any feature, tool, infrastructure or workflow has been implemented or verified.
 
@@ -60,7 +60,7 @@ This section is the approved implementation plan for the first Bytewise release.
 
 ### 5.1 First vertical slice — public Java question experience
 
-**User outcome:** A visitor can open the Java learning area, choose a question category, navigate an ordered list of questions and read a rich question page without signing in.
+**User outcome:** A visitor can open the Java learning area, choose a question category, navigate an ordered list of questions and read a rich question page without signing in. This slice is implemented in PR #47 on `feat/m1-java-question-experience`; automated CI checks are green.
 
 Use the existing exemplar, **“Is Java pass-by-value or pass-by-reference?”**, as the first content fixture. Do not create a second sample question just to demonstrate the renderer.
 
@@ -77,7 +77,7 @@ Use the existing exemplar, **“Is Java pass-by-value or pass-by-reference?”**
 - A direct URL, refresh or shared URL opens the same question and collection context.
 - The collection is an ordered side list on desktop and an accessible collapsible drawer/sheet on small screens.
 - The selected question is clearly identified; navigation is keyboard-operable and focus moves to the selected question heading.
-- The entire vertical slice is evaluated against applicable WCAG 2.2 Level A and AA criteria, including keyboard-only use, screen-reader semantics, focus behavior, contrast, text resize/reflow and responsive states; automated axe results are supplemented by manual testing.
+- The entire vertical slice must be evaluated against applicable WCAG 2.2 Level A and AA criteria, including keyboard-only use, screen-reader semantics, focus behavior, contrast, text resize/reflow and responsive states; automated axe results are supplemented by manual testing. PR #47 adds automated keyboard/focus and responsive browser coverage, but manual assistive-technology review remains outstanding.
 - The page renders only published content and never exposes drafts.
 - Typed blocks render safely; arbitrary HTML, scripts, JSX and event handlers are not accepted as content.
 - Optional editorial sections are omitted when absent; no empty headings appear.
@@ -167,22 +167,21 @@ These are boundary responsibilities, not a demand to create every folder or abst
 - [x] Approve the first slice content scope: Java landing, one category and the existing pass-by-value exemplar.
 - [x] Approve the M2 initial database table scope and explicit exclusions.
 - [x] Confirm hosting remains deferred until deployment requirements are known.
-- [x] Explicitly authorize M0 engineering-foundation implementation. M1 and later milestones remain separately gated.
+- [x] Explicitly authorize M0 engineering-foundation implementation.
+- [x] Owner explicitly authorizes M1 public Java question-slice implementation on 2026-12-10; M2+ remain gated.
 
-**The planning items above are approved, and the owner has explicitly authorized M0. M0 may create only the engineering-foundation assets listed in its milestone scope. M1 product implementation and later milestones remain blocked until separately authorized.**
+**The planning items above are approved. M0 foundation is merged. The owner explicitly authorized M1 public Java question-slice implementation on 2026-12-10. M2 and later milestones remain blocked until separately authorized.**
 
 ## 6. M0 implementation status and authorization
 
-**M0 status: In progress.** The initial scaffold and repository controls are being prepared on `feat/m0-engineering-foundation`. M0 is not complete until a committed `package-lock.json` exists and all local/CI quality gates, browser smoke tests and container checks have been executed successfully. Hosting, production secrets, external database provisioning and deployment remain out of scope.
-
-The repository integration used for this work cannot run npm dependency resolution locally. The lockfile must be generated by npm on a network-enabled Node.js 24.24.0 environment; it must not be hand-authored. The branch is therefore not merge-ready until that lockfile and the verification evidence are present.
+**M0 status: Merged in PR #37.** Its committed lockfile, CI quality gates, browser smoke tests, production container build, Compose validation, CodeQL and security scans passed on the merge commit. Remaining operational follow-ups are local Supabase stack validation and verification of actual GitHub branch rules/security settings. Hosting, production secrets, hosted database provisioning and deployment remain out of scope.
 
 ## 7. Implementation authorization
 
 - All changes use feature branches and PRs targeting `main`; no direct commits to `main`.
 - The owner reviews and merges PRs. Do not merge on the owner's behalf without an explicit request.
-- Documentation approval alone is not implementation authorization; the owner's explicit M0 authorization is recorded in this audit.
-- M0 may create the package/tooling configuration, Docker/Compose local-development assets and CI validation workflows described in the approved plan. It must not implement M1 product features, provision hosted databases, create production secrets or deploy. M2+ work requires separate milestone authorization.
+- Documentation approval alone is not implementation authorization; the owner's explicit M1 authorization for the public Java question slice is recorded in this audit.
+- M1 may implement only the approved public Java question slice: Java landing, one Java Fundamentals collection, ordered question navigation, the existing pass-by-value exemplar, mock-first published-content reads and responsive/accessibility states. It must not introduce persistence, authentication, admin authoring, learner state, search infrastructure, Paynex integration, hosted services or code execution. M2+ work requires separate milestone authorization.
 - Implementation status and verification evidence must be recorded separately from document approval.
 
 ## 8. Final readiness checklist
@@ -195,6 +194,8 @@ The repository integration used for this work cannot run npm dependency resoluti
 - [x] Initial schema/migration scope approved as planning scope; executable schema and migrations remain implementation work.
 - [x] WCAG 2.2 Level AA accessibility test matrix and release evidence process included in implementation and CI planning (PR #34).
 - [x] Hosting and environment assumptions recorded as deferred.
-- [x] Owner explicitly authorizes M0 engineering-foundation implementation only.
+- [x] Owner explicitly authorizes M0 engineering-foundation implementation.
+- [x] Owner explicitly authorizes M1 public Java question-slice implementation on 2026-12-10; implementation is in PR #47 with automated CI green.
+- [ ] Complete manual WCAG 2.2 AA review with assistive technology before marking M1 fully accepted.
 
-**Current decision: Gates A–D planning is approved. M0 engineering-foundation implementation is authorized. M1 product implementation and all later milestones remain separately gated.**
+**Current decision: Gates A–D planning is approved; M0 foundation is merged; M1 public Java question-slice implementation is explicitly authorized. M2 and later milestones remain separately gated.**
