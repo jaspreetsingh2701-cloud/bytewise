@@ -58,9 +58,7 @@ export default function JavaFundamentalsPage() {
               <h2 id={`stage-${stage.number}`} className="text-xl font-semibold">
                 Stage {stage.number} · {stage.title}
               </h2>
-              <span className="text-sm text-slate-500">
-                {stage.questions.length} questions
-              </span>
+              <span className="text-sm text-slate-500">{stage.questions.length} questions</span>
             </div>
             <ol className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
               {stage.questions.map((question) => (
