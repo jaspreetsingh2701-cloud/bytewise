@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { signOut } from '../app/auth/actions';
+import { getAuthFeatures } from '@/lib/auth/features';
 import { createClient } from '@/lib/supabase/server';
 import { ThemeToggle } from './theme-toggle';
 
@@ -45,9 +46,16 @@ function SearchForm({ compact = false }: { compact?: boolean }) {
 }
 
 async function AccountNavigation() {
+  const { enabled } = getAuthFeatures();
+
+  if (!enabled) {
+    return null;
+  }
+
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const isSignedIn = Boolean(data?.claims?.sub);
+  const { signupEnabled, signinEnabled } = getAuthFeatures();
 
   if (isSignedIn) {
     return (
@@ -64,20 +72,28 @@ async function AccountNavigation() {
     );
   }
 
+  if (!signupEnabled && !signinEnabled) {
+    return null;
+  }
+
   return (
     <div className="flex items-center gap-2 sm:gap-3">
-      <Link
-        href="/sign-in"
-        className="rounded text-xs font-medium text-slate-600 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 sm:text-sm dark:text-slate-300 dark:hover:text-sky-400"
-      >
-        Sign in
-      </Link>
-      <Link
-        href="/sign-up"
-        className="min-h-9 rounded-lg bg-slate-950 px-2 py-2 text-xs font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:min-h-10 sm:px-3 sm:text-sm dark:bg-white dark:text-slate-950"
-      >
-        Create account
-      </Link>
+      {signinEnabled ? (
+        <Link
+          href="/sign-in"
+          className="rounded text-xs font-medium text-slate-600 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 sm:text-sm dark:text-slate-300 dark:hover:text-sky-400"
+        >
+          Sign in
+        </Link>
+      ) : null}
+      {signupEnabled ? (
+        <Link
+          href="/sign-up"
+          className="min-h-9 rounded-lg bg-slate-950 px-2 py-2 text-xs font-semibold text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:min-h-10 sm:px-3 sm:text-sm dark:bg-white dark:text-slate-950"
+        >
+          Create account
+        </Link>
+      ) : null}
     </div>
   );
 }
