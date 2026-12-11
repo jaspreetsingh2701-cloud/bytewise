@@ -1,3 +1,5 @@
+import { javaQuestionPrompts } from './java-question-prompts';
+
 export type ContentBlock =
   | { id: string; type: 'paragraph'; text: string }
   | { id: string; type: 'heading'; text: string }
@@ -13,6 +15,10 @@ export type QuestionSection = {
 };
 
 export type JavaQuestion = {
+  questionId: string;
+  stageNumber: number;
+  stageTitle: string;
+  answerStatus: 'complete' | 'prompt-only';
   slug: string;
   title: string;
   summary: string;
@@ -36,6 +42,10 @@ export type QuestionCollection = {
 };
 
 export const javaQuestion: JavaQuestion = {
+  questionId: 'J1.9',
+  stageNumber: 1,
+  stageTitle: 'Java language foundations',
+  answerStatus: 'complete',
   slug: 'is-java-pass-by-value-or-pass-by-reference',
   title: 'Is Java pass-by-value or pass-by-reference?',
   summary:
@@ -261,21 +271,42 @@ export const javaQuestion: JavaQuestion = {
   ],
 };
 
+export const javaQuestions: JavaQuestion[] = [
+  javaQuestion,
+  ...javaQuestionPrompts.map(
+    (prompt): JavaQuestion => ({
+      questionId: prompt.id,
+      stageNumber: prompt.stageNumber,
+      stageTitle: prompt.stageTitle,
+      answerStatus: 'prompt-only',
+      slug: prompt.slug,
+      title: prompt.title,
+      summary: 'This question is available in the Java course question bank. Its detailed explanation and worked examples are being prepared.',
+      technology: 'Java',
+      category: prompt.stageTitle,
+      topic: prompt.stageTitle,
+      difficulty: prompt.difficulty,
+      readingMinutes: 2,
+      status: 'published',
+      versionContext: 'Question prompt published; detailed answer content is not yet available.',
+      prerequisites: [],
+      objectives: [],
+      sections: [],
+    }),
+  ),
+];
+
 export const javaCollections: QuestionCollection[] = [
   {
     slug: 'fundamentals',
-    title: 'Java Fundamentals',
-    description: 'Core language concepts and object behavior. This curated collection currently contains the first published question.',
-    questionSlugs: [javaQuestion.slug],
+    title: 'Java Course Question Bank',
+    description: 'Browse all 222 Java questions across 16 stages, from language fundamentals through Spring, distributed systems and the Paynex capstone.',
+    questionSlugs: javaQuestions.map((question) => question.slug),
   },
 ];
 
 export function getPublishedJavaQuestion(slug: string): JavaQuestion | undefined {
-  if (javaQuestion.slug !== slug || javaQuestion.status !== 'published') {
-    return undefined;
-  }
-
-  return javaQuestion;
+  return javaQuestions.find((question) => question.slug === slug && question.status === 'published');
 }
 
 export function getJavaCollection(slug: string): QuestionCollection | undefined {
@@ -286,4 +317,10 @@ export function getPublishedQuestionsForCollection(collection: QuestionCollectio
   return collection.questionSlugs
     .map((slug) => getPublishedJavaQuestion(slug))
     .filter((question): question is JavaQuestion => question !== undefined);
+}
+
+export function getPublishedQuestionsForStage(stageNumber: number): JavaQuestion[] {
+  return javaQuestions.filter(
+    (question) => question.stageNumber === stageNumber && question.status === 'published',
+  );
 }
