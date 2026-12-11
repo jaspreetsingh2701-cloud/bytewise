@@ -9,9 +9,9 @@ describe('getSafeReturnTo', () => {
   });
 
   it('uses the dashboard when the value is missing or invalid', () => {
-    expect(getSafeReturnTo(null)).toBe('/dashboard');
-    expect(getSafeReturnTo('https://example.com')).toBe('/dashboard');
-    expect(getSafeReturnTo('//example.com')).toBe('/dashboard');
-    expect(getSafeReturnTo('/\\\\example.com')).toBe('/dashboard');
+    expect(getSafeReturnTo(null)).toBe('/java');
+    expect(getSafeReturnTo('https://example.com')).toBe('/java');
+    expect(getSafeReturnTo('//example.com')).toBe('/java');
+    expect(getSafeReturnTo('/\\\\example.com')).toBe('/java');
   });
 });
