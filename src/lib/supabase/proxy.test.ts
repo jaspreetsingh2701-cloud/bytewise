@@ -15,8 +15,21 @@ describe('Supabase session proxy', () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
+    process.env.BYTEWISE_AUTH_ENABLED = 'true';
     process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co';
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'test-publishable-key';
+  });
+
+  it('skips Supabase entirely when the master switch is off', async () => {
+    process.env.BYTEWISE_AUTH_ENABLED = 'false';
+    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    delete process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+    const request = new NextRequest('http://localhost:3000/java');
+    const response = await updateSession(request);
+
+    expect(response.status).toBe(200);
+    expect(createServerClient).not.toHaveBeenCalled();
   });
 
   it('creates a Supabase server client and validates the session', async () => {
@@ -86,12 +99,14 @@ describe('Supabase session proxy', () => {
     );
   });
 
-  it('throws when Supabase environment variables are missing', async () => {
+  it('throws when Supabase environment variables are missing while enabled', async () => {
     delete process.env.NEXT_PUBLIC_SUPABASE_URL;
 
     const request = new NextRequest('http://localhost:3000/dashboard');
 
-    await expect(updateSession(request)).rejects.toThrow('Missing Supabase environment variables.');
+    await expect(updateSession(request)).rejects.toThrow(
+      'Missing Supabase environment variables while authentication is enabled.',
+    );
 
     expect(createServerClient).not.toHaveBeenCalled();
   });
