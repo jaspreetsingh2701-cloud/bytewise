@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   const plan = getStudyPlan(slug);
 
   return plan
-    ? { title: \`\${plan.name} | Bytewise\`, description: plan.description }
+    ? { title: `${plan.name} | Bytewise`, description: plan.description }
     : { title: 'Study plan not found | Bytewise' };
 }
 
@@ -69,7 +69,7 @@ export default async function StudyPlanDetailPage({ params }: Props) {
               {day.questions.map((question) => (
                 <li key={question.slug} className="py-3">
                   <Link
-                    href={\`/java/fundamentals/\${question.slug}\`}
+                    href={`/java/fundamentals/${question.slug}`}
                     className="font-medium hover:text-sky-700 dark:hover:text-sky-400"
                   >
                     {question.title}
