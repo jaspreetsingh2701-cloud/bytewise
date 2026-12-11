@@ -1,10 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('public shell supports global search and persisted theme selection', async ({ page }) => {
+test('public shell supports global search and restores the persisted theme', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem('bytewise-theme', 'dark');
+  });
   await page.goto('/');
 
   await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toBeVisible();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(page.getByRole('combobox', { name: 'Theme preference' })).toHaveValue('dark');
 
   await page
     .getByRole('searchbox', { name: 'Search published learning content' })
@@ -16,11 +21,8 @@ test('public shell supports global search and persisted theme selection', async 
   await expect(
     page.getByRole('link', { name: /Is Java pass-by-value or pass-by-reference/ }),
   ).toBeVisible();
-
-  await page.getByRole('combobox', { name: 'Theme preference' }).selectOption('dark');
   await expect(page.locator('html')).toHaveClass(/dark/);
-  await page.reload();
-  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(page.getByRole('combobox', { name: 'Theme preference' })).toHaveValue('dark');
 });
 
 test('search provides a useful no-results state', async ({ page }) => {

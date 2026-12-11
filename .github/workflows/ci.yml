@@ -59,8 +59,13 @@ jobs:
   e2e:
     name: Browser smoke tests
     runs-on: ubuntu-latest
-    # Public-page smoke tests use placeholder credentials; no real Supabase project is contacted.
+    # Placeholder credentials are used only to exercise the auth-enabled UI.
+    # They do not belong to a real Supabase project and cannot authenticate.
     env:
+      BYTEWISE_AUTH_ENABLED: 'true'
+      BYTEWISE_SIGNUP_ENABLED: 'true'
+      BYTEWISE_SIGNIN_ENABLED: 'true'
+      BYTEWISE_SITE_URL: http://localhost:3000
       NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder-publishable-key
     needs: quality

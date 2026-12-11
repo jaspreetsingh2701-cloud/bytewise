@@ -1,12 +1,18 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { getAuthFeatures } from '@/lib/auth/features';
 
 export async function updateSession(request: NextRequest) {
+  // Public learning must not depend on Supabase being configured or reachable.
+  if (!getAuthFeatures().enabled) {
+    return NextResponse.next({ request });
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabasePublishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
   if (!supabaseUrl || !supabasePublishableKey) {
-    throw new Error('Missing Supabase environment variables.');
+    throw new Error('Missing Supabase environment variables while authentication is enabled.');
   }
 
   let supabaseResponse = NextResponse.next({
@@ -20,22 +26,18 @@ export async function updateSession(request: NextRequest) {
       },
 
       setAll(cookiesToSet, headers) {
-        // Update cookies on the incoming request.
         cookiesToSet.forEach(({ name, value }) => {
           request.cookies.set(name, value);
         });
 
-        // Recreate the response with the updated request.
         supabaseResponse = NextResponse.next({
           request,
         });
 
-        // Forward refreshed cookies to the browser.
         cookiesToSet.forEach(({ name, value, options }) => {
           supabaseResponse.cookies.set(name, value, options);
         });
 
-        // Preserve Supabase response headers, including cache controls.
         Object.entries(headers).forEach(([name, value]) => {
           supabaseResponse.headers.set(name, value);
         });
@@ -43,7 +45,6 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Refresh/validate the session before the request continues.
   await supabase.auth.getClaims();
 
   return supabaseResponse;
