@@ -18,15 +18,15 @@ describe('Java question page', () => {
     expect(screen.getByRole('heading', { name: 'Testing and validation' })).toBeInTheDocument();
   });
 
-  it('renders a prompt-only question with an honest answer status', async () => {
+  it('renders a structured answer for a question from the Java bank', async () => {
     const question = javaQuestions.find((item) => item.questionId === 'J0.6');
     if (!question) throw new Error('Expected J0.6 to exist in the Java question bank.');
 
     render(await JavaQuestionPage({ params: Promise.resolve({ slug: question.slug }) }));
 
     expect(screen.getByRole('heading', { name: question.title })).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: 'Question available · detailed answer in progress' }),
-    ).toBeInTheDocument();
+    expect(question.answerStatus).toBe('complete');
+    expect(screen.getByRole('heading', { name: 'Short answer' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Worked example' })).toBeInTheDocument();
   });
 });
