@@ -3,7 +3,9 @@ import { expect, test } from '@playwright/test';
 test('a public visitor can reach the Java question experience', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { name: 'Bytewise' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /Build knowledge that stays with you/ }),
+  ).toBeVisible();
   await page.getByRole('link', { name: 'Start learning Java' }).click();
 
   await expect(page).toHaveURL('/java');
