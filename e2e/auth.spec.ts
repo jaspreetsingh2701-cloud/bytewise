@@ -20,7 +20,7 @@ test('sign-up page exposes account creation fields and email confirmation guidan
   await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('minlength', '8');
   await expect(page.getByLabel('Confirm password')).toHaveAttribute('minlength', '8');
   await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: 'Sign in' })).toBeVisible();
 });
 
 test('sign-in validation feedback is announced accessibly', async ({ page }) => {
