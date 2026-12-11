@@ -71,7 +71,7 @@ This milestone traces to:
 ## 5. Architecture and implementation boundaries
 
 - Keep the public search read path server-rendered using the existing mock content repository/catalogue.
-- Keep matching/filtering in the content module, not in route markup.
+- Keep matching/filtering in the dedicated search module; the content module provides validated published catalogue data.
 - Keep the shared header as a reusable application component; isolate theme state in a small client component.
 - Do not introduce TanStack Query for server-rendered search results.
 - Do not introduce API routes, database adapters, or persistence beyond the explicitly approved local theme preference.
