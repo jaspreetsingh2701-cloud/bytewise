@@ -271,6 +271,17 @@ The MVP should prove the core learning loop and the content operations required 
 
 The Java-first MVP boundary is approved. Screen-level behavior and acceptance criteria are defined in the approved MVP UX specification.
 
+### 12.1 Approved delivery sequence
+
+The first usable release is delivered in deliberate slices so the public and authenticated learner experience can be validated before building the application data layer:
+
+- **M1/M1.1 — Public foundation:** public Java question experience, shared shell, discovery/search over available published content and theme behavior.
+- **M2 — Public and authenticated learner experience:** complete the public/private learner-facing UI, integrate Supabase Auth, protect learner routes, and provide the dashboard plus a basic identity-backed profile. Learning content and any illustrative learner state remain typed, validated mock data behind repository contracts. M2 does not create application tables, Drizzle schema or migrations.
+- **M3 — Persistent application data:** implement the approved PostgreSQL/Drizzle persistence model and replace mock content/learner-state adapters with database-backed repositories. Persist bookmarks, completion, activity and progress only in this phase.
+- **M4 — Administration and publishing:** implement the protected authoring, preview, revision and publishing workflow.
+
+This sequence does not change the approved technology decisions. Supabase Auth is used in M2; the local Supabase CLI stack supplies the development services needed to exercise it. Its supporting local PostgreSQL service is not the same as creating Bytewise application tables. Do not access or modify Supabase-managed Auth tables directly. The application schema and migrations remain deferred to M3.
+
 ## 13. Explicit exclusions for the initial release
 
 - Browser-based code editor.
