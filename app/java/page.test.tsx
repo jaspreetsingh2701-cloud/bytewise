@@ -7,10 +7,7 @@ describe('Java landing page', () => {
     render(<JavaPage />);
 
     expect(screen.getByRole('heading', { name: /Learn Java/ })).toBeInTheDocument();
-    expect(screen.getByText('222', { exact: true })).toBeInTheDocument();
-    expect(screen.getByText('Published questions')).toBeInTheDocument();
-    expect(screen.getByText('16', { exact: true })).toBeInTheDocument();
-    expect(screen.getByText('Curriculum stages')).toBeInTheDocument();
+    expect(screen.getByText(/222 published questions · 16 stages/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Browse all questions' })).toHaveAttribute(
       'href',
       '/java/fundamentals',
