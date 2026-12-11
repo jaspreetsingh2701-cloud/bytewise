@@ -36,7 +36,9 @@ export async function GET(request: NextRequest) {
     });
     authenticationError = error;
   } else {
-    authenticationError = new Error('Missing or invalid confirmation parameters.');
+    authenticationError = new Error(
+      'Missing or invalid confirmation parameters.',
+    );
   }
 
   if (authenticationError) {
