@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, type ChangeEvent } from 'react';
 
 type ThemePreference = 'system' | 'light' | 'dark';
 
@@ -15,32 +15,38 @@ function applyTheme(preference: ThemePreference) {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<ThemePreference>('system');
+  const preferenceRef = useRef<ThemePreference>('system');
+  const selectRef = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
     const storedTheme = window.localStorage.getItem('bytewise-theme');
     const initialTheme: ThemePreference =
       storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'system';
 
-    setTheme(initialTheme);
+    preferenceRef.current = initialTheme;
+    if (selectRef.current) {
+      selectRef.current.value = initialTheme;
+    }
     applyTheme(initialTheme);
-  }, []);
 
-  useEffect(() => {
-    if (theme !== 'system' || typeof window.matchMedia !== 'function') {
+    if (typeof window.matchMedia !== 'function') {
       return;
     }
 
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = () => applyTheme('system');
+    const handleChange = () => {
+      if (preferenceRef.current === 'system') {
+        applyTheme('system');
+      }
+    };
 
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
-  }, [theme]);
+  }, []);
 
   function handleThemeChange(event: ChangeEvent<HTMLSelectElement>) {
     const nextTheme = event.currentTarget.value as ThemePreference;
-    setTheme(nextTheme);
+    preferenceRef.current = nextTheme;
     window.localStorage.setItem('bytewise-theme', nextTheme);
     applyTheme(nextTheme);
   }
@@ -50,8 +56,9 @@ export function ThemeToggle() {
       <span className="sr-only">Theme preference</span>
       <span aria-hidden="true" className="text-base">◐</span>
       <select
+        ref={selectRef}
         aria-label="Theme preference"
-        value={theme}
+        defaultValue="system"
         onChange={handleThemeChange}
         className="min-h-10 rounded-lg border border-slate-200 bg-white px-2 text-sm text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
       >
