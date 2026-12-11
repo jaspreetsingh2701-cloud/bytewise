@@ -165,7 +165,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 {results.map((question) => (
                   <li key={question.slug} className="py-5">
                     <Link
-                      href={\`/java/fundamentals/\${question.slug}\`}
+                      href={`/java/fundamentals/${question.slug}`}
                       className="group block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
                     >
                       <span className="font-semibold group-hover:text-sky-700 dark:group-hover:text-sky-400">
