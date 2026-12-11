@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { signIn } from '@/app/auth/actions';
+import { signIn } from '../../auth/actions';
 
 type SignInPageProps = {
   searchParams: Promise<{ error?: string; message?: string; next?: string }>;
