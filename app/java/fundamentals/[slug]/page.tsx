@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: QuestionPageProps) {
   const question = getPublishedJavaQuestion(slug);
 
   return question
-    ? { title: \`\${question.title} | Bytewise\`, description: question.summary }
+    ? { title: `${question.title} | Bytewise`, description: question.summary }
     : { title: 'Question not found | Bytewise' };
 }
 
@@ -132,7 +132,7 @@ export default async function JavaQuestionPage({ params }: QuestionPageProps) {
                 {question.sections.map((section) => (
                   <li key={section.id}>
                     <a
-                      href={\`#\${section.id}\`}
+                      href={`#${section.id}`}
                       className="text-sm text-slate-600 underline-offset-4 hover:text-sky-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:text-slate-300 dark:hover:text-sky-400"
                     >
                       {section.title}
@@ -155,7 +155,7 @@ export default async function JavaQuestionPage({ params }: QuestionPageProps) {
           >
             {previousQuestion ? (
               <Link
-                href={\`/java/fundamentals/\${previousQuestion.slug}\`}
+                href={`/java/fundamentals/${previousQuestion.slug}`}
                 className="rounded-xl border border-slate-200 p-4 hover:border-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-800 dark:hover:border-sky-800"
               >
                 <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -171,7 +171,7 @@ export default async function JavaQuestionPage({ params }: QuestionPageProps) {
             )}
             {nextQuestion ? (
               <Link
-                href={\`/java/fundamentals/\${nextQuestion.slug}\`}
+                href={`/java/fundamentals/${nextQuestion.slug}`}
                 className="rounded-xl border border-slate-200 p-4 text-left hover:border-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:text-right dark:border-slate-800 dark:hover:border-sky-800"
               >
                 <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
