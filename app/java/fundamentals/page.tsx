@@ -21,10 +21,18 @@ export default function JavaFundamentalsPage() {
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-6 py-10 sm:py-14">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-sky-700">Home</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
-        <Link href="/java" className="hover:text-sky-700">Java</Link>
-        <span className="mx-2" aria-hidden="true">/</span>
+        <Link href="/" className="hover:text-sky-700">
+          Home
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
+        <Link href="/java" className="hover:text-sky-700">
+          Java
+        </Link>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
         <span aria-current="page">All Java questions</span>
       </nav>
 
@@ -50,24 +58,32 @@ export default function JavaFundamentalsPage() {
               <h2 id={`stage-${stage.number}`} className="text-xl font-semibold">
                 Stage {stage.number} · {stage.title}
               </h2>
-              <span className="text-sm text-slate-500">{stage.questions.length} questions</span>
+              <span className="text-sm text-slate-500">
+                {stage.questions.length} questions
+              </span>
             </div>
             <ol className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
-              {stage.questions.map((question, index) => (
+              {stage.questions.map((question) => (
                 <li key={question.questionId} className="py-4">
                   <Link
                     href={`/java/fundamentals/${question.slug}`}
                     className="group block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
                   >
                     <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-semibold text-slate-400">{question.questionId}</span>
+                      <span className="text-xs font-semibold text-slate-400">
+                        {question.questionId}
+                      </span>
                       <span className="font-semibold group-hover:text-sky-700 dark:group-hover:text-sky-400">
                         {question.title}
                       </span>
                     </span>
                     <span className="mt-2 flex flex-wrap gap-3 text-xs text-slate-500">
                       <span>{question.difficulty}</span>
-                      <span>{question.answerStatus === 'complete' ? 'Answer available' : 'Question available · answer in progress'}</span>
+                      <span>
+                        {question.answerStatus === 'complete'
+                          ? 'Answer available'
+                          : 'Question available · answer in progress'}
+                      </span>
                     </span>
                   </Link>
                 </li>
