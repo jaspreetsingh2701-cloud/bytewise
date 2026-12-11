@@ -30,7 +30,7 @@ Learning content follows [Learning Content Standards](../CONTENT_STANDARDS.md) a
 | M2 — Email/password authentication | Merged | PR #51 |
 | M2 — Complete learner experience | Incomplete | Protected dashboard/profile and end-to-end journey remain |
 | Java master curriculum | Proposed v2 | Original 12-phase scope reconciled with 16-stage sequence in this documentation batch |
-| Java question inventory | Draft v2 | 318 prompts; prompts are not completed answer pages |
+| Java question inventory | Draft v2 | 222 prompts; prompts are not completed answer pages |
 | Stage 0–1 editorial content | Draft | Existing explanations/exercises require technical and editorial review |
 | Published Java content | Very limited | One published question fixture currently exists |
 | M3 — Persistent application data | Deferred | PostgreSQL/Drizzle, migrations and durable learner state |
