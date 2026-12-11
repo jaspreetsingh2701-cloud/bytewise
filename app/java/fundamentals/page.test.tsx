@@ -19,9 +19,6 @@ describe('Java course question bank', () => {
       screen.getByRole('link', {
         name: /Is Java pass-by-value or pass-by-reference/,
       }),
-    ).toHaveAttribute(
-      'href',
-      '/java/fundamentals/is-java-pass-by-value-or-pass-by-reference',
-    );
+    ).toHaveAttribute('href', '/java/fundamentals/is-java-pass-by-value-or-pass-by-reference');
   });
 });
