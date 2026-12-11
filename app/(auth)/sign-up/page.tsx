@@ -20,12 +20,9 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
         <p className="text-sm font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
           Start learning
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">
-          Create your Bytewise account
-        </h1>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight">Create your Bytewise account</h1>
         <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-          One account for your learning journey. You can explore public lessons
-          without signing in.
+          One account for your learning journey. You can explore public lessons without signing in.
         </p>
       </div>
 
@@ -34,8 +31,8 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
           role="alert"
           className="mb-5 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
         >
-          Enter a valid email address, use a password with at least 8 characters,
-          and make sure both password fields match.
+          Enter a valid email address, use a password with at least 8 characters, and make sure both
+          password fields match.
         </p>
       ) : null}
       {params.error === 'signup-failed' ? (
@@ -51,17 +48,13 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
           role="status"
           className="mb-5 rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm leading-6 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200"
         >
-          If an account can be created with this address, a confirmation email
-          is on its way. Open the link in that email to finish signing up.
+          If an account can be created with this address, a confirmation email is on its way. Open
+          the link in that email to finish signing up.
         </p>
       ) : null}
 
       <form action={signUp} className="grid gap-5">
-        <input
-          type="hidden"
-          name="next"
-          value={params.next ?? '/java'}
-        />
+        <input type="hidden" name="next" value={params.next ?? '/java'} />
         <div className="grid gap-2">
           <label htmlFor="email" className="text-sm font-medium">
             Email address
@@ -105,10 +98,7 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
             className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-950 outline-none focus-visible:border-sky-600 focus-visible:ring-2 focus-visible:ring-sky-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
-        <AuthSubmitButton
-          label="Create account"
-          pendingLabel="Creating account…"
-        />
+        <AuthSubmitButton label="Create account" pendingLabel="Creating account…" />
       </form>
 
       <p className="mt-6 text-sm text-slate-600 dark:text-slate-300">
