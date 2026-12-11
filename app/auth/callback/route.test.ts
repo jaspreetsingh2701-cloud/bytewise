@@ -29,7 +29,9 @@ describe('auth callback feature gates', () => {
   it('does not accept callback tokens when signup is disabled', async () => {
     process.env.BYTEWISE_SIGNUP_ENABLED = 'false';
 
-    const request = new NextRequest('http://localhost:3000/auth/callback?token_hash=untrusted&type=signup');
+    const request = new NextRequest(
+      'http://localhost:3000/auth/callback?token_hash=untrusted&type=signup',
+    );
     const response = await GET(request);
 
     expect(response.headers.get('location')).toContain('/sign-in?error=disabled');
