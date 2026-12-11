@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: Props) {
 
   return category
     ? {
-        title: \`\${category.title} | Bytewise Categories\`,
-        description: \`Explore \${category.questions.length} Java questions in \${category.title}.\`,
+        title: `${category.title} | Bytewise Categories`,
+        description: `Explore ${category.questions.length} Java questions in ${category.title}.`,
       }
     : { title: 'Category not found | Bytewise' };
 }
@@ -51,7 +51,7 @@ export default async function CategoryDetailPage({ params }: Props) {
         {category.questions.map((question, index) => (
           <li key={question.slug} className="py-5">
             <Link
-              href={\`/java/fundamentals/\${question.slug}\`}
+              href={`/java/fundamentals/${question.slug}`}
               className="group block rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
             >
               <span className="flex flex-wrap items-center gap-3">
