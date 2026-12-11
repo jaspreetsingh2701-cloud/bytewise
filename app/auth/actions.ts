@@ -2,8 +2,9 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
+import { getAuthFeatures, getConfiguredSiteUrl } from '@/lib/auth/features';
 import { getSafeReturnTo } from '@/lib/auth/redirect';
+import { createClient } from '@/lib/supabase/server';
 
 function readTextField(formData: FormData, name: string): string {
   const value = formData.get(name);
@@ -15,14 +16,25 @@ function readPassword(formData: FormData, name: string): string {
   return typeof value === 'string' ? value : '';
 }
 
-function getConfirmationUrl(returnTo: string): string {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+function getConfirmationUrl(returnTo: string): string | null {
+  const siteUrl = getConfiguredSiteUrl();
+
+  if (!siteUrl) {
+    return null;
+  }
+
   const callbackUrl = new URL('/auth/callback', siteUrl);
   callbackUrl.searchParams.set('next', returnTo);
   return callbackUrl.toString();
 }
 
 export async function signIn(formData: FormData): Promise<void> {
+  const { enabled, signinEnabled } = getAuthFeatures();
+
+  if (!enabled || !signinEnabled) {
+    redirect('/sign-in?error=disabled');
+  }
+
   const email = readTextField(formData, 'email').toLowerCase();
   const password = readPassword(formData, 'password');
   const returnTo = getSafeReturnTo(formData.get('next'));
@@ -43,13 +55,24 @@ export async function signIn(formData: FormData): Promise<void> {
 }
 
 export async function signUp(formData: FormData): Promise<void> {
+  const { enabled, signupEnabled } = getAuthFeatures();
+
+  if (!enabled || !signupEnabled) {
+    redirect('/sign-up?error=disabled');
+  }
+
   const email = readTextField(formData, 'email').toLowerCase();
   const password = readPassword(formData, 'password');
   const confirmPassword = readPassword(formData, 'confirmPassword');
   const returnTo = getSafeReturnTo(formData.get('next'));
+  const emailRedirectTo = getConfirmationUrl(returnTo);
 
   if (!email || !password || password.length < 8 || password !== confirmPassword) {
     redirect('/sign-up?error=invalid-input');
+  }
+
+  if (!emailRedirectTo) {
+    redirect('/sign-up?error=configuration');
   }
 
   const supabase = await createClient();
@@ -57,7 +80,7 @@ export async function signUp(formData: FormData): Promise<void> {
     email,
     password,
     options: {
-      emailRedirectTo: getConfirmationUrl(returnTo),
+      emailRedirectTo,
     },
   });
 
@@ -76,6 +99,7 @@ export async function signUp(formData: FormData): Promise<void> {
 }
 
 export async function signOut(): Promise<void> {
+  // Sign-out intentionally remains available even when new authentication is disabled.
   const supabase = await createClient();
   await supabase.auth.signOut();
   revalidatePath('/', 'layout');
