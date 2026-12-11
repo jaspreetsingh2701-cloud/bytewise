@@ -65,7 +65,7 @@ export default function JavaRoadmapPage() {
                   </p>
                 </div>
                 <Link
-                  href={\`/categories/stage-\${stage.number}\`}
+                  href={`/categories/stage-${stage.number}`}
                   className="text-sm font-semibold text-sky-700 hover:underline dark:text-sky-400"
                 >
                   Explore stage questions
@@ -75,7 +75,7 @@ export default function JavaRoadmapPage() {
                 <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
                   Start here:{' '}
                   <Link
-                    href={\`/java/fundamentals/\${first.slug}\`}
+                    href={`/java/fundamentals/${first.slug}`}
                     className="font-medium underline underline-offset-4"
                   >
                     {first.title}
