@@ -32,15 +32,6 @@ jobs:
         run: npm ci
       - name: Check formatting
         run: npm run format:check
-      - name: Export formatted auth files for correction
-        if: failure()
-        run: |
-          npx prettier --write "app/(auth)/sign-in/page.tsx" "app/(auth)/sign-up/page.tsx" "app/auth/callback/route.ts" "e2e/auth.spec.ts"
-          for file in "app/(auth)/sign-in/page.tsx" "app/(auth)/sign-up/page.tsx" "app/auth/callback/route.ts" "e2e/auth.spec.ts"; do
-            echo "===== BEGIN $file ====="
-            cat "$file"
-            echo "===== END $file ====="
-          done
       - name: Lint
         run: npm run lint -- --max-warnings=0
       - name: Type check
