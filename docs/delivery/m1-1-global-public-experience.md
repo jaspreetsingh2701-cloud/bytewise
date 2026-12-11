@@ -38,7 +38,7 @@ This milestone traces to:
 - Canonical result links, result count, clear filters, initial prompt and no-results state.
 - Light, dark and system theme preferences.
 - System preference detection when no explicit preference exists.
-- Same-browser persistence for an explicit theme choice.
+- Same-browser persistence for an explicit theme choice. M1.1 stores this anonymous preference in browser localStorage only; it is not learner identity or cross-device state. Account-synchronized preferences remain in the learner-state milestone.
 - Keyboard-operable controls, visible focus and responsive/mobile navigation.
 - Automated unit/component and browser coverage.
 
