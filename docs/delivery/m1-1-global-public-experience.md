@@ -33,7 +33,7 @@ This milestone traces to:
 - Visible navigation to only routes/features that are actually available.
 - Global search entry available to anonymous visitors.
 - Search results page over currently available published catalogue data.
-- Initial filters for technology, content type, category and difficulty; topic metadata is included in matching and result context.
+- Initial filters for technology, content type, category, topic and difficulty.
 - Search across question title, summary, metadata and authored content blocks.
 - Canonical result links, result count, clear filters, initial prompt and no-results state.
 - Light, dark and system theme preferences.
