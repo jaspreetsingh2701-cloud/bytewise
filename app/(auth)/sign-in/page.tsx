@@ -28,9 +28,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
         <p className="text-sm font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">
           Welcome back
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">
-          Sign in to Bytewise
-        </h1>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight">Sign in to Bytewise</h1>
         <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
           Continue learning with your Bytewise account.
         </p>
@@ -54,11 +52,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
       ) : null}
 
       <form action={signIn} className="grid gap-5">
-        <input
-          type="hidden"
-          name="next"
-          value={params.next ?? '/java'}
-        />
+        <input type="hidden" name="next" value={params.next ?? '/java'} />
         <div className="grid gap-2">
           <label htmlFor="email" className="text-sm font-medium">
             Email address
