@@ -52,12 +52,6 @@ async function AccountNavigation() {
   if (isSignedIn) {
     return (
       <div className="flex items-center gap-2 sm:gap-3">
-        <Link
-          href="/dashboard"
-          className="rounded text-xs font-medium text-slate-600 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600 sm:text-sm dark:text-slate-300 dark:hover:text-sky-400"
-        >
-          Dashboard
-        </Link>
         <form action={signOut}>
           <button
             type="submit"
