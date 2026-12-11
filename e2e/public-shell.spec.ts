@@ -50,3 +50,23 @@ test('mobile navigation keeps search and learning links reachable', async ({ pag
     page.getByRole('link', { name: 'Java questions', exact: true }),
   ).toBeVisible();
 });
+
+test('system theme follows the operating-system preference', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+
+  await expect(page.locator('html')).toHaveClass(/dark/);
+
+  await page.getByRole('combobox', { name: 'Theme preference' }).selectOption('light');
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
+});
+
+test('desktop navigation is reachable with the keyboard', async ({ page }) => {
+  await page.goto('/');
+
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Bytewise home' })).toBeFocused();
+
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Home', exact: true })).toBeFocused();
+});
