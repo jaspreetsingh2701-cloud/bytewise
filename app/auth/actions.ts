@@ -5,9 +5,14 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getSafeReturnTo } from '@/lib/auth/redirect';
 
-function readField(formData: FormData, name: string): string {
+function readTextField(formData: FormData, name: string): string {
   const value = formData.get(name);
   return typeof value === 'string' ? value.trim() : '';
+}
+
+function readPassword(formData: FormData, name: string): string {
+  const value = formData.get(name);
+  return typeof value === 'string' ? value : '';
 }
 
 function getConfirmationUrl(returnTo: string): string {
@@ -18,8 +23,8 @@ function getConfirmationUrl(returnTo: string): string {
 }
 
 export async function signIn(formData: FormData): Promise<void> {
-  const email = readField(formData, 'email').toLowerCase();
-  const password = readField(formData, 'password');
+  const email = readTextField(formData, 'email').toLowerCase();
+  const password = readPassword(formData, 'password');
   const returnTo = getSafeReturnTo(formData.get('next'));
 
   if (!email || !password) {
@@ -38,9 +43,9 @@ export async function signIn(formData: FormData): Promise<void> {
 }
 
 export async function signUp(formData: FormData): Promise<void> {
-  const email = readField(formData, 'email').toLowerCase();
-  const password = readField(formData, 'password');
-  const confirmPassword = readField(formData, 'confirmPassword');
+  const email = readTextField(formData, 'email').toLowerCase();
+  const password = readPassword(formData, 'password');
+  const confirmPassword = readPassword(formData, 'confirmPassword');
   const returnTo = getSafeReturnTo(formData.get('next'));
 
   if (!email || !password || password.length < 8 || password !== confirmPassword) {
