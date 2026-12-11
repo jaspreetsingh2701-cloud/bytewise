@@ -416,3 +416,8 @@ Any future change to these behaviors must update this specification through a re
 This document is Approved for MVP screen behavior and acceptance criteria. It will not approve architecture, framework/library choices, API or database design, authentication provider, engineering standards, DevOps, deployment or application implementation.
 
 No application code or scaffolding should begin until all product, architecture, technology and engineering/DevOps approval gates are complete.
+
+
+## 13. M1.1 delivery allocation
+
+The shared public application shell, responsive global navigation, anonymous search entry/results experience, basic filters over the currently available published catalogue, and light/dark/system theme behavior are delivered as M1.1. Search must never imply coverage of content types that are not yet present in the published catalogue. Authentication, learner state, admin workflows, persistent catalogue/search infrastructure and the practical curriculum remain in their separately approved milestones. See [M1.1 — Global public experience](../delivery/m1-1-global-public-experience.md) for implementation-specific acceptance criteria.
