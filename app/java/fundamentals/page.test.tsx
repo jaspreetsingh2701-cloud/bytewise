@@ -10,9 +10,10 @@ describe('Java course question bank', () => {
     expect(screen.getByRole('heading', { name: /Stage 0/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Stage 15/ })).toBeInTheDocument();
 
-    const links = screen.getAllByRole('link').filter((link) =>
-      link.getAttribute('href')?.startsWith('/java/fundamentals/'),
-    );
+    const links = screen
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('href')?.startsWith('/java/fundamentals/'));
+
     expect(links).toHaveLength(222);
     expect(
       screen.getByRole('link', {
