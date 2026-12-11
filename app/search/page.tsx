@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { javaQuestion } from '../../src/modules/content/java-catalogue';
-import { searchPublishedQuestions } from '../../src/modules/content/search';
+import { searchPublishedQuestions } from '../../src/modules/search/search-published-content';
 
 type SearchPageProps = {
   searchParams: Promise<{
