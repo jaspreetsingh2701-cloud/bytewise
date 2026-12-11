@@ -57,7 +57,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
         <input
           type="hidden"
           name="next"
-          value={params.next ?? '/dashboard'}
+          value={params.next ?? '/java'}
         />
         <div className="grid gap-2">
           <label htmlFor="email" className="text-sm font-medium">
@@ -92,7 +92,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
       <p className="mt-6 text-sm text-slate-600 dark:text-slate-300">
         New to Bytewise?{' '}
         <Link
-          href={`/sign-up?next=${encodeURIComponent(params.next ?? '/dashboard')}`}
+          href={`/sign-up?next=${encodeURIComponent(params.next ?? '/java')}`}
           className="font-semibold text-sky-700 underline-offset-4 hover:underline dark:text-sky-400"
         >
           Create an account
