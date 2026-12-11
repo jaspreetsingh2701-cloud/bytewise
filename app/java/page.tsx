@@ -38,8 +38,8 @@ export default function JavaPage() {
           <div>
             <h2 className="text-xl font-semibold">Java question bank</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              {JAVA_QUESTION_PROMPT_COUNT} questions across {javaQuestionStages.length} stages.
-              Open any prompt; completed answers are clearly distinguished from answers in progress.
+              {JAVA_QUESTION_PROMPT_COUNT} questions across {javaQuestionStages.length} stages. Open
+              any prompt; completed answers are clearly distinguished from answers in progress.
             </p>
           </div>
           <Link
