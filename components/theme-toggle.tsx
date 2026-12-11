@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 
 type ThemePreference = 'system' | 'light' | 'dark';
 
@@ -38,7 +38,7 @@ export function ThemeToggle() {
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, [theme]);
 
-  function handleThemeChange(event: React.ChangeEvent<HTMLSelectElement>) {
+  function handleThemeChange(event: ChangeEvent<HTMLSelectElement>) {
     const nextTheme = event.currentTarget.value as ThemePreference;
     setTheme(nextTheme);
     window.localStorage.setItem('bytewise-theme', nextTheme);
