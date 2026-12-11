@@ -31,11 +31,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   };
   const hasFilters = Boolean(
     query ||
-      params.technology ||
-      params.type ||
-      params.category ||
-      params.topic ||
-      params.difficulty,
+    params.technology ||
+    params.type ||
+    params.category ||
+    params.topic ||
+    params.difficulty,
   );
   const results = searchPublishedQuestions([javaQuestion], filters);
 
@@ -183,8 +183,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               <div className="mt-4 rounded-xl border border-dashed border-slate-300 p-6 dark:border-slate-700">
                 <h2 className="font-semibold">No matching published content</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                  Try a broader term or clear one or more filters to see available learning
-                  content.
+                  Try a broader term or clear one or more filters to see available learning content.
                 </p>
               </div>
             )}
