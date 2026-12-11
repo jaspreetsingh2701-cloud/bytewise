@@ -272,7 +272,6 @@ export const javaQuestion: JavaQuestion = {
 };
 
 export const javaQuestions: JavaQuestion[] = [
-  javaQuestion,
   ...javaQuestionPrompts.map(
     (prompt): JavaQuestion => ({
       questionId: prompt.id,
@@ -294,7 +293,14 @@ export const javaQuestions: JavaQuestion[] = [
       sections: [],
     }),
   ),
-];
+  javaQuestion,
+].sort((left, right) => {
+  if (left.stageNumber !== right.stageNumber) {
+    return left.stageNumber - right.stageNumber;
+  }
+
+  return Number(left.questionId.split('.')[1]) - Number(right.questionId.split('.')[1]);
+});
 
 export const javaCollections: QuestionCollection[] = [
   {
