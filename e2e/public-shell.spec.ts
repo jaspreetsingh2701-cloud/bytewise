@@ -42,7 +42,9 @@ test('mobile navigation keeps search and learning links reachable', async ({ pag
   await expect(
     page.getByRole('searchbox', { name: 'Search published learning content' }),
   ).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Java questions', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Technologies', exact: true }),
+  ).toBeVisible();
 });
 
 test('system theme follows the operating-system preference', async ({ page }) => {
