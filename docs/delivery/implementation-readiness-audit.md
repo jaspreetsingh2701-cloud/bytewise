@@ -13,7 +13,7 @@ related_adrs: [0003, 0004, 0005, 0006, 0007, 0008, 0009, 0010, 0011]
 
 This audit consolidates approved decisions, implementation progress, remaining validation and milestone authorization boundaries.
 
-**Lifecycle: Approved source of truth.** Gates A–D planning is approved. M0 engineering foundation is merged. The owner explicitly authorized the M1 public Java question slice on 2026-12-10; it is merged in PR #47 with automated CI green. Manual WCAG 2.2 AA assistive-technology review remains before final M1 acceptance. The owner has separately authorized M1.1 global public experience; M2 and later milestones remain gated.
+**Lifecycle: Approved source of truth.** Gates A–D planning is approved. M0 engineering foundation is merged. The owner explicitly authorized the M1 public Java question slice on 2026-12-10; it is merged in PR #47 with automated CI green. Manual WCAG 2.2 AA assistive-technology review remains before final M1 acceptance. The owner has separately authorized M1.1 global public experience; implementation is in PR #48 with CI #46, CodeQL #46 and Security #52 passed. Manual screen-reader review and owner review/merge remain; M2 and later milestones remain gated.
 
 ## 2. Gate status
 
@@ -103,7 +103,7 @@ Use the existing exemplar, **“Is Java pass-by-value or pass-by-reference?”**
 |---|---|---|
 | M0 — Engineering foundation | Merged in PR #37: Node 24.24.0, Next.js 16.5.1, React/TypeScript/Tailwind foundation, quality tooling, tests, Docker/Compose configuration, Supabase CLI configuration, GitHub Actions, security scanning and repository governance | Passed on merge commit: npm ci, format, lint, typecheck, Vitest/coverage, production build, production dependency audit, Playwright browser smoke tests, Docker image build, Compose validation, CodeQL, filesystem/dependency scan and secret scan. Remaining: validate local Supabase stack and verify actual GitHub branch rules/security settings. |
 | M1 — Public question slice | Java landing, one category, ordered side navigation, one rich question page, mock repository, responsive/accessibility states | Merged in PR #47; manual WCAG 2.2 AA review remains |
-| M1.1 — Global public experience | Shared public shell/navigation, anonymous search over available published catalogue fixtures, initial filters and light/dark/system theme | Explicitly authorized; acceptance criteria and verification in `m1-1-global-public-experience.md` |
+| M1.1 — Global public experience | Shared public shell/navigation, anonymous search over available published catalogue fixtures, initial filters and light/dark/system theme | PR #48 open; CI, CodeQL and Security passed; manual screen-reader review and owner merge remain |
 | M2 — Persistent content catalogue | Drizzle PostgreSQL adapter and reviewed migrations for technology, optional subject, category, topic, content identity/revision/publication and ordered associations; deterministic seed content; real PostgreSQL integration tests | Fresh database migration and seed pass; published question/category reads match mock contract; ordering, uniqueness and publication constraints tested |
 | M3 — Identity and administrator access | Supabase Auth integration, server-side session validation, Bytewise user/role mapping and initial Administrator authorization | OAuth/email methods configured as approved; unauthenticated and non-admin requests denied at server boundary; no privileged secrets in client bundles |
 | M4 — Admin authoring and publishing | Admin content list/editor, topic/category management, draft preview, immutable revision publication, unpublish/archive and audit trail | Admin can create/edit/preview/publish; public reads see only current published revision; non-admin cannot mutate content |
@@ -202,7 +202,7 @@ These are boundary responsibilities, not a demand to create every folder or abst
 - [x] Owner explicitly authorizes M1.1 global public-experience implementation on 2026-12-10; scope is recorded in `m1-1-global-public-experience.md`.
 - [ ] Complete manual WCAG 2.2 AA review with assistive technology before marking M1 fully accepted.
 
-**Current decision: Gates A–D planning is approved; M0 is merged; M1 is merged in PR #47 with manual WCAG 2.2 AA review outstanding; M1.1 global public experience is explicitly authorized and in progress. M2 and later milestones remain separately gated.**
+**Current decision: Gates A–D planning is approved; M0 is merged; M1 is merged in PR #47 with manual WCAG 2.2 AA review outstanding; M1.1 is in PR #48 with automated checks passed; manual screen-reader review and owner merge remain. M2 and later milestones remain separately gated.**
 
 
 ## 9. M1.1 authorization and traceability
