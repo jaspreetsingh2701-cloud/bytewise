@@ -58,8 +58,8 @@ Refer to Product Requirements, ADR 0002, the approved architecture documents and
 |---|---|---|---|
 | Planning gates A–D | Product, UX/content, architecture/data, engineering and delivery decisions | Approved | Planning baseline closed; changes require documented decision control |
 | M0 — Engineering foundation | Repository scaffold, runtime/toolchain, quality checks, test setup, Docker/Compose, local Supabase configuration, CI/security workflows and governance | **Merged; core CI/security checks passed** | PR #37 merged. Local Supabase validation and actual GitHub repository settings remain follow-ups |
-| M1 — Public Java question slice | Java landing, one category, ordered question navigation, one rich question page, mock repository and responsive/accessibility states | **Implemented in PR #47; automated checks green** | Owner review/merge and manual WCAG 2.2 AA assistive-technology review remain |
-| M2 — Persistent content catalogue | PostgreSQL/Drizzle adapter, migrations, seed content and integration tests | Not started — dependent on M1 | Requires M1 acceptance and authorization |
+| M1 — Public Java question slice | Java landing, one category, ordered question navigation, one rich question page, mock repository and responsive/accessibility states | **Merged in PR #47; automated checks passed** | Manual WCAG 2.2 AA assistive-technology review remains |
+| M1.1 — Global public experience | Shared responsive shell/navigation, public search over available published mock catalogue, initial filters and light/dark/system theme | **Authorized; implementation in progress** | M1.1 acceptance criteria, green CI, browser verification and accessibility evidence |\n| M2 — Persistent content catalogue | PostgreSQL/Drizzle adapter, migrations, seed content and integration tests | Not started — after M1/M1.1 | Requires M1 and M1.1 acceptance plus separate authorization |
 | M3 — Identity and administrator access | Supabase Auth, session validation, Bytewise roles and authorization | Not started — gated | Requires explicit milestone approval |
 | M4 — Admin authoring and publishing | Content editor, preview, immutable revisions, publish/unpublish and audit | Not started — gated | Requires explicit milestone approval |
 | M5 — Learner state | Bookmarks, explicit completion, dashboard/resume and activity | Not started — gated | Requires explicit milestone approval |
@@ -106,7 +106,9 @@ Hosting, hosted Supabase project, production secrets, deployment and release aut
 
 ## 8. Working agreement and change control
 
-- M1 public Java question-slice implementation was explicitly authorized on 2026-12-10 and merged in PR #47.\n- M1.1 global public-experience implementation is explicitly authorized by the owner on 2026-12-10; its exact scope and acceptance criteria are in `m1-1-global-public-experience.md`.\n- M2 and later milestones still require separate explicit owner authorization.
+- M1 public Java question-slice implementation was explicitly authorized on 2026-12-10 and merged in PR #47.
+- M1.1 global public-experience implementation is explicitly authorized by the owner on 2026-12-10; its exact scope and acceptance criteria are in `m1-1-global-public-experience.md`.
+- M2 and later milestones still require separate explicit owner authorization.
 - Work through a feature branch and PR targeting `main`; do not push directly to `main`.
 - The owner reviews and merges PRs. Never merge on the owner's behalf without an explicit request.
 - Keep product, architecture, data and security decisions documented before implementation.
