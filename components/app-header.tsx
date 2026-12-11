@@ -46,8 +46,8 @@ function SearchForm({ compact = false }: { compact?: boolean }) {
 
 async function AccountNavigation() {
   const supabase = await createClient();
-  const { data: { claims } } = await supabase.auth.getClaims();
-  const isSignedIn = Boolean(claims?.sub);
+  const { data } = await supabase.auth.getClaims();
+  const isSignedIn = Boolean(data?.claims?.sub);
 
   if (isSignedIn) {
     return (
