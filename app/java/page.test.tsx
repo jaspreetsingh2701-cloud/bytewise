@@ -12,6 +12,6 @@ describe('Java landing page', () => {
       'href',
       '/java/fundamentals',
     );
-    expect(screen.getByRole('heading', { name: /Stage 15/ })).toBeInTheDocument();
+    expect(screen.getByText('Stage 15')).toBeInTheDocument();
   });
 });
