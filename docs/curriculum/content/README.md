@@ -6,13 +6,14 @@ content_batch: java-stages-0-1
 
 # Java content drafts — Stages 0 and 1
 
-This directory contains editorial drafts for the first Java content batch. These Markdown documents are review artifacts, not published fixtures or a final serialization decision.
+This directory contains editorial drafts and the master question inventory for the Java learning path. These Markdown documents are review artifacts, not published fixtures or a final serialization decision. The inventory covers all 16 proposed stages; only the 17 Stage 0–1 entries currently have short-answer drafts.
 
 ## Files
 
 - [Stage 0 — Developer setup and Java orientation](stage-0-java-orientation.md)
 - [Stage 1 — Java language foundations](stage-1-java-language-foundations.md)
-- [Stage 0–1 question bank](stages-0-1-question-bank.md)
+- [Full Java question inventory — all 16 stages](java-question-inventory.md)
+- [Stage 0–1 question bank — short-answer drafts](stages-0-1-question-bank.md)
 - [Stage 0–1 practical exercises](stages-0-1-practical-exercises.md)
 
 ## Review order
