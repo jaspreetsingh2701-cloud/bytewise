@@ -63,7 +63,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-slate-950 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
         />
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <label className="grid gap-1 text-sm">
             <span className="font-medium">Technology</span>
             <select name="technology" defaultValue={params.technology ?? ''} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950">
@@ -83,6 +83,13 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             <select name="category" defaultValue={params.category ?? ''} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950">
               <option value="">All categories</option>
               <option value="Java Fundamentals">Java Fundamentals</option>
+            </select>
+          </label>
+          <label className="grid gap-1 text-sm">
+            <span className="font-medium">Topic</span>
+            <select name="topic" defaultValue={params.topic ?? ''} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2 dark:border-slate-700 dark:bg-slate-950">
+              <option value="">All topics</option>
+              <option value="Method invocation and parameter passing">Method invocation and parameter passing</option>
             </select>
           </label>
           <label className="grid gap-1 text-sm">
