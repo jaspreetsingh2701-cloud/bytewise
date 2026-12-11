@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 test('public shell supports global search and persisted theme selection', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem('bytewise-theme', 'light');
+  });
   await page.goto('/');
 
   await expect(page.getByRole('banner')).toBeVisible();
@@ -17,7 +20,9 @@ test('public shell supports global search and persisted theme selection', async 
     page.getByRole('link', { name: /Is Java pass-by-value or pass-by-reference/ }),
   ).toBeVisible();
 
-  await page.getByRole('combobox', { name: 'Theme preference' }).selectOption('dark');
+  const themePreference = page.getByRole('combobox', { name: 'Theme preference' });
+  await expect(themePreference).toHaveValue('light');
+  await themePreference.selectOption('dark');
   await expect(page.locator('html')).toHaveClass(/dark/);
   await page.reload();
   await expect(page.locator('html')).toHaveClass(/dark/);
