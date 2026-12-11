@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { AppHeader } from '../components/app-header';
 import './globals.css';
 
@@ -24,10 +25,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
-      </head>
       <body className="min-h-screen bg-white text-slate-950 antialiased dark:bg-slate-950 dark:text-slate-100">
+        <Script id="bytewise-theme-bootstrap" strategy="beforeInteractive">
+          {themeBootstrap}
+        </Script>
         <AppHeader />
         {children}
       </body>
