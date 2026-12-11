@@ -7,7 +7,7 @@ test('a public visitor can reach the Java question experience', async ({ page })
   await page.getByRole('link', { name: 'Start learning Java' }).click();
 
   await expect(page).toHaveURL('/java');
-  await page.getByRole('link', { name: 'Explore questions' }).click();
+  await page.getByRole('link', { name: 'Browse all questions' }).click();
 
   await expect(page).toHaveURL('/java/fundamentals');
   await page
@@ -39,7 +39,7 @@ test('the question collection navigation is keyboard reachable on a narrow viewp
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/java/fundamentals/is-java-pass-by-value-or-pass-by-reference');
 
-  const collection = page.getByText('Questions in this collection');
+  const collection = page.getByText('Questions in this stage');
   await expect(collection).toBeVisible();
   await collection.focus();
   await expect(collection).toBeFocused();

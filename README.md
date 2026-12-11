@@ -21,7 +21,7 @@ The first substantial learning path is Java, Spring, databases, and distributed 
 
 ## Documentation-first workflow
 
-Product requirements, architecture decisions, data/content models, and delivery milestones are documented and approved. M0 engineering foundation is merged. M1's public Java question slice is implemented in PR #47; its CI, browser smoke, container/Compose, CodeQL and security checks are green. Manual accessibility review and remaining M0 operational verification are tracked separately.
+Product requirements, architecture decisions, data/content models, and delivery milestones are documented and approved. M0 engineering foundation is merged. M1's initial public Java question slice is implemented in PR #47. The complete 222-prompt Java question bank and stage-grouped public routes are being delivered in a follow-up UI/content PR; detailed answer authoring remains a separate content task. Manual accessibility review and remaining M0 operational verification are tracked separately.
 
 ## Repository map
 

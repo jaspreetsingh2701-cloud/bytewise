@@ -2,19 +2,23 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import JavaFundamentalsPage from './page';
 
-describe('Java Fundamentals collection', () => {
-  it('lists the published question in the curated collection', () => {
+describe('Java course question bank', () => {
+  it('lists all 222 published question prompts grouped by stage', () => {
     render(<JavaFundamentalsPage />);
 
-    expect(screen.getByRole('heading', { name: 'Java Fundamentals' })).toBeInTheDocument();
-    const questionLinks = screen.getAllByRole('link', {
-      name: /Is Java pass-by-value or pass-by-reference/,
-    });
+    expect(screen.getByRole('heading', { name: 'All Java course questions' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Stage 0/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Stage 15/ })).toBeInTheDocument();
 
-    expect(questionLinks.length).toBeGreaterThan(0);
-    expect(questionLinks[0]).toHaveAttribute(
-      'href',
-      '/java/fundamentals/is-java-pass-by-value-or-pass-by-reference',
-    );
+    const links = screen
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('href')?.startsWith('/java/fundamentals/'));
+
+    expect(links).toHaveLength(222);
+    expect(
+      screen.getByRole('link', {
+        name: /Is Java pass-by-value or pass-by-reference/,
+      }),
+    ).toHaveAttribute('href', '/java/fundamentals/is-java-pass-by-value-or-pass-by-reference');
   });
 });

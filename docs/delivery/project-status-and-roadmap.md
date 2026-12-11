@@ -32,7 +32,7 @@ Learning content follows [Learning Content Standards](../CONTENT_STANDARDS.md) a
 | Java master curriculum | Proposed v2 | Original 12-phase scope reconciled with 16-stage sequence in this documentation batch |
 | Java question inventory | Draft v2 | 222 prompts; prompts are not completed answer pages |
 | Stage 0–1 editorial content | Draft | Existing explanations/exercises require technical and editorial review |
-| Published Java content | Very limited | One published question fixture currently exists |
+| Java question bank in the application | Available | All 222 prompts across 16 stages are publicly discoverable; one question has a complete answer page and 221 are prompt-only |
 | M3 — Persistent application data | Deferred | PostgreSQL/Drizzle, migrations and durable learner state |
 | M4 — Admin authoring and publishing | Deferred | CMS, preview, revisions and publishing workflow |
 | Hosting and production release | Deferred | Vercel remains the final release step |

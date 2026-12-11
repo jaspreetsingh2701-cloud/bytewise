@@ -40,14 +40,28 @@ export function ThemeToggle() {
       }
     };
 
+    const handlePreferenceChange = (event: Event) => {
+      const nextTheme = (event as CustomEvent<ThemePreference>).detail;
+      preferenceRef.current = nextTheme;
+      if (selectRef.current) {
+        selectRef.current.value = nextTheme;
+      }
+      applyTheme(nextTheme);
+    };
+
+    window.addEventListener('bytewise-theme-change', handlePreferenceChange);
     mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    return () => {
+      window.removeEventListener('bytewise-theme-change', handlePreferenceChange);
+      mediaQuery.removeEventListener('change', handleChange);
+    };
   }, []);
 
   function handleThemeChange(event: ChangeEvent<HTMLSelectElement>) {
     const nextTheme = event.currentTarget.value as ThemePreference;
     preferenceRef.current = nextTheme;
     window.localStorage.setItem('bytewise-theme', nextTheme);
+    window.dispatchEvent(new CustomEvent('bytewise-theme-change', { detail: nextTheme }));
     applyTheme(nextTheme);
   }
 

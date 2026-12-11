@@ -8,6 +8,10 @@ export function QuestionNavigation({
   questions: JavaQuestion[];
   activeSlug?: string;
 }) {
+  const navigationLabel = questions[0]
+    ? `Java questions in Stage ${questions[0].stageNumber}`
+    : 'Java questions';
+
   const links = (
     <ol className="space-y-1">
       {questions.map((question, index) => (
@@ -32,14 +36,14 @@ export function QuestionNavigation({
   return (
     <>
       <aside className="hidden lg:block">
-        <nav aria-label="Java Fundamentals questions" className="sticky top-8">
+        <nav aria-label={navigationLabel} className="sticky top-8">
           <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">In this collection</p>
           {links}
         </nav>
       </aside>
       <details className="group rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 lg:hidden">
         <summary className="cursor-pointer list-none font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600">
-          Questions in this collection
+          Questions in this stage
           <span className="float-right text-slate-500 group-open:rotate-180" aria-hidden="true">⌄</span>
         </summary>
         <nav aria-label="Java Fundamentals questions" className="pt-3">
