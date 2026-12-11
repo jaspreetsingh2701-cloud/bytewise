@@ -51,11 +51,11 @@ describe('Java question catalogue', () => {
     expect(getPublishedQuestionsForStage(99)).toHaveLength(0);
   });
 
-  it('marks unfinished answers honestly while keeping their prompts available', () => {
-    const promptOnly = javaQuestions.find((question) => question.questionId === 'J0.6');
-
-    expect(promptOnly?.status).toBe('published');
-    expect(promptOnly?.answerStatus).toBe('prompt-only');
-    expect(promptOnly?.sections).toHaveLength(0);
+  it('provides structured answer sections for every published question', () => {
+    expect(javaQuestions.every((question) => question.answerStatus === 'complete')).toBe(true);
+    expect(javaQuestions.every((question) => question.sections.length > 0)).toBe(true);
+    expect(javaQuestions.every((question) =>
+      question.sections.some((section) => section.id === 'short-answer'),
+    )).toBe(true);
   });
 });
