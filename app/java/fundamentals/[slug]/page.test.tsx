@@ -1,7 +1,11 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import { javaQuestion, javaQuestions } from '../../../../src/modules/content/java-catalogue';
 import JavaQuestionPage, { generateStaticParams } from './page';
+
+afterEach(() => {
+  cleanup();
+});
 
 describe('Java question page', () => {
   it('pre-renders every published question prompt', () => {
