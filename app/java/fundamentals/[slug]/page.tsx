@@ -69,9 +69,7 @@ export default async function JavaQuestionPage({ params }: QuestionPageProps) {
         <article className="min-w-0">
           <header className="border-b border-slate-200 pb-8 dark:border-slate-800">
             <div className="flex flex-wrap gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
-              <span className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">
-                Java
-              </span>
+              <span className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">Java</span>
               <span className="rounded-full bg-slate-100 px-3 py-1 dark:bg-slate-800">
                 {question.difficulty}
               </span>
@@ -103,9 +101,7 @@ export default async function JavaQuestionPage({ params }: QuestionPageProps) {
               role="status"
               className="mt-8 rounded-xl border border-amber-200 bg-amber-50 p-5 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
             >
-              <h2 className="font-semibold">
-                Question available · detailed answer in progress
-              </h2>
+              <h2 className="font-semibold">Question available · detailed answer in progress</h2>
               <p className="mt-2 text-sm leading-6">
                 This question is part of the published Java question bank. Its full explanation,
                 worked examples, common mistakes and references will be added in a reviewed content
